@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "online.rovcell.twa",
-        "sha256_cert_fingerprints": ["81:ED:65:6D:74:27:AC:BC:60:EA:DD:AF:74:FA:52:5E:2E:3E:52:55:77:56:39:F6:40:B6:FD:74:74:27:39:C1"]
+        "sha256_cert_fingerprints": ["E7:C1:5B:1B:81:9A:0E:B1:35:25:D4:CA:53:96:B4:DD:14:2B:BC:4F:C4:55:B8:03:05:DB:87:75:78:EA:65:32"]
       }
     }]
