@@ -625,7 +625,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" id="liveSyncDot"></span>
             </span>
-            <span id="liveSyncText">Live</span>
+            <span id="liveSyncText">Real-time</span>
           </span>
           <span class="text-cyan-300 font-mono font-bold border-l border-slate-700/90 pl-2" id="liveClockDisplay">00:00:00 WIB</span>
         </div>
@@ -641,38 +641,38 @@
       </div>
 
       <!-- Kartu Form Pencarian Minimalis -->
-      <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)] space-y-3.5">
+      <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.45)] space-y-4">
         <div class="overflow-hidden rounded-xl border border-slate-800/90 bg-slate-900/65 divide-y divide-slate-800/90">
           <!-- Baris Tabel: Nomor Nota -->
-          <div class="grid grid-cols-12 items-center">
-            <label for="searchNotaInput" class="col-span-4 sm:col-span-4 px-3.5 py-2.5 sm:py-3 text-[11px] font-semibold text-slate-300 bg-slate-950/50 border-r border-slate-800/90 flex items-center gap-1.5">
-              <i class="fa-solid fa-hashtag text-neon-blue text-[10px]"></i>
+          <div class="grid grid-cols-12 items-stretch min-h-[54px] sm:min-h-[60px]">
+            <label for="searchNotaInput" class="col-span-4 sm:col-span-4 px-3.5 py-3.5 sm:py-4 text-xs font-semibold text-slate-300 bg-slate-950/50 border-r border-slate-800/90 flex items-center gap-1.5">
+              <i class="fa-solid fa-hashtag text-neon-blue text-[11px]"></i>
               <span>No. Nota</span>
             </label>
             <div class="col-span-8 sm:col-span-8 flex items-center justify-between pr-2.5 focus-within:bg-cyan-500/[0.04] transition">
-              <div class="flex items-center flex-1 min-w-0">
+              <div class="flex items-center flex-1 min-w-0 h-full">
                 <span class="pl-3 pr-1.5 text-neon-blue font-orbitron font-bold text-xs sm:text-sm select-none">ROV-</span>
-                <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchNotaInput" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeydown="if(event.key==='Enter') searchService(true, true)" placeholder="0001" class="w-full bg-transparent py-2.5 sm:py-3 text-white placeholder-slate-600 focus:outline-none font-orbitron font-semibold tracking-wider text-sm">
+                <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchNotaInput" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeydown="if(event.key==='Enter') searchService(true, true)" placeholder="0001" class="w-full h-full bg-transparent py-3.5 sm:py-4 text-white placeholder-slate-600 focus:outline-none font-orbitron font-semibold tracking-wider text-sm">
               </div>
-              <button type="button" onclick="openLupaNotaModal()" class="text-[10.5px] text-neon-blue/90 hover:text-neon-blue hover:underline font-semibold px-2 py-1 rounded-md transition shrink-0 cursor-pointer">
+              <button type="button" onclick="openLupaNotaModal()" class="text-[11px] text-neon-blue/90 hover:text-neon-blue hover:underline font-semibold px-2.5 py-1.5 rounded-md transition shrink-0 cursor-pointer">
                 Lupa?
               </button>
             </div>
           </div>
 
           <!-- Baris Tabel: 3 Digit WA -->
-          <div class="grid grid-cols-12 items-center">
-            <label for="searchPhonePin" class="col-span-4 sm:col-span-4 px-3.5 py-2.5 sm:py-3 text-[11px] font-semibold text-slate-300 bg-slate-950/50 border-r border-slate-800/90 flex items-center gap-1.5">
-              <i class="fa-solid fa-shield-halved text-neon-blue text-[10px]"></i>
+          <div class="grid grid-cols-12 items-stretch min-h-[54px] sm:min-h-[60px]">
+            <label for="searchPhonePin" class="col-span-4 sm:col-span-4 px-3.5 py-3.5 sm:py-4 text-xs font-semibold text-slate-300 bg-slate-950/50 border-r border-slate-800/90 flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved text-neon-blue text-[11px]"></i>
               <span>3 Digit WA</span>
             </label>
-            <div class="col-span-8 sm:col-span-8 focus-within:bg-cyan-500/[0.04] transition">
-              <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchPhonePin" maxlength="3" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeydown="if(event.key==='Enter') searchService(true, true)" placeholder="876" class="w-full bg-transparent px-3.5 py-2.5 sm:py-3 text-white placeholder-slate-600 focus:outline-none tracking-[0.35em] font-orbitron font-bold text-sm">
+            <div class="col-span-8 sm:col-span-8 flex items-center focus-within:bg-cyan-500/[0.04] transition">
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchPhonePin" maxlength="3" oninput="this.value = this.value.replace(/[^0-9]/g, '')" onkeydown="if(event.key==='Enter') searchService(true, true)" placeholder="876" class="w-full h-full bg-transparent px-3.5 py-3.5 sm:py-4 text-white placeholder-slate-600 focus:outline-none tracking-[0.35em] font-orbitron font-bold text-sm">
             </div>
           </div>
         </div>
 
-        <button type="button" onclick="searchService(true, true)" class="w-full bg-neon-blue hover:bg-cyan-400 text-neon-dark font-bold py-2.5 sm:py-3 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide transition shadow-[0_6px_20px_rgba(0,243,255,0.25)] cursor-pointer">
+        <button type="button" onclick="searchService(true, true)" class="w-full bg-neon-blue hover:bg-cyan-400 text-neon-dark font-bold py-3 sm:py-3.5 rounded-xl flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide transition shadow-[0_6px_20px_rgba(0,243,255,0.25)] cursor-pointer">
           <i class="fa-solid fa-magnifying-glass text-xs"></i>
           <span>Lacak Status</span>
         </button>
@@ -750,6 +750,12 @@
             <button type="button" onclick="handleFaceIdLogin()" class="w-full bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/45 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
               <i class="fa-solid fa-face-smile text-base"></i>
               <span>Masuk dengan Face ID</span>
+            </button>
+          </div>
+          <div id="fingerprintLoginContainer" class="hidden pt-1">
+            <button type="button" onclick="handleFingerprintLogin()" class="w-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/45 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+              <i class="fa-solid fa-fingerprint text-base"></i>
+              <span>Masuk dengan Fingerprint</span>
             </button>
           </div>
         </form>
@@ -1472,224 +1478,180 @@
               <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-neon-blue"></div>
             </label>
           </div>
+          <div class="bg-neon-dark/80 border border-emerald-500/30 rounded-xl p-3.5 flex items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-fingerprint text-emerald-400"></i>
+                <span>Login dengan Fingerprint</span>
+              </div>
+              <p id="fingerprintStatusDesc" class="text-[10.5px] text-slate-400">Aktifkan sidik jari (Fingerprint) untuk masuk cepat ke dashboard admin.</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+              <input type="checkbox" id="fingerprintLoginToggle" onchange="toggleFingerprintSetting(this.checked)" class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+            </label>
+          </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
             <button type="button" onclick="updateAdminProfile()" class="px-4 py-2 bg-neon-blue text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Akun</button>
           </div>
         </div>
 
-        <!-- Panel 2: WhatsApp Template -->
+        <!-- Panel 2: Template WA -->
         <div id="profPanel-wa" class="hidden space-y-3">
-          <div class="space-y-1">
-            <label class="block text-xs font-medium text-slate-300">Template Pesan WhatsApp ke Pelanggan</label>
-            <textarea id="waTemplateInput" rows="5" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2.5 text-white text-xs leading-relaxed focus:outline-none focus:border-neon-blue"></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="waTemplateInput" class="block text-xs font-medium text-slate-300">Template Pesan WhatsApp</label>
+            <button type="button" onclick="resetDefaultWaTemplate()" class="text-[11px] text-cyan-300 hover:underline cursor-pointer">Reset Default</button>
           </div>
-          <div class="bg-neon-dark/80 p-3 rounded-xl border border-slate-800 space-y-1.5">
-            <span class="block text-[11px] font-semibold text-neon-blue">Klik variabel untuk menyisipkan ke pesan:</span>
-            <div class="flex flex-wrap gap-1.5 text-[10px]">
-              <button type="button" onclick="insertWaVar('{nama}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nama}</button>
-              <button type="button" onclick="insertWaVar('{nota}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nota}</button>
-              <button type="button" onclick="insertWaVar('{pin}')" class="px-2 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-bold rounded border border-cyan-500/40 cursor-pointer">{pin} (PIN Cek Status)</button>
-              <button type="button" onclick="insertWaVar('{merk}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{merk}</button>
-              <button type="button" onclick="insertWaVar('{kerusakan}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{kerusakan}</button>
-              <button type="button" onclick="insertWaVar('{status}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{status}</button>
-              <button type="button" onclick="insertWaVar('{keterangan}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{keterangan}</button>
-              <button type="button" onclick="insertWaVar('{pembayaran}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{pembayaran}</button>
-              <button type="button" onclick="insertWaVar('{biaya}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{biaya}</button>
-              <button type="button" onclick="insertWaVar('{garansi}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{garansi}</button>
-            </div>
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            <button type="button" onclick="insertWaVar('{nama}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{nama}</button>
+            <button type="button" onclick="insertWaVar('{nota}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{nota}</button>
+            <button type="button" onclick="insertWaVar('{pin}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{pin}</button>
+            <button type="button" onclick="insertWaVar('{merk}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{merk}</button>
+            <button type="button" onclick="insertWaVar('{status}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{status}</button>
+            <button type="button" onclick="insertWaVar('{keterangan}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{keterangan}</button>
+            <button type="button" onclick="insertWaVar('{pembayaran}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{pembayaran}</button>
+            <button type="button" onclick="insertWaVar('{biaya}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{biaya}</button>
           </div>
-          <div class="flex justify-between items-center pt-2">
-            <button type="button" onclick="resetDefaultWaTemplate()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default</button>
-            <div class="flex gap-2">
-              <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-              <button type="button" onclick="saveWaTemplateSetting()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl cursor-pointer">Simpan Template WA</button>
-            </div>
+          <textarea id="waTemplateInput" rows="5" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2.5 text-white text-xs leading-relaxed focus:outline-none focus:border-neon-blue"></textarea>
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
+            <button type="button" onclick="saveWaTemplateSetting()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl cursor-pointer">Simpan Template WA</button>
           </div>
         </div>
 
-        <!-- Panel 3: Template Bagikan Hasil Cek Status -->
-        <div id="profPanel-share" class="hidden space-y-3 max-h-[62vh] overflow-y-auto pr-1">
-          <div class="bg-neon-dark/80 p-3 rounded-xl border border-slate-800 space-y-2">
-            <label class="block text-xs font-bold text-neon-blue uppercase tracking-wider">1. Mode Format Bagikan</label>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
-                <input type="radio" name="shareFormatMode" value="text" onchange="toggleShareImageEditorSection()" class="text-neon-blue focus:ring-0">
-                <div>
-                  <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-align-left text-cyan-400"></i> Teks Saja</div>
-                  <div class="text-[10px] text-slate-400">Kirim ringkasan teks pesan saja</div>
-                </div>
-              </label>
-              <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
+        <!-- Panel 3: Kartu Bagikan -->
+        <div id="profPanel-share" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-slate-300">Mode Bagikan Status</span>
+            <div class="flex items-center gap-3 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
                 <input type="radio" name="shareFormatMode" value="image" onchange="toggleShareImageEditorSection()" class="text-neon-blue focus:ring-0">
-                <div>
-                  <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-image text-emerald-400"></i> Kartu Gambar + Teks</div>
-                  <div class="text-[10px] text-slate-400">Buat kartu gambar status + teks</div>
-                </div>
+                <span>Kartu Gambar + Teks</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="shareFormatMode" value="text" onchange="toggleShareImageEditorSection()" class="text-neon-blue focus:ring-0">
+                <span>Teks Saja</span>
               </label>
             </div>
           </div>
 
-          <!-- Editor Kustomisasi Template Kartu Gambar -->
-          <div id="shareImageEditorSection" class="bg-neon-dark/80 p-3.5 rounded-xl border border-cyan-500/30 space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <label class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Edit Template Kartu Gambar
-              </label>
-              <button type="button" onclick="previewShareImageCardTemplate()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
-                <i class="fa-solid fa-eye"></i> Preview Gambar
-              </button>
-            </div>
-
+          <div id="shareImageEditorSection" class="bg-neon-dark/80 border border-slate-800 rounded-xl p-3 space-y-2.5 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-[11px] font-medium text-slate-300 mb-1">Judul Header Kartu</label>
-                <input type="text" id="shareImgHeaderTitle" placeholder="ROVCELL SMARTPHONE" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <label class="block text-[10px] text-slate-400 mb-1">Judul Kartu</label>
+                <input type="text" id="shareImgHeaderTitle" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs">
               </div>
               <div>
-                <label class="block text-[11px] font-medium text-slate-300 mb-1">Subjudul Header</label>
-                <input type="text" id="shareImgSubHeader" placeholder="SMARTPHONE SERVICE CENTER • KOTA BLITAR" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <label class="block text-[10px] text-slate-400 mb-1">Sub-Judul</label>
+                <input type="text" id="shareImgSubHeader" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs">
               </div>
               <div>
-                <label class="block text-[11px] font-medium text-slate-300 mb-1">Label Kotak Status</label>
-                <input type="text" id="shareImgStatusLabel" placeholder="STATUS PERBAIKAN SAAT INI" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <label class="block text-[10px] text-slate-400 mb-1">Label Status</label>
+                <input type="text" id="shareImgStatusLabel" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs">
               </div>
               <div>
-                <label class="block text-[11px] font-medium text-slate-300 mb-1">Gaya Warna Kartu</label>
-                <select id="shareImgCardTheme" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
-                  <option value="theme">Ikuti Tema Website Aktif</option>
-                  <option value="cyber">Cyber Neon Cyan (Gelap)</option>
-                  <option value="emerald">Emerald Matrix (Hijau)</option>
-                  <option value="gold">Royal Amber Gold (Emas)</option>
-                  <option value="light">Clean White Card (Terang)</option>
+                <label class="block text-[10px] text-slate-400 mb-1">Gaya Warna Kartu</label>
+                <select id="shareImgCardTheme" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                  <option value="theme">Mengikuti Tema Website</option>
+                  <option value="cyber">Cyber Cyan</option>
+                  <option value="emerald">Emerald</option>
+                  <option value="gold">Solar Gold</option>
+                  <option value="light">Light Clean</option>
                 </select>
               </div>
             </div>
-
             <div>
-              <label class="block text-[11px] font-medium text-slate-300 mb-1">Teks Footer Kartu Gambar</label>
-              <input type="text" id="shareImgFooterText" placeholder="Lacak Online: https://rovcell.online  •  WA: 0889-0889-0176" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              <label class="block text-[10px] text-slate-400 mb-1">Teks Footer Kartu</label>
+              <input type="text" id="shareImgFooterText" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs">
             </div>
-
-            <div class="space-y-1.5">
-              <span class="block text-[11px] font-medium text-slate-300">Baris Data yang Ditampilkan di Gambar:</span>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowHeader" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Header &amp; Subjudul</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowDates" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Tgl Masuk/Keluar</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowIssue" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Kerusakan</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowNotes" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Penanganan</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowPayment" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Status Bayar</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowCost" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Total Biaya</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowWarranty" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Garansi</span>
-                </label>
-                <label class="flex items-center gap-2 bg-slate-900/90 border border-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer">
-                  <input type="checkbox" id="shareImgShowGrid" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                  <span class="text-slate-200">Grid Sirkuit BG</span>
-                </label>
-              </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[11px]">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowHeader" class="rounded"><span>Header</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowGrid" class="rounded"><span>Grid</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowDates" class="rounded"><span>Tanggal</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowIssue" class="rounded"><span>Kerusakan</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowNotes" class="rounded"><span>Penanganan</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowPayment" class="rounded"><span>Bayar</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowCost" class="rounded"><span>Biaya</span></label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="shareImgShowWarranty" class="rounded"><span>Garansi</span></label>
+            </div>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <button type="button" onclick="previewShareImageCardTemplate()" class="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 text-[11px] font-bold cursor-pointer">
+                <i class="fa-solid fa-eye mr-1"></i>Preview Kartu
+              </button>
+              <button type="button" onclick="resetDefaultShareTemplate()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-semibold cursor-pointer">
+                Reset Default
+              </button>
             </div>
           </div>
 
-          <div class="space-y-1">
-            <label class="block text-xs font-medium text-slate-300">3. Template Pesan Teks Bagikan</label>
-            <textarea id="shareTemplateInput" rows="4" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2.5 text-white text-xs leading-relaxed focus:outline-none focus:border-neon-blue"></textarea>
+          <div class="flex flex-wrap gap-1.5 text-[10px]">
+            <button type="button" onclick="insertShareVar('{nota}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{nota}</button>
+            <button type="button" onclick="insertShareVar('{nama}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{nama}</button>
+            <button type="button" onclick="insertShareVar('{merk}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{merk}</button>
+            <button type="button" onclick="insertShareVar('{status}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{status}</button>
+            <button type="button" onclick="insertShareVar('{keterangan}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{keterangan}</button>
+            <button type="button" onclick="insertShareVar('{biaya}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{biaya}</button>
+            <button type="button" onclick="insertShareVar('{garansi}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-cyan-300 cursor-pointer">{garansi}</button>
           </div>
-          <div class="bg-neon-dark/80 p-3 rounded-xl border border-slate-800 space-y-1.5">
-            <span class="block text-[11px] font-semibold text-neon-blue">Klik variabel untuk menyisipkan ke template bagikan:</span>
-            <div class="flex flex-wrap gap-1.5 text-[10px]">
-              <button type="button" onclick="insertShareVar('{nama}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nama}</button>
-              <button type="button" onclick="insertShareVar('{nota}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nota}</button>
-              <button type="button" onclick="insertShareVar('{pin}')" class="px-2 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-bold rounded border border-cyan-500/40 cursor-pointer">{pin}</button>
-              <button type="button" onclick="insertShareVar('{tanggal_masuk}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{tanggal_masuk}</button>
-              <button type="button" onclick="insertShareVar('{tanggal_keluar}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{tanggal_keluar}</button>
-              <button type="button" onclick="insertShareVar('{merk}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{merk}</button>
-              <button type="button" onclick="insertShareVar('{kerusakan}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{kerusakan}</button>
-              <button type="button" onclick="insertShareVar('{status}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{status}</button>
-              <button type="button" onclick="insertShareVar('{keterangan}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{keterangan}</button>
-              <button type="button" onclick="insertShareVar('{pembayaran}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{pembayaran}</button>
-              <button type="button" onclick="insertShareVar('{biaya}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{biaya}</button>
-              <button type="button" onclick="insertShareVar('{garansi}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{garansi}</button>
-            </div>
-          </div>
-          <div class="flex justify-between items-center pt-2">
-            <button type="button" onclick="resetDefaultShareTemplate()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default</button>
-            <div class="flex gap-2">
-              <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-              <button type="button" onclick="saveShareTemplateSetting()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Template Bagikan</button>
-            </div>
+          <textarea id="shareTemplateInput" rows="4" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2.5 text-white text-xs leading-relaxed focus:outline-none focus:border-neon-blue"></textarea>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
+            <button type="button" onclick="saveShareTemplateSetting()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Bagikan</button>
           </div>
         </div>
 
-        <!-- Panel 4: Setting Cetak Nota -->
-        <div id="profPanel-print" class="hidden space-y-3">
+        <!-- Panel 4: Cetak Nota -->
+        <div id="profPanel-print" class="hidden space-y-3 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Nama Header Toko</label>
-              <input type="text" id="printShopName" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              <label class="block text-slate-300 font-medium mb-1">Nama Toko</label>
+              <input type="text" id="printShopName" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">No. Telp / WA Toko</label>
-              <input type="text" id="printShopPhone" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              <label class="block text-slate-300 font-medium mb-1">Kontak / WA Toko</label>
+              <input type="text" id="printShopPhone" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white">
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Alamat Toko di Nota</label>
-            <input type="text" id="printShopAddress" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+            <label class="block text-slate-300 font-medium mb-1">Alamat Toko</label>
+            <input type="text" id="printShopAddress" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white">
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Ukuran Kertas Thermal</label>
-              <select id="printPaperWidth" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
-                <option value="80mm">80mm (Standar Lebar - Tebal)</option>
-                <option value="58mm">58mm (Kecil / Portable - Tebal)</option>
+              <label class="block text-slate-300 font-medium mb-1">Lebar Kertas Thermal</label>
+              <select id="printPaperWidth" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white">
+                <option value="58mm">58mm</option>
+                <option value="80mm">80mm</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Ukuran Font Cetak</label>
-              <select id="printFontSize" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
-                <option value="14px">Sedang (14px Extra Bold)</option>
-                <option value="15px">Besar (15px Extra Bold)</option>
-                <option value="17px">Sangat Besar (17px Extra Bold)</option>
+              <label class="block text-slate-300 font-medium mb-1">Ukuran Huruf</label>
+              <select id="printFontSize" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white">
+                <option value="13px">Kecil (13px)</option>
+                <option value="15px">Standar (15px)</option>
+                <option value="17px">Besar (17px)</option>
               </select>
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Catatan Kaki Nota (Syarat &amp; Ketentuan)</label>
-            <textarea id="printFooterNote" rows="2" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue"></textarea>
+            <label class="block text-slate-300 font-medium mb-1">Catatan Kaki Nota</label>
+            <textarea id="printFooterNote" rows="2" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white"></textarea>
           </div>
           <div class="flex flex-wrap gap-4 pt-1">
-            <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
-              <input type="checkbox" id="printShowGaransi" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-              <span>Tampilkan Info Garansi</span>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="printShowGaransi" class="rounded text-neon-blue">
+              <span>Tampilkan Garansi</span>
             </label>
-            <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
-              <input type="checkbox" id="printShowPin" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-              <span>Tampilkan PIN Cek Status</span>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="printShowPin" class="rounded text-neon-blue">
+              <span>Tampilkan PIN Lacak</span>
             </label>
           </div>
           <div class="flex justify-end gap-2 pt-2">
             <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-            <button type="button" onclick="savePrintSettings()" class="px-4 py-2 bg-neon-blue text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Setting Nota</button>
+            <button type="button" onclick="savePrintSettings()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Setting Nota</button>
           </div>
         </div>
       </div>
@@ -1930,6 +1892,7 @@
     let initialEditSnapshot = "";
     let activeStatusLogModalNota = null;
     const FACE_ID_STORAGE_KEY = "rovcell_admin_face_id";
+    const FINGERPRINT_STORAGE_KEY = "rovcell_admin_fingerprint";
 
     function getFaceIdConfig() {
       try {
@@ -1952,6 +1915,27 @@
       } catch (e) {}
     }
 
+    function getFingerprintConfig() {
+      try {
+        const raw = localStorage.getItem(FINGERPRINT_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            enabled: Boolean(parsed.enabled),
+            credentialId: parsed.credentialId || "",
+            username: parsed.username || currentAdminUsername || "admin"
+          };
+        }
+      } catch (e) {}
+      return { enabled: false, credentialId: "", username: currentAdminUsername || "admin" };
+    }
+
+    function saveFingerprintConfig(cfg) {
+      try {
+        localStorage.setItem(FINGERPRINT_STORAGE_KEY, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
     function refreshFaceIdUI() {
       const cfg = getFaceIdConfig();
       const loginBox = document.getElementById("faceIdLoginContainer");
@@ -1970,13 +1954,31 @@
           ? `Face ID aktif untuk akun "${cfg.username}". Bisa digunakan di halaman Admin Login.`
           : "Aktifkan biometrik Face ID untuk masuk cepat ke dashboard admin.";
       }
+
+      const fpCfg = getFingerprintConfig();
+      const fpLoginBox = document.getElementById("fingerprintLoginContainer");
+      const fpToggleEl = document.getElementById("fingerprintLoginToggle");
+      const fpDescEl = document.getElementById("fingerprintStatusDesc");
+
+      if (fpLoginBox) {
+        if (fpCfg.enabled) fpLoginBox.classList.remove("hidden");
+        else fpLoginBox.classList.add("hidden");
+      }
+      if (fpToggleEl) {
+        fpToggleEl.checked = fpCfg.enabled;
+      }
+      if (fpDescEl) {
+        fpDescEl.innerText = fpCfg.enabled
+          ? `Fingerprint aktif untuk akun "${fpCfg.username}". Bisa digunakan di halaman Admin Login.`
+          : "Aktifkan sidik jari (Fingerprint) untuk masuk cepat ke dashboard admin.";
+      }
     }
 
-    async function enrollBiometricPasskey(username) {
-      const fallbackCredId = `faceid-${btoa(unescape(encodeURIComponent(username || "admin")))}-${Date.now()}`;
+    async function enrollBiometricPasskey(username, prefix = "faceid") {
+      const fallbackCredId = `${prefix}-${btoa(unescape(encodeURIComponent(username || "admin")))}-${Date.now()}`;
       if (window.PublicKeyCredential && navigator.credentials && typeof navigator.credentials.create === "function") {
         try {
-          const challenge = new Uint8Array(16);
+          const challenge = new Uint8Array(8);
           crypto.getRandomValues(challenge);
           const userId = new TextEncoder().encode(username || "admin");
           const cred = await navigator.credentials.create({
@@ -1994,9 +1996,9 @@
               ],
               authenticatorSelection: {
                 authenticatorAttachment: "platform",
-                userVerification: "required"
+                userVerification: "preferred"
               },
-              timeout: 45000,
+              timeout: 12000,
               attestation: "none"
             }
           });
@@ -2014,16 +2016,18 @@
       return fallbackCredId;
     }
 
-    async function verifyBiometricPasskey(cfg) {
+    async function verifyBiometricPasskey(cfg, fallbackPrefix = "faceid-") {
       if (
         cfg.credentialId &&
+        !cfg.credentialId.startsWith(fallbackPrefix) &&
         !cfg.credentialId.startsWith("faceid-") &&
+        !cfg.credentialId.startsWith("fingerprint-") &&
         window.PublicKeyCredential &&
         navigator.credentials &&
         typeof navigator.credentials.get === "function"
       ) {
         try {
-          const challenge = new Uint8Array(16);
+          const challenge = new Uint8Array(8);
           crypto.getRandomValues(challenge);
           const rawIdBytes = new Uint8Array(
             cfg.credentialId.match(/.{1,2}/g).map((byteHex) => parseInt(byteHex, 16))
@@ -2032,8 +2036,8 @@
             publicKey: {
               challenge,
               allowCredentials: [{ type: "public-key", id: rawIdBytes, transports: ["internal"] }],
-              userVerification: "required",
-              timeout: 45000
+              userVerification: "preferred",
+              timeout: 12000
             }
           });
           return Boolean(assertion);
@@ -2062,7 +2066,7 @@
         return;
       }
 
-      const credId = await enrollBiometricPasskey(activeUser);
+      const credId = await enrollBiometricPasskey(activeUser, "faceid");
       if (!credId) {
         if (toggleEl) toggleEl.checked = false;
         saveFaceIdConfig({ ...currentCfg, enabled: false });
@@ -2080,6 +2084,40 @@
       showCustomAlert(`Login Face ID aktif untuk akun "${activeUser}"!`, true);
     }
 
+    async function toggleFingerprintSetting(isEnabled) {
+      const toggleEl = document.getElementById("fingerprintLoginToggle");
+      const activeUser = (document.getElementById("newAdminUser")?.value || currentAdminUsername || "admin").trim();
+      const currentCfg = getFingerprintConfig();
+
+      if (!isEnabled) {
+        saveFingerprintConfig({
+          enabled: false,
+          credentialId: "",
+          username: activeUser
+        });
+        refreshFaceIdUI();
+        showCustomAlert("Login Fingerprint dinonaktifkan.", true);
+        return;
+      }
+
+      const credId = await enrollBiometricPasskey(activeUser, "fingerprint");
+      if (!credId) {
+        if (toggleEl) toggleEl.checked = false;
+        saveFingerprintConfig({ ...currentCfg, enabled: false });
+        refreshFaceIdUI();
+        showCustomAlert("Aktivasi Fingerprint dibatalkan atau tidak diizinkan.", false);
+        return;
+      }
+
+      saveFingerprintConfig({
+        enabled: true,
+        credentialId: credId,
+        username: activeUser
+      });
+      refreshFaceIdUI();
+      showCustomAlert(`Login Fingerprint aktif untuk akun "${activeUser}"!`, true);
+    }
+
     async function handleFaceIdLogin() {
       const cfg = getFaceIdConfig();
       if (!cfg.enabled) {
@@ -2087,8 +2125,7 @@
         return;
       }
 
-      showCustomAlert("Memindai Face ID...", true);
-      const verified = await verifyBiometricPasskey(cfg);
+      const verified = await verifyBiometricPasskey(cfg, "faceid-");
       if (!verified) {
         showCustomAlert("Verifikasi Face ID gagal atau dibatalkan.", false);
         return;
@@ -2097,8 +2134,28 @@
       isAdminLoggedIn = true;
       currentAdminUsername = cfg.username || currentAdminUsername || "admin";
       document.getElementById("loginForm")?.reset();
-      switchTab("admin");
+      executeTabSwitch("admin");
       showCustomAlert(`Berhasil masuk dengan Face ID (${currentAdminUsername})!`, true);
+    }
+
+    async function handleFingerprintLogin() {
+      const cfg = getFingerprintConfig();
+      if (!cfg.enabled) {
+        showCustomAlert("Login Fingerprint belum diaktifkan di pengaturan akun admin.", false);
+        return;
+      }
+
+      const verified = await verifyBiometricPasskey(cfg, "fingerprint-");
+      if (!verified) {
+        showCustomAlert("Verifikasi Fingerprint gagal atau dibatalkan.", false);
+        return;
+      }
+
+      isAdminLoggedIn = true;
+      currentAdminUsername = cfg.username || currentAdminUsername || "admin";
+      document.getElementById("loginForm")?.reset();
+      executeTabSwitch("admin");
+      showCustomAlert(`Berhasil masuk dengan Fingerprint (${currentAdminUsername})!`, true);
     }
 
     // 65 Pilihan Tema Website Lengkap
@@ -3970,7 +4027,7 @@
       const textEl = document.getElementById("liveSyncText");
       const dotEl = document.getElementById("liveSyncDot");
       if (navigator.onLine) {
-        if (textEl) textEl.innerText = "Live";
+        if (textEl) textEl.innerText = "Real-time";
         if (dotEl) dotEl.className = "relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400";
       } else {
         if (textEl) textEl.innerText = "Offline";
@@ -5043,6 +5100,11 @@
         const faceCfg = getFaceIdConfig();
         if (faceCfg.enabled) {
           saveFaceIdConfig({ ...faceCfg, username: newUser });
+          refreshFaceIdUI();
+        }
+        const fpCfg = getFingerprintConfig();
+        if (fpCfg.enabled) {
+          saveFingerprintConfig({ ...fpCfg, username: newUser });
           refreshFaceIdUI();
         }
         if (window.db && window.setDoc && window.doc) {
