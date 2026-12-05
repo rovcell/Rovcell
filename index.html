@@ -573,7 +573,14 @@
       }
     }
   </style>
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="metaThemeColor" content="#00f3ff">
+  <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="48x48" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
 
   <!-- Structured Data Organization Logo untuk Google Search -->
   <script type="application/ld+json">
@@ -593,6 +600,17 @@
       "addressCountry": "ID"
     }
   }
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('ServiceWorker registered: ', reg))
+          .catch(err => console.log('ServiceWorker registration failed: ', err));
+      });
+    }
   </script>
 </head>
 
@@ -785,7 +803,8 @@
             <span>Secure Portal</span>
           </div>
           <div class="admin-logo-badge rounded-2xl flex items-center justify-center mx-auto overflow-hidden shadow-lg shadow-cyan-500/20 relative">
-            <div class="flex flex-col items-center justify-center p-2">
+            <img src="./icon-192.png" alt="Logo Rovcell Smartphone" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+            <div class="hidden flex-col items-center justify-center p-2">
               <svg class="w-10 h-10 admin-logo-icon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="6" y="2" width="12" height="20" rx="2.5" ry="2.5"></rect>
                 <line x1="10.5" y1="5" x2="13.5" y2="5"></line>
