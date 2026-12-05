@@ -2,7 +2,7 @@
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "online.rovcell.twa",
-        "sha256_cert_fingerprints": ["E7:C1:5B:1B:81:9A:0E:B1:35:25:D4:CA:53:96:B4:DD:14:2B:BC:4F:C4:55:B8:03:05:DB:87:75:78:EA:65:32"]
+        "package_name": "com.rovcell.twa",
+        "sha256_cert_fingerprints": ["A5:CC:A3:1D:E8:39:46:90:C3:55:33:75:2C:C1:68:9E:2E:70:19:F5:F9:66:6B:3E:4E:61:3B:DA:54:EA:32:27"]
       }
     }]
