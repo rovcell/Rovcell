@@ -546,14 +546,14 @@
       }
     }
 
-    /* Cetak Nota Ukuran Penuh Kertas A4 & Thermal 1 Halaman Terisolasi */
+    /* Cetak Nota Ukuran Penuh Kertas A4 & Thermal 1 Halaman Terisolasi dengan Kontras Tajam */
     #printReceiptArea {
       display: none;
     }
     @media print {
       @page {
-        size: A4 portrait;
-        margin: 8mm;
+        size: auto;
+        margin: 4mm;
       }
       html, body {
         background: #ffffff !important;
@@ -562,9 +562,10 @@
         margin: 0 !important;
         padding: 0 !important;
         width: 100% !important;
-        height: 280mm !important;
-        max-height: 280mm !important;
-        overflow: hidden !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-font-smoothing: none !important;
+        text-rendering: geometricPrecision !important;
       }
       body > *:not(#printReceiptArea) {
         display: none !important;
@@ -574,7 +575,6 @@
         position: static !important;
         width: 100% !important;
         max-width: 100% !important;
-        max-height: 280mm !important;
         background: #ffffff !important;
         color: #000000 !important;
         margin: 0 !important;
@@ -586,13 +586,10 @@
         print-color-adjust: exact !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
       }
       #printReceiptArea > div {
         width: 100% !important;
         max-width: 100% !important;
-        max-height: 280mm !important;
         margin: 0 !important;
         box-sizing: border-box !important;
         page-break-inside: avoid !important;
@@ -602,7 +599,8 @@
         color: #000000 !important;
         font-weight: 900 !important;
         border-color: #000000 !important;
-        text-shadow: 0.25px 0 0 #000000 !important;
+        text-shadow: 0.45px 0 0 #000000, -0.25px 0 0 #000000 !important;
+        -webkit-text-stroke: 0.25px #000000 !important;
       }
     }
   </style>
@@ -1993,9 +1991,9 @@
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">Ukuran Font Cetak</label>
               <select id="printFontSize" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
-                <option value="14px">Sedang (14px Extra Bold)</option>
-                <option value="15px">Besar (15px Extra Bold)</option>
-                <option value="17px">Sangat Besar (17px Extra Bold)</option>
+                <option value="16px">Besar (16px Extra Bold)</option>
+                <option value="18px">Sangat Besar (18px Extra Bold)</option>
+                <option value="20px">Maksimal (20px Extra Bold)</option>
               </select>
             </div>
           </div>
@@ -3021,7 +3019,7 @@
       printShopAddress: "Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar",
       printShopPhone: "WA: 0889-0889-0176",
       printPaperWidth: "A4",
-      printFontSize: "15px",
+      printFontSize: "18px",
       printFooterNote: "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda.",
       printShowGaransi: true,
       printShowPin: true,
@@ -3212,6 +3210,12 @@
           refreshAllUIComponents();
         }
       };
+    }
+
+    function persistServicesToStorage() {
+      try {
+        localStorage.setItem("rovcell_services", JSON.stringify(serviceList));
+      } catch (e) {}
     }
 
     function persistTechniciansToStorage() {
@@ -3763,17 +3767,17 @@
     }
 
     // Format & Helper Utilitas
-  function escapeHtml(str) {
-    if (str === null || str === undefined) return "";
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-  }
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
 
-  function formatRupiah(amount) {
+    function formatRupiah(amount) {
       const num = Number(amount) || 0;
       return "Rp " + num.toLocaleString("id-ID");
     }
@@ -4158,6 +4162,44 @@
       updateScrollToTopPopupVisibility();
     }
 
+    // Filter Daftar Service Pelanggan
+    function setAdminListFilter(filterKey) {
+      activeListBadgeFilter = filterKey;
+      const banner = document.getElementById("completedUnclaimedProfitBanner");
+      if (banner) {
+        banner.classList.toggle("hidden", filterKey !== "completed_unclaimed");
+      }
+
+      const filterKeys = ["today", "all", "checking", "unpaid", "paid", "cancelled"];
+      filterKeys.forEach((k) => {
+        const btn = document.getElementById(`filterBadge-${k}`);
+        if (!btn) return;
+        if (k === filterKey) {
+          btn.className = "w-full px-2 sm:px-3 py-2 rounded-xl text-[10px] sm:text-[11px] font-bold border transition-all duration-150 flex items-center justify-between gap-1 cursor-pointer bg-neon-blue text-neon-dark border-neon-blue shadow-[0_0_12px_rgba(0,243,255,0.35)]";
+        } else {
+          const baseStyles = {
+            today: "bg-slate-900/80 text-slate-300 border-slate-700/80 hover:border-neon-blue/60",
+            all: "bg-slate-900/80 text-slate-300 border-slate-700/80 hover:border-neon-blue/60",
+            checking: "bg-yellow-500/10 text-yellow-300 border-yellow-500/35 hover:bg-yellow-500/20",
+            unpaid: "bg-red-500/10 text-red-300 border-red-500/35 hover:bg-red-500/20",
+            paid: "bg-emerald-500/10 text-emerald-300 border-emerald-500/35 hover:bg-emerald-500/20",
+            cancelled: "bg-rose-500/10 text-rose-300 border-rose-500/35 hover:bg-rose-500/20"
+          };
+          btn.className = `w-full px-2 sm:px-3 py-2 rounded-xl text-[10px] sm:text-[11px] font-bold border transition-all duration-150 flex items-center justify-between gap-1 cursor-pointer ${baseStyles[k] || ""}`;
+        }
+      });
+
+      renderAdminTable();
+    }
+
+    function toggleCompletedUnclaimedProfitFilter() {
+      if (activeListBadgeFilter === "completed_unclaimed") {
+        setAdminListFilter("all");
+      } else {
+        setAdminListFilter("completed_unclaimed");
+      }
+    }
+
     // Logika Pencarian Pelanggan & Riwayat Pengecekan
     function handleSearchNotaInput(inputEl) {
       inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
@@ -4293,7 +4335,6 @@
 
             <div class="grid grid-cols-4 relative z-10">
               ${steps.map((step, idx) => {
-                const isDone = idx < activeIdx;
                 const isCurrent = idx === activeIdx;
                 const isFilled = idx <= activeIdx;
                 return `
@@ -4385,7 +4426,6 @@
         saveRecentSearchChip(found.nota, pinVal, found.merk);
       }
 
-      // Sembunyikan form pencarian agar tampil fokus seperti kartu hasil pada desain referensi
       if (searchHeader) searchHeader.classList.add("hidden");
       if (searchCard) searchCard.classList.add("hidden");
 
@@ -4402,7 +4442,6 @@
       resultContainer.classList.remove("hidden");
       resultContainer.innerHTML = `
         <div class="max-w-md mx-auto w-full space-y-3">
-          <!-- Baris Atas: Tombol Cek Nota Lain & Pill Live Update -->
           <div class="flex items-center justify-between gap-2">
             <button type="button" onclick="resetToSearchInputView()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#091522]/90 hover:bg-[#0e2033] border border-cyan-500/35 text-slate-200 hover:text-white text-xs font-semibold transition cursor-pointer">
               <i class="fa-solid fa-arrow-left text-neon-blue text-[11px]"></i>
@@ -4415,9 +4454,7 @@
             </div>
           </div>
 
-          <!-- Kartu Utama Hasil Cek Nota -->
           <div class="bg-[#07111d]/95 rounded-[26px] border border-cyan-500/45 shadow-[0_0_28px_rgba(0,243,255,0.16)] p-4 sm:p-5 space-y-3.5">
-            <!-- Header Kartu: Pill Nomor Nota & Pill Status -->
             <div class="flex items-center justify-between gap-2">
               <span class="px-4 py-1.5 rounded-full bg-[#071926] border border-cyan-400/65 font-orbitron font-extrabold text-xs sm:text-sm text-neon-blue tracking-wider shadow-[0_0_12px_rgba(0,243,255,0.2)]">
                 ${found.nota}
@@ -4431,12 +4468,9 @@
               </span>
             </div>
 
-            <!-- Timeline 4 Tahap -->
             ${getStepProgressHtml(found.status)}
 
-            <!-- Kotak Detail Pelanggan, Tanggal, Unit, Kerusakan, Ket, Garansi -->
             <div class="rounded-2xl bg-[#040912]/90 border border-slate-800/90 divide-y divide-slate-800/80 overflow-hidden text-xs">
-              <!-- Baris Pelanggan & Tanggal Masuk -> Keluar -->
               <div class="px-3.5 py-3 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                   <i class="fa-regular fa-user text-neon-blue text-xs shrink-0"></i>
@@ -4449,7 +4483,6 @@
                 </div>
               </div>
 
-              <!-- Baris 2 Kolom: Unit HP | Kerusakan -->
               <div class="grid grid-cols-2 divide-x divide-slate-800/80">
                 <div class="px-3.5 py-2.5 space-y-0.5">
                   <div class="text-[11px] text-slate-400">Unit HP</div>
@@ -4461,13 +4494,11 @@
                 </div>
               </div>
 
-              <!-- Baris Keterangan -->
               <div class="px-3.5 py-2.5 text-xs">
                 <span class="text-slate-400">Ket:</span>
                 <span class="font-bold text-white ml-1">${found.keterangan || "-"}</span>
               </div>
 
-              <!-- Baris Garansi -->
               <div class="px-3.5 py-2.5 flex items-center gap-2 text-xs">
                 <i class="fa-solid fa-shield-halved text-neon-blue text-xs"></i>
                 <span class="text-slate-400">Garansi:</span>
@@ -4475,7 +4506,6 @@
               </div>
             </div>
 
-            <!-- Kotak Total Biaya & Status Pembayaran -->
             <div class="rounded-2xl bg-[#040912]/90 border border-slate-800/90 divide-y divide-slate-800/80 overflow-hidden">
               <div class="px-4 py-3.5 flex items-center justify-between gap-2">
                 <span class="text-xs sm:text-sm text-slate-400 font-medium">Total Biaya</span>
@@ -4494,7 +4524,6 @@
               </div>
             </div>
 
-            <!-- Tombol Bayar QRIS (Jika Belum Lunas & Ada Tagihan) -->
             ${
               showQrisBtn
                 ? `<button type="button" onclick="openQrisPaymentModal('${found.nota}')" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-neon-blue hover:from-cyan-300 hover:to-cyan-400 text-neon-dark font-orbitron font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 cursor-pointer">
@@ -4504,7 +4533,6 @@
                 : ""
             }
 
-            <!-- Baris Tombol Bawah: Chat Admin & Bagikan -->
             <div class="grid grid-cols-2 gap-3 pt-0.5">
               <button type="button" onclick="openAdminChatForNota('${found.nota}')" class="w-full py-3 px-4 rounded-2xl bg-[#19b885] hover:bg-[#149f73] text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer">
                 <i class="fa-brands fa-whatsapp text-base"></i>
@@ -4871,7 +4899,6 @@
       setText("badgeFilterCount-cancelled", countCancelled);
       setText("badgeTotalServices", countAll);
 
-      // Hitung keuntungan service selesai belum diambil
       const completedUnclaimedItems = serviceList.filter((s) => s.status === "Selesai");
       setText("badgeCompletedUnclaimedCount", completedUnclaimedItems.length);
       let gross = 0;
@@ -4993,7 +5020,6 @@
           <tr>
             <td class="pb-2">
               <div class="${theme.bg} ${theme.border} rounded-xl p-2.5 sm:p-3 space-y-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.4)]">
-                <!-- Baris 1: ROV-XXXX, PIN: XXX, Toggle LUNAS/BELUM LUNAS, dan Teknisi -->
                 <div class="flex items-center justify-between gap-1 flex-wrap">
                   <div class="flex items-center gap-1 flex-wrap">
                     ${cols.nota ? `
@@ -5018,7 +5044,6 @@
                   </span>
                 </div>
 
-                <!-- Baris 2: Tanggal Masuk & Tanggal Keluar -->
                 ${cols.dates ? `
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-slate-300">
                     <span class="inline-flex items-center gap-1">
@@ -5035,7 +5060,6 @@
                   </div>
                 ` : ""}
 
-                <!-- Baris 3: Nama Pelanggan & Nomor WhatsApp -->
                 ${cols.customer ? `
                   <div class="flex items-center gap-1 flex-wrap text-[11px] sm:text-xs">
                     <i class="fa-regular fa-user text-neon-blue text-[10px]"></i>
@@ -5046,7 +5070,6 @@
                   </div>
                 ` : ""}
 
-                <!-- Baris 4: Kotak Full-Width Merk / Tipe HP -->
                 ${cols.device ? `
                   <div class="w-full py-1 px-2.5 rounded-lg bg-[#07131e]/90 border border-cyan-500/35 flex items-center justify-center gap-1.5 text-center shadow-inner">
                     <i class="fa-solid fa-mobile-screen text-neon-blue text-[10.5px]"></i>
@@ -5054,14 +5077,12 @@
                   </div>
                 ` : ""}
 
-                <!-- Baris 5: Kerusakan -->
                 ${cols.issue ? `
                   <div class="text-[11px] text-slate-300">
                     <span class="text-slate-400">Kerusakan:</span> <strong class="text-white font-bold">${item.kerusakan}</strong>
                   </div>
                 ` : ""}
 
-                <!-- Baris 6: Kotak Keterangan & Tombol Edit -->
                 <div class="w-full px-2.5 py-1.5 rounded-lg bg-[#0b1322]/95 border border-slate-800/95 flex items-center justify-between gap-1.5">
                   <div class="flex items-center gap-1.5 min-w-0 text-[11px]">
                     <i class="fa-solid fa-clipboard-list text-neon-blue text-[10px] shrink-0"></i>
@@ -5072,7 +5093,6 @@
                   </button>
                 </div>
 
-                <!-- Baris 7: Kotak Rincian Keuangan & Tombol Biaya -->
                 ${cols.finance ? `
                   <div class="w-full px-2.5 py-1.5 rounded-lg bg-[#0b1322]/95 border border-slate-800/95 flex items-center justify-between gap-1.5">
                     <div class="space-y-0.5 text-[10px] leading-tight">
@@ -5093,7 +5113,6 @@
                   </div>
                 ` : ""}
 
-                <!-- Baris 8: Badge Garansi -->
                 ${cols.warranty ? `
                   <div>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
@@ -5107,7 +5126,6 @@
                   </div>
                 ` : ""}
 
-                <!-- Baris 9: Status Dropdown Full-Width -->
                 ${cols.status ? `
                   <div class="flex items-center gap-2">
                     <span class="text-[11px] text-slate-400 font-medium shrink-0">Status:</span>
@@ -5117,7 +5135,6 @@
                   </div>
                 ` : ""}
 
-                <!-- Baris 10: Aksi 4 Tombol Sejajar (Nota, Edit, WA, Hapus) -->
                 ${cols.actions ? `
                   <div class="flex items-center gap-1.5">
                     <span class="text-[11px] text-slate-400 font-medium shrink-0">Aksi:</span>
@@ -5388,12 +5405,13 @@
     }
 
     // =========================================================================
-    // CETAK NOTA UKURAN PENUH DI KERTAS A4 (DAN OPSIONAL THERMAL 80MM / 58MM)
+    // CETAK NOTA JELAS, BESAR, PEKAT, DAN ANTI TERPOTONG (THERMAL & A4)
     // =========================================================================
     function buildNotaReceiptHtml(item) {
       const paperWidth = appSettings.printPaperWidth || "A4";
       const isA4Full = paperWidth === "A4";
-      const baseFontSize = appSettings.printFontSize || "17px";
+      const is58mm = paperWidth === "58mm";
+      const baseFontSize = isA4Full ? "21px" : (is58mm ? "15.5px" : (appSettings.printFontSize || "18px"));
       const pin3 = getPhonePin3(item.phone);
       const warrantyInfo = calculateWarrantyInfo(item);
       const biayaText = isStatusNoCostYet(item.status) && (!item.biaya || Number(item.biaya) === 0)
@@ -5401,163 +5419,163 @@
         : formatRupiah(item.biaya);
 
       const containerStyle = isA4Full
-        ? "width:100%; max-width:100%; box-sizing:border-box; margin:0; padding:1mm 2mm; font-family:Arial, Helvetica, sans-serif; font-size:20px; color:#000000; background:#ffffff; line-height:1.35;"
-        : `width:${paperWidth === "58mm" ? "58mm" : "80mm"}; max-width:100%; box-sizing:border-box; margin:0 auto; padding:8px; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; color:#000000; background:#ffffff; line-height:1.4;`;
+        ? "width:100%; max-width:100%; box-sizing:border-box; margin:0; padding:4mm 5mm; font-family:Arial, Helvetica, sans-serif; font-size:21px; font-weight:900; color:#000000; background:#ffffff; line-height:1.42; -webkit-font-smoothing:none;"
+        : `width:${is58mm ? "56mm" : "76mm"}; max-width:100%; box-sizing:border-box; margin:0 auto; padding:${is58mm ? "6px 4px" : "8px 6px"}; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:900; color:#000000; background:#ffffff; line-height:1.42; -webkit-font-smoothing:none;`;
 
-      const headerTitleSize = isA4Full ? "36px" : "1.28em";
-      const headerSubSize = isA4Full ? "17.5px" : "0.9em";
-      const badgeTitleSize = isA4Full ? "21px" : "1.05em";
-      const notaValSize = isA4Full ? "34px" : "1.5em";
-      const rowPadY = isA4Full ? "6.5px" : "5px";
-      const sectionGap = isA4Full ? "11px" : "9px";
-      const boxPad = isA4Full ? "12px 16px" : "8px 10px";
+      const headerTitleSize = isA4Full ? "38px" : (is58mm ? "20px" : "24px");
+      const headerSubSize = isA4Full ? "18.5px" : (is58mm ? "13.5px" : "15.5px");
+      const badgeTitleSize = isA4Full ? "22px" : (is58mm ? "14.5px" : "17px");
+      const notaValSize = isA4Full ? "36px" : (is58mm ? "21px" : "25px");
+      const rowPadY = isA4Full ? "7px" : "5px";
+      const sectionGap = isA4Full ? "12px" : "9px";
+      const boxPad = isA4Full ? "13px 16px" : (is58mm ? "7px 8px" : "9px 11px");
       const radiusPx = isA4Full ? "10px" : "7px";
 
       return `
         <div style="${containerStyle}">
           <!-- Header Nama & Alamat Toko Penuh Kanan Kiri -->
-          <div style="width:100%; box-sizing:border-box; text-align:center; margin-bottom:${isA4Full ? "10px" : "8px"}; padding:0;">
-            <div style="width:100%; font-size:${headerTitleSize}; font-weight:900; letter-spacing:2.5px; text-transform:uppercase; line-height:1.15;">${appSettings.printShopName || "ROVCELL SMARTPHONE"}</div>
-            <div style="width:100%; font-size:${headerSubSize}; font-weight:900; margin-top:4px; letter-spacing:0.3px;">${appSettings.printShopAddress || "Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar"}</div>
-            <div style="width:100%; font-size:${headerSubSize}; font-weight:900; margin-top:2px; letter-spacing:0.5px;">${appSettings.printShopPhone || "WA: 0889-0889-0176"}</div>
+          <div style="width:100%; box-sizing:border-box; text-align:center; margin-bottom:${isA4Full ? "12px" : "9px"}; padding:0;">
+            <div style="width:100%; font-size:${headerTitleSize}; font-weight:900; letter-spacing:${is58mm ? "1px" : "2px"}; text-transform:uppercase; line-height:1.15; color:#000000;">${escapeHtml(appSettings.printShopName || "ROVCELL SMARTPHONE")}</div>
+            <div style="width:100%; font-size:${headerSubSize}; font-weight:900; margin-top:4px; line-height:1.3; color:#000000;">${escapeHtml(appSettings.printShopAddress || "Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar")}</div>
+            <div style="width:100%; font-size:${headerSubSize}; font-weight:900; margin-top:3px; letter-spacing:0.4px; color:#000000;">${escapeHtml(appSettings.printShopPhone || "WA: 0889-0889-0176")}</div>
           </div>
 
           <!-- Kotak Judul Penuh Kanan Kiri: NOTA TANDA TERIMA SERVICE -->
-          <div style="width:100%; box-sizing:border-box; text-align:center; margin-bottom:${isA4Full ? "10px" : "8px"};">
-            <div style="display:block; width:100%; box-sizing:border-box; border:2.5px solid #000000; border-radius:${isA4Full ? "8px" : "6px"}; padding:${isA4Full ? "7px 12px" : "5px 8px"}; font-size:${badgeTitleSize}; font-weight:900; letter-spacing:1.2px; text-transform:uppercase;">
+          <div style="width:100%; box-sizing:border-box; text-align:center; margin-bottom:${isA4Full ? "12px" : "9px"};">
+            <div style="display:block; width:100%; box-sizing:border-box; border:3px solid #000000; border-radius:${isA4Full ? "8px" : "6px"}; padding:${isA4Full ? "8px 12px" : "6px 6px"}; font-size:${badgeTitleSize}; font-weight:900; letter-spacing:0.8px; text-transform:uppercase; color:#000000;">
               NOTA TANDA TERIMA SERVICE
             </div>
           </div>
 
           <!-- Garis Pemisah Tebal -->
-          <div style="border-top:3px solid #000000; margin-bottom:${sectionGap};"></div>
+          <div style="border-top:3.5px solid #000000; margin-bottom:${sectionGap};"></div>
 
           <!-- Tabel Kotak: NO. NOTA | PIN CEK STATUS & Cek Proses Online -->
-          <table style="width:100%; border-collapse:collapse; border:2.5px solid #000000; margin-bottom:${sectionGap};">
+          <table style="width:100%; table-layout:fixed; border-collapse:collapse; border:3px solid #000000; margin-bottom:${sectionGap};">
             <tr>
-              <th style="width:${appSettings.printShowPin !== false ? "50%" : "100%"}; border-bottom:2.5px solid #000000; ${appSettings.printShowPin !== false ? "border-right:2.5px solid #000000;" : ""} padding:${isA4Full ? "6px" : "5px"}; text-align:center; font-size:${isA4Full ? "16px" : "0.88em"}; font-weight:900; letter-spacing:0.6px;">
+              <th style="width:${appSettings.printShowPin !== false ? "54%" : "100%"}; border-bottom:3px solid #000000; ${appSettings.printShowPin !== false ? "border-right:3px solid #000000;" : ""} padding:${isA4Full ? "7px" : "5px"}; text-align:center; font-size:${isA4Full ? "17px" : (is58mm ? "13px" : "14.5px")}; font-weight:900; letter-spacing:0.5px; color:#000000;">
                 NO. NOTA
               </th>
               ${
                 appSettings.printShowPin !== false
-                  ? `<th style="width:50%; border-bottom:2.5px solid #000000; padding:${isA4Full ? "6px" : "5px"}; text-align:center; font-size:${isA4Full ? "16px" : "0.88em"}; font-weight:900; letter-spacing:0.6px;">
-                      PIN CEK STATUS
+                  ? `<th style="width:46%; border-bottom:3px solid #000000; padding:${isA4Full ? "7px" : "5px"}; text-align:center; font-size:${isA4Full ? "17px" : (is58mm ? "13px" : "14.5px")}; font-weight:900; letter-spacing:0.5px; color:#000000;">
+                      PIN STATUS
                     </th>`
                   : ""
               }
             </tr>
             <tr>
-              <td style="${appSettings.printShowPin !== false ? "border-right:2.5px solid #000000;" : ""} padding:${isA4Full ? "10px 8px" : "7px 5px"}; text-align:center; font-size:${notaValSize}; font-weight:900; letter-spacing:1.2px;">
-                ${item.nota}
+              <td style="${appSettings.printShowPin !== false ? "border-right:3px solid #000000;" : ""} padding:${isA4Full ? "11px 8px" : "7px 4px"}; text-align:center; font-size:${notaValSize}; font-weight:900; letter-spacing:0.8px; color:#000000; word-break:break-word;">
+                ${escapeHtml(item.nota)}
               </td>
               ${
                 appSettings.printShowPin !== false
-                  ? `<td style="padding:${isA4Full ? "10px 8px" : "7px 5px"}; text-align:center; font-size:${notaValSize}; font-weight:900; letter-spacing:2.5px;">
-                      ${pin3}
+                  ? `<td style="padding:${isA4Full ? "11px 8px" : "7px 4px"}; text-align:center; font-size:${notaValSize}; font-weight:900; letter-spacing:1.8px; color:#000000;">
+                      ${escapeHtml(pin3)}
                     </td>`
                   : ""
               }
             </tr>
             <tr>
-              <td colspan="${appSettings.printShowPin !== false ? "2" : "1"}" style="border-top:2px dashed #000000; padding:${isA4Full ? "6px" : "5px"}; text-align:center; font-size:${isA4Full ? "16.5px" : "0.9em"}; font-weight:900;">
-                Cek Proses Online: rovcell.com
+              <td colspan="${appSettings.printShowPin !== false ? "2" : "1"}" style="border-top:2.5px dashed #000000; padding:${isA4Full ? "7px" : "5px"}; text-align:center; font-size:${isA4Full ? "17.5px" : (is58mm ? "13.5px" : "15.5px")}; font-weight:900; color:#000000;">
+                Cek Online: rovcell.com
               </td>
             </tr>
           </table>
 
           <!-- Tanggal Masuk & Tanggal Keluar -->
-          <table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "8px" : "6px"};">
+          <table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "9px" : "7px"};">
             <tr>
-              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase;">TGL MASUK</td>
-              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900;">${formatDateDDMMYYYY(item.date)}</td>
+              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase; white-space:nowrap; color:#000000;">TGL MASUK</td>
+              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900; color:#000000;">${formatDateDDMMYYYY(item.date)}</td>
             </tr>
             <tr>
-              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase;">TGL KELUAR</td>
-              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900;">${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}</td>
+              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase; white-space:nowrap; color:#000000;">TGL KELUAR</td>
+              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900; color:#000000;">${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}</td>
             </tr>
           </table>
 
           <!-- Garis Putus-Putus -->
-          <div style="border-top:2.5px dashed #000000; margin:${isA4Full ? "8px 0 10px 0" : "6px 0 7px 0"};"></div>
+          <div style="border-top:3px dashed #000000; margin:${isA4Full ? "9px 0 11px 0" : "7px 0 8px 0"};"></div>
 
           <!-- Data Pelanggan & Unit -->
-          <table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "8px" : "6px"};">
+          <table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "9px" : "7px"};">
             <tr>
-              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase;">PELANGGAN</td>
-              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900;">${item.nama}</td>
+              <td style="padding:${rowPadY} 6px ${rowPadY} 0; font-weight:900; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">PELANGGAN</td>
+              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.nama)}</td>
             </tr>
             <tr>
-              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase;">NO. HP / WA</td>
-              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900;">${item.phone}</td>
+              <td style="padding:${rowPadY} 6px ${rowPadY} 0; font-weight:900; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">NO. HP/WA</td>
+              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.phone)}</td>
             </tr>
             <tr>
-              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase;">UNIT / TIPE</td>
-              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900;">${item.merk}</td>
+              <td style="padding:${rowPadY} 6px ${rowPadY} 0; font-weight:900; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">UNIT / TIPE</td>
+              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.merk)}</td>
             </tr>
             <tr>
-              <td style="padding:${rowPadY} 0; font-weight:900; text-transform:uppercase;">KERUSAKAN</td>
-              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900;">${item.kerusakan}</td>
+              <td style="padding:${rowPadY} 6px ${rowPadY} 0; font-weight:900; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">KERUSAKAN</td>
+              <td style="padding:${rowPadY} 0; text-align:right; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.kerusakan)}</td>
             </tr>
           </table>
 
           <!-- Garis Putus-Putus -->
-          <div style="border-top:2.5px dashed #000000; margin:${isA4Full ? "8px 0 10px 0" : "6px 0 8px 0"};"></div>
+          <div style="border-top:3px dashed #000000; margin:${isA4Full ? "9px 0 11px 0" : "7px 0 9px 0"};"></div>
 
           <!-- Status Pengerjaan + Badge -->
-          <table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "10px" : "7px"};">
+          <table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "11px" : "8px"};">
             <tr>
-              <td style="vertical-align:middle; font-weight:900; text-transform:uppercase;">STATUS</td>
+              <td style="vertical-align:middle; font-weight:900; text-transform:uppercase; padding-right:6px; white-space:nowrap; color:#000000;">STATUS</td>
               <td style="text-align:right; vertical-align:middle;">
-                <span style="display:inline-block; border:2.5px solid #000000; border-radius:${isA4Full ? "8px" : "6px"}; padding:${isA4Full ? "4px 16px" : "3px 10px"}; font-weight:900;">
-                  ${item.status}
+                <span style="display:inline-block; border:3px solid #000000; border-radius:${isA4Full ? "8px" : "6px"}; padding:${isA4Full ? "5px 16px" : "4px 10px"}; font-weight:900; color:#000000;">
+                  ${escapeHtml(item.status)}
                 </span>
               </td>
             </tr>
           </table>
 
           <!-- Label & Kotak Keterangan -->
-          <div style="margin-bottom:${isA4Full ? "10px" : "8px"};">
-            <div style="font-size:${isA4Full ? "16.5px" : "0.9em"}; font-weight:900; text-transform:uppercase; margin-bottom:${isA4Full ? "5px" : "4px"};">KETERANGAN:</div>
-            <div style="border:2px solid #000000; border-radius:${isA4Full ? "8px" : "6px"}; padding:${isA4Full ? "9px 14px" : "6px 9px"}; font-weight:900;">
-              ${item.keterangan || "-"}
+          <div style="margin-bottom:${isA4Full ? "11px" : "9px"};">
+            <div style="font-size:${isA4Full ? "17.5px" : (is58mm ? "14px" : "15.5px")}; font-weight:900; text-transform:uppercase; margin-bottom:${isA4Full ? "5px" : "4px"}; color:#000000;">KETERANGAN:</div>
+            <div style="border:2.5px solid #000000; border-radius:${isA4Full ? "8px" : "6px"}; padding:${isA4Full ? "9px 14px" : "7px 9px"}; font-weight:900; word-break:break-word; color:#000000;">
+              ${escapeHtml(item.keterangan || "-")}
             </div>
           </div>
 
           <!-- Informasi Garansi -->
           ${
             appSettings.printShowGaransi !== false
-              ? `<table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "10px" : "7px"};">
+              ? `<table style="width:100%; border-collapse:collapse; margin-bottom:${isA4Full ? "11px" : "8px"};">
                   <tr>
-                    <td style="padding:${isA4Full ? "4px 0" : "3px 0"}; font-weight:900; text-transform:uppercase;">GARANSI</td>
-                    <td style="padding:${isA4Full ? "4px 0" : "3px 0"}; text-align:right; font-weight:900;">${warrantyInfo.label}</td>
+                    <td style="padding:${isA4Full ? "4px 6px 4px 0" : "3px 6px 3px 0"}; font-weight:900; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">GARANSI</td>
+                    <td style="padding:${isA4Full ? "4px 0" : "3px 0"}; text-align:right; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(warrantyInfo.label)}</td>
                   </tr>
                 </table>`
               : ""
           }
 
           <!-- Garis Putus-Putus -->
-          <div style="border-top:2.5px dashed #000000; margin:${isA4Full ? "8px 0 12px 0" : "6px 0 9px 0"};"></div>
+          <div style="border-top:3px dashed #000000; margin:${isA4Full ? "9px 0 12px 0" : "7px 0 9px 0"};"></div>
 
           <!-- Kotak Total Biaya & Pembayaran -->
-          <div style="border:2.5px solid #000000; border-radius:${radiusPx}; padding:${boxPad}; margin-bottom:${isA4Full ? "12px" : "10px"};">
+          <div style="border:3px solid #000000; border-radius:${radiusPx}; padding:${boxPad}; margin-bottom:${isA4Full ? "12px" : "10px"};">
             <table style="width:100%; border-collapse:collapse;">
               <tr>
-                <td style="padding:${isA4Full ? "4px 0 8px 0" : "3px 0 6px 0"}; font-size:${isA4Full ? "21px" : "1.15em"}; font-weight:900; text-transform:uppercase;">TOTAL BIAYA</td>
-                <td style="padding:${isA4Full ? "4px 0 8px 0" : "3px 0 6px 0"}; text-align:right; font-size:${isA4Full ? "22.5px" : "1.22em"}; font-weight:900;">${biayaText}</td>
+                <td style="padding:${isA4Full ? "4px 6px 8px 0" : "3px 6px 6px 0"}; font-size:${isA4Full ? "22px" : (is58mm ? "15px" : "18px")}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">TOTAL BIAYA</td>
+                <td style="padding:${isA4Full ? "4px 0 8px 0" : "3px 0 6px 0"}; text-align:right; font-size:${isA4Full ? "23.5px" : (is58mm ? "16px" : "19px")}; font-weight:900; vertical-align:middle; color:#000000;">${escapeHtml(biayaText)}</td>
               </tr>
               <tr>
                 <td colspan="2" style="border-top:2.5px dashed #000000; padding:0;"></td>
               </tr>
               <tr>
-                <td style="padding:${isA4Full ? "8px 0 4px 0" : "6px 0 3px 0"}; font-size:${isA4Full ? "19.5px" : "1.05em"}; font-weight:900; text-transform:uppercase;">PEMBAYARAN</td>
-                <td style="padding:${isA4Full ? "8px 0 4px 0" : "6px 0 3px 0"}; text-align:right; font-size:${isA4Full ? "20.5px" : "1.1em"}; font-weight:900; text-transform:uppercase;">${item.isPaid ? "LUNAS" : "BELUM LUNAS"}</td>
+                <td style="padding:${isA4Full ? "8px 6px 4px 0" : "6px 6px 3px 0"}; font-size:${isA4Full ? "20.5px" : (is58mm ? "14.5px" : "17px")}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">PEMBAYARAN</td>
+                <td style="padding:${isA4Full ? "8px 0 4px 0" : "6px 0 3px 0"}; text-align:right; font-size:${isA4Full ? "21.5px" : (is58mm ? "15px" : "18px")}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">${item.isPaid ? "LUNAS" : "BELUM LUNAS"}</td>
               </tr>
             </table>
           </div>
 
           <!-- Catatan Kaki Nota -->
-          <div style="width:100%; text-align:center; font-size:${isA4Full ? "16px" : "0.88em"}; font-weight:900; line-height:1.4; padding:0;">
-            ${appSettings.printFooterNote || "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda."}
+          <div style="width:100%; text-align:center; font-size:${isA4Full ? "17px" : (is58mm ? "13px" : "14.5px")}; font-weight:900; line-height:1.4; padding:0; color:#000000;">
+            ${escapeHtml(appSettings.printFooterNote || "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda.")}
           </div>
         </div>
       `;
@@ -5589,7 +5607,6 @@
         previewBox.innerHTML = receiptHtml;
       }
 
-      // Siapkan href langsung pada tombol Cetak Sekarang agar browser mobile tidak memblokir URL scheme Thermer
       const printBtn = document.getElementById("btnExecuteThermalPrint");
       if (printBtn) {
         const ua = navigator.userAgent || "";
@@ -5608,6 +5625,27 @@
     function closeThermalPreviewModal() {
       const modal = document.getElementById("thermalPreviewModal");
       if (modal) modal.classList.add("hidden");
+    }
+
+    function wrapThermalLine(label, value, maxChars) {
+      const prefix = `${label}: `;
+      const fullText = `${prefix}${value}`;
+      if (fullText.length <= maxChars) return [fullText];
+
+      const words = String(value || "").split(/\s+/);
+      const result = [];
+      let currentLine = prefix;
+
+      words.forEach((word) => {
+        if ((currentLine + word).length <= maxChars) {
+          currentLine += (currentLine.endsWith(" ") ? "" : " ") + word;
+        } else {
+          result.push(currentLine.trimEnd());
+          currentLine = "  " + word;
+        }
+      });
+      if (currentLine.trim()) result.push(currentLine.trimEnd());
+      return result;
     }
 
     function buildThermerEscPosReceiptText(item) {
@@ -5650,23 +5688,23 @@
       ];
 
       if (appSettings.printShowPin !== false) {
-        lines.push(lrText("PIN CEK STATUS", pin3));
+        lines.push(lrText("PIN STATUS", pin3));
       }
       lines.push(centerText("Cek Online: rovcell.com"));
       lines.push(sepDash);
       lines.push(lrText("TGL MASUK", formatDateDDMMYYYY(item.date)));
       lines.push(lrText("TGL KELUAR", item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"));
       lines.push(sepDash);
-      lines.push(lrText("PELANGGAN", item.nama || "-"));
-      lines.push(lrText("NO. HP / WA", item.phone || "-"));
-      lines.push(lrText("UNIT / TIPE", item.merk || "-"));
-      lines.push(lrText("KERUSAKAN", item.kerusakan || "-"));
+      lines.push(...wrapThermalLine("PELANGGAN", item.nama || "-", lineWidth));
+      lines.push(lrText("NO. HP/WA", item.phone || "-"));
+      lines.push(...wrapThermalLine("UNIT/TIPE", item.merk || "-", lineWidth));
+      lines.push(...wrapThermalLine("KERUSAKAN", item.kerusakan || "-", lineWidth));
       lines.push(sepDash);
-      lines.push(lrText("STATUS", item.status || "-"));
-      lines.push(`KETERANGAN: ${item.keterangan || "-"}`);
+      lines.push(...wrapThermalLine("STATUS", item.status || "-", lineWidth));
+      lines.push(...wrapThermalLine("KETERANGAN", item.keterangan || "-", lineWidth));
 
       if (appSettings.printShowGaransi !== false) {
-        lines.push(lrText("GARANSI", warrantyInfo.label));
+        lines.push(...wrapThermalLine("GARANSI", warrantyInfo.label, lineWidth));
       }
 
       lines.push(sepEq);
@@ -5681,57 +5719,61 @@
     }
 
     function buildThermerJsonDataUri(item) {
+      const is58mm = appSettings.printPaperWidth === "58mm";
+      const lineWidth = is58mm ? 32 : 42;
+      const sepDash = "-".repeat(lineWidth);
+      const sepEq = "=".repeat(lineWidth);
       const pin3 = getPhonePin3(item.phone);
       const warrantyInfo = calculateWarrantyInfo(item);
       const biayaText = isStatusNoCostYet(item.status) && (!item.biaya || Number(item.biaya) === 0)
         ? "Menunggu Konfirmasi"
         : formatRupiah(item.biaya);
 
-      // Format JSON array resmi sesuai spesifikasi Web Print / URL Scheme aplikasi Thermer
+      // format: 2 = Double Height (Tinggi 2x lipat & tebal agar sangat jelas dibaca di struk thermal)
+      // format: 3 = Double Height + Double Width (Besar maksimal untuk judul & nomor nota)
       const entries = [
-        { type: 0, content: (appSettings.printShopName || "ROVCELL SMARTPHONE").toUpperCase(), bold: 1, align: 1, format: 1 },
-        { type: 0, content: appSettings.printShopAddress || "Jl. Maluku No. 7 Karangtengah Blitar", bold: 0, align: 1, format: 0 },
-        { type: 0, content: appSettings.printShopPhone || "WA: 0889-0889-0176", bold: 0, align: 1, format: 0 },
-        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
-        { type: 0, content: "NOTA TANDA TERIMA SERVICE", bold: 1, align: 1, format: 0 },
-        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
-        { type: 0, content: `NO. NOTA : ${item.nota || "-"}`, bold: 1, align: 0, format: 1 }
+        { type: 0, content: (appSettings.printShopName || "ROVCELL SMARTPHONE").toUpperCase(), bold: 1, align: 1, format: 3 },
+        { type: 0, content: appSettings.printShopAddress || "Jl. Maluku No. 7 Karangtengah Blitar", bold: 1, align: 1, format: 0 },
+        { type: 0, content: appSettings.printShopPhone || "WA: 0889-0889-0176", bold: 1, align: 1, format: 2 },
+        { type: 0, content: sepEq, bold: 1, align: 1, format: 0 },
+        { type: 0, content: "NOTA TANDA TERIMA SERVICE", bold: 1, align: 1, format: 2 },
+        { type: 0, content: sepEq, bold: 1, align: 1, format: 0 },
+        { type: 0, content: `NO. NOTA : ${item.nota || "-"}`, bold: 1, align: 0, format: 2 }
       ];
 
       if (appSettings.printShowPin !== false) {
-        entries.push({ type: 0, content: `PIN STATUS : ${pin3}`, bold: 1, align: 0, format: 0 });
+        entries.push({ type: 0, content: `PIN STATUS : ${pin3}`, bold: 1, align: 0, format: 2 });
       }
 
       entries.push(
-        { type: 0, content: "Cek Online: rovcell.com", bold: 0, align: 1, format: 0 },
-        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
-        { type: 0, content: `TGL MASUK  : ${formatDateDDMMYYYY(item.date)}`, bold: 0, align: 0, format: 0 },
-        { type: 0, content: `TGL KELUAR : ${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}`, bold: 0, align: 0, format: 0 },
-        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
-        { type: 0, content: `PELANGGAN : ${item.nama || "-"}`, bold: 1, align: 0, format: 0 },
-        { type: 0, content: `NO. HP/WA : ${item.phone || "-"}`, bold: 0, align: 0, format: 0 },
-        { type: 0, content: `UNIT/TIPE : ${item.merk || "-"}`, bold: 1, align: 0, format: 0 },
-        { type: 0, content: `KERUSAKAN : ${item.kerusakan || "-"}`, bold: 0, align: 0, format: 0 },
-        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
-        { type: 0, content: `STATUS     : ${item.status || "-"}`, bold: 1, align: 0, format: 0 },
-        { type: 0, content: `KETERANGAN : ${item.keterangan || "-"}`, bold: 0, align: 0, format: 0 }
+        { type: 0, content: "Cek Online: rovcell.com", bold: 1, align: 1, format: 0 },
+        { type: 0, content: sepDash, bold: 1, align: 1, format: 0 },
+        { type: 0, content: `TGL MASUK  : ${formatDateDDMMYYYY(item.date)}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: `TGL KELUAR : ${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: sepDash, bold: 1, align: 1, format: 0 },
+        { type: 0, content: `PELANGGAN : ${item.nama || "-"}`, bold: 1, align: 0, format: 2 },
+        { type: 0, content: `NO. HP/WA : ${item.phone || "-"}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: `UNIT/TIPE : ${item.merk || "-"}`, bold: 1, align: 0, format: 2 },
+        { type: 0, content: `KERUSAKAN : ${item.kerusakan || "-"}`, bold: 1, align: 0, format: 2 },
+        { type: 0, content: sepDash, bold: 1, align: 1, format: 0 },
+        { type: 0, content: `STATUS     : ${item.status || "-"}`, bold: 1, align: 0, format: 2 },
+        { type: 0, content: `KETERANGAN : ${item.keterangan || "-"}`, bold: 1, align: 0, format: 0 }
       );
 
       if (appSettings.printShowGaransi !== false) {
-        entries.push({ type: 0, content: `GARANSI    : ${warrantyInfo.label}`, bold: 0, align: 0, format: 0 });
+        entries.push({ type: 0, content: `GARANSI    : ${warrantyInfo.label}`, bold: 1, align: 0, format: 0 });
       }
 
       entries.push(
-        { type: 0, content: "================================", bold: 0, align: 1, format: 0 },
-        { type: 0, content: `TOTAL BIAYA : ${biayaText}`, bold: 1, align: 0, format: 0 },
-        { type: 0, content: `PEMBAYARAN  : ${item.isPaid ? "LUNAS" : "BELUM LUNAS"}`, bold: 1, align: 0, format: 0 },
-        { type: 0, content: "================================", bold: 0, align: 1, format: 0 },
-        { type: 0, content: appSettings.printFooterNote || "Terima kasih atas kepercayaan Anda.", bold: 0, align: 1, format: 0 },
+        { type: 0, content: sepEq, bold: 1, align: 1, format: 0 },
+        { type: 0, content: `TOTAL BIAYA : ${biayaText}`, bold: 1, align: 0, format: 2 },
+        { type: 0, content: `PEMBAYARAN  : ${item.isPaid ? "LUNAS" : "BELUM LUNAS"}`, bold: 1, align: 0, format: 2 },
+        { type: 0, content: sepEq, bold: 1, align: 1, format: 0 },
+        { type: 0, content: appSettings.printFooterNote || "Terima kasih atas kepercayaan Anda.", bold: 1, align: 1, format: 0 },
         { type: 0, content: " ", bold: 0, align: 0, format: 0 }
       );
 
       const jsonStr = JSON.stringify(entries);
-      // Gunakan format URL scheme resmi Thermer / Bluetooth Print tanpa charset tambahan agar dikenali Android Intent
       return `my.bluetoothprint.scheme://data:application/json,${encodeURIComponent(jsonStr)}`;
     }
 
@@ -5759,11 +5801,9 @@
 
       closeThermalPreviewModal();
 
-      // Pada Android & iOS, kirim data JSON resmi ke aplikasi Thermer (my.bluetoothprint.scheme://)
       if ((isAndroid || isIOS) && activeThermalPrintItem) {
         const thermerSchemeUrl = buildThermerJsonDataUri(activeThermalPrintItem);
 
-        // Salin teks struk ke clipboard sebagai cadangan
         try {
           if (navigator.clipboard && navigator.clipboard.writeText && receiptText) {
             navigator.clipboard.writeText(receiptText).catch(() => {});
@@ -5781,8 +5821,6 @@
 
         showCustomAlert("Membuka aplikasi Thermer... (Teks struk juga tersalin ke clipboard)", true);
 
-        // Biarkan tag <a> mengeksekusi href secara natural jika berasal dari klik langsung,
-        // atau buka via anchor/location.assign serta siapkan fallback window.print jika aplikasi Thermer tidak merespons
         let appOpened = false;
         const onVisibilityChange = () => {
           if (document.hidden) {
@@ -5796,7 +5834,6 @@
           window.location.assign(thermerSchemeUrl);
         }
 
-        // Jika setelah 1.6 detik halaman masih aktif (aplikasi Thermer tidak terpasang/diblokir WebView), jalankan cetak standar browser
         setTimeout(() => {
           document.removeEventListener("visibilitychange", onVisibilityChange);
           if (!appOpened && !document.hidden) {
@@ -5870,7 +5907,6 @@
         canvas.height = 1140;
         const ctx = canvas.getContext("2d");
 
-        // Background dasar + glow atas halus
         ctx.fillStyle = bgMain;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -5897,7 +5933,6 @@
           }
         }
 
-        // Bingkai Kartu Utama
         const pad = 42;
         const cardW = canvas.width - pad * 2;
         const cardH = canvas.height - pad * 2;
@@ -5917,7 +5952,6 @@
         const innerW = canvas.width - innerPad * 2;
         let curY = pad + 64;
 
-        // 1. Header Toko
         if (cfg.showHeader) {
           ctx.fillStyle = textMain;
           ctx.font = "900 36px Orbitron, Arial, sans-serif";
@@ -5931,7 +5965,6 @@
           curY += 42;
         }
 
-        // 2. Pill Nomor Nota (Kiri) & Pill Status (Kanan)
         const pillH = 52;
         const leftPillW = 240;
         ctx.fillStyle = cfg.cardTheme === "light" ? "#e0f2fe" : "rgba(0, 243, 255, 0.08)";
@@ -5947,7 +5980,6 @@
         ctx.textAlign = "center";
         ctx.fillText(item.nota || "ROV-0000", innerPad + leftPillW / 2, curY + 34);
 
-        // Pill Status Kanan
         const statusStr = String(item.status || "-");
         const isCancelled = isStatusCancelled(statusStr);
         const rightPillW = Math.min(340, Math.max(210, statusStr.length * 14 + 64));
@@ -5968,7 +6000,6 @@
 
         curY += pillH + 28;
 
-        // 3. Kotak Timeline 4 Tahap
         const timelineBoxH = 156;
         ctx.fillStyle = boxBg;
         ctx.strokeStyle = borderSubtle;
@@ -5994,7 +6025,6 @@
         ];
         const lineY = curY + 62;
 
-        // Garis penghubung dasar
         ctx.strokeStyle = cfg.cardTheme === "light" ? "#cbd5e1" : "#1e293b";
         ctx.lineWidth = 5;
         ctx.beginPath();
@@ -6002,7 +6032,6 @@
         ctx.lineTo(stepXs[3], lineY);
         ctx.stroke();
 
-        // Garis penghubung aktif menyala
         if (activeIdx > 0) {
           ctx.save();
           ctx.shadowColor = accent;
@@ -6043,7 +6072,6 @@
           ctx.fill();
           ctx.restore();
 
-          // Tanda Centang di dalam lingkaran aktif
           if (isFilled) {
             ctx.strokeStyle = cfg.cardTheme === "light" ? "#ffffff" : "#04101c";
             ctx.lineWidth = 3.5;
@@ -6064,7 +6092,6 @@
 
         curY += timelineBoxH + 24;
 
-        // 4. Kotak Detail Pelanggan, Tanggal, Unit, Kerusakan & Keterangan
         const detailBoxH = 336;
         ctx.fillStyle = boxBg;
         ctx.strokeStyle = borderSubtle;
@@ -6077,7 +6104,6 @@
         const dPadX = innerPad + 28;
         const midX = innerPad + innerW / 2;
 
-        // Baris 1: NAMA PELANGGAN
         ctx.textAlign = "left";
         ctx.fillStyle = accent;
         ctx.font = "800 14px Arial, sans-serif";
@@ -6087,7 +6113,6 @@
         ctx.font = "900 22px Arial, sans-serif";
         ctx.fillText(item.nama || "-", dPadX, curY + 66);
 
-        // Garis horizontal 1
         ctx.strokeStyle = borderSubtle;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -6095,7 +6120,6 @@
         ctx.lineTo(innerPad + innerW, curY + 88);
         ctx.stroke();
 
-        // Baris 2: Masuk (Kiri) | Keluar (Kanan)
         const masukTxt = cfg.showDates ? formatDateDDMMYYYY(item.date) : "-";
         const keluarTxt = cfg.showDates ? (item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-") : "-";
 
@@ -6115,19 +6139,16 @@
         ctx.font = "900 17px Arial, sans-serif";
         ctx.fillText(keluarTxt, midX + 24 + keluarLabelW, curY + 124);
 
-        // Garis vertikal pemisah Masuk/Keluar & Unit/Kerusakan
         ctx.beginPath();
         ctx.moveTo(midX, curY + 88);
         ctx.lineTo(midX, curY + 256);
         ctx.stroke();
 
-        // Garis horizontal 2
         ctx.beginPath();
         ctx.moveTo(innerPad, curY + 146);
         ctx.lineTo(innerPad + innerW, curY + 146);
         ctx.stroke();
 
-        // Baris 3: Unit HP (Kiri) | Kerusakan (Kanan)
         ctx.fillStyle = textMuted;
         ctx.font = "700 15px Arial, sans-serif";
         ctx.fillText("Unit HP", dPadX, curY + 180);
@@ -6146,13 +6167,11 @@
         const issueShort = cfg.showIssue ? String(item.kerusakan || "-").slice(0, 22) : "-";
         ctx.fillText(issueShort, midX + 24, curY + 216);
 
-        // Garis horizontal 3
         ctx.beginPath();
         ctx.moveTo(innerPad, curY + 256);
         ctx.lineTo(innerPad + innerW, curY + 256);
         ctx.stroke();
 
-        // Baris 4: Ket: ...
         ctx.fillStyle = textMuted;
         ctx.font = "700 17px Arial, sans-serif";
         ctx.fillText("Ket: ", dPadX, curY + 302);
@@ -6164,7 +6183,6 @@
 
         curY += detailBoxH + 22;
 
-        // 5. Kotak Informasi Garansi
         const garansiBoxH = 98;
         ctx.fillStyle = cfg.cardTheme === "light" ? "#f1f5f9" : "rgba(15, 32, 52, 0.85)";
         ctx.strokeStyle = borderSubtle;
@@ -6189,7 +6207,6 @@
 
         curY += garansiBoxH + 22;
 
-        // 6. Kotak Total Biaya & Badge Status Pembayaran
         const costBoxH = 122;
         ctx.fillStyle = boxBg;
         ctx.strokeStyle = accent;
@@ -6236,7 +6253,6 @@
 
         curY += costBoxH + 24;
 
-        // 7. Pill Footer Bawah
         const footerBoxH = 54;
         ctx.fillStyle = boxBg;
         ctx.strokeStyle = accent;
@@ -6465,7 +6481,6 @@
       setTxt("heroPaidRatioLabel", `${paidCount} Lunas • ${unpaidCount} Belum Lunas`);
       setTxt("financeListSummaryPill", `${validTransactions.length} Transaksi`);
 
-      // Rekap Per Teknisi
       const perTechContainer = document.getElementById("perTechnicianReportList");
       if (perTechContainer) {
         perTechContainer.innerHTML = Object.values(techMap).map((t) => `
@@ -6485,7 +6500,6 @@
         `).join("");
       }
 
-      // Ringkasan Hari Ini vs Bulan Ini
       const now = new Date();
       const todayIso = now.toISOString().split("T")[0];
       const monthPrefix = todayIso.slice(0, 7);
@@ -6518,7 +6532,6 @@
       setTxt("statMonthlyTech", formatRupiah(monthlyData.t));
       setTxt("statMonthlyShop", formatRupiah(monthlyData.s));
 
-      // Daftar Kartu Transaksi
       const cardsBox = document.getElementById("techReportCardsContainer");
       if (cardsBox) {
         if (validTransactions.length === 0) {
@@ -6625,7 +6638,7 @@
       document.getElementById("printShopPhone").value = appSettings.printShopPhone || "WA: 0889-0889-0176";
       document.getElementById("printShopAddress").value = appSettings.printShopAddress || "Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar";
       document.getElementById("printPaperWidth").value = appSettings.printPaperWidth || "A4";
-      document.getElementById("printFontSize").value = appSettings.printFontSize || "15px";
+      document.getElementById("printFontSize").value = appSettings.printFontSize || "18px";
       document.getElementById("printFooterNote").value = appSettings.printFooterNote || "";
       document.getElementById("printShowGaransi").checked = appSettings.printShowGaransi !== false;
       document.getElementById("printShowPin").checked = appSettings.printShowPin !== false;
@@ -6825,7 +6838,7 @@
       appSettings.printShopPhone = document.getElementById("printShopPhone").value.trim();
       appSettings.printShopAddress = document.getElementById("printShopAddress").value.trim();
       appSettings.printPaperWidth = document.getElementById("printPaperWidth").value || "A4";
-      appSettings.printFontSize = document.getElementById("printFontSize").value || "15px";
+      appSettings.printFontSize = document.getElementById("printFontSize").value || "18px";
       appSettings.printFooterNote = document.getElementById("printFooterNote").value.trim();
       appSettings.printShowGaransi = document.getElementById("printShowGaransi").checked;
       appSettings.printShowPin = document.getElementById("printShowPin").checked;
@@ -7075,7 +7088,6 @@
       initDraggableScrollToTopButton();
       renderRecentSearchChips();
 
-      // Cek sesi login tersimpan
       try {
         if (localStorage.getItem("rovcell_admin_session") === "true") {
           isAdminLoggedIn = true;
@@ -7100,7 +7112,6 @@
       applyFinancePreset("month");
       refreshAllUIComponents();
 
-      // Enter key listener untuk input pencarian
       document.getElementById("searchNotaInput")?.addEventListener("keydown", (e) => {
         if (e.key === "Enter") searchService();
       });
