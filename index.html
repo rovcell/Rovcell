@@ -5662,6 +5662,60 @@
       return lines.join("\n");
     }
 
+    function buildThermerJsonDataUri(item) {
+      const pin3 = getPhonePin3(item.phone);
+      const warrantyInfo = calculateWarrantyInfo(item);
+      const biayaText = isStatusNoCostYet(item.status) && (!item.biaya || Number(item.biaya) === 0)
+        ? "Menunggu Konfirmasi"
+        : formatRupiah(item.biaya);
+
+      // Format JSON array resmi sesuai spesifikasi Web Print / URL Scheme aplikasi Thermer
+      const entries = [
+        { type: 0, content: (appSettings.printShopName || "ROVCELL SMARTPHONE").toUpperCase(), bold: 1, align: 1, format: 1 },
+        { type: 0, content: appSettings.printShopAddress || "Jl. Maluku No. 7 Karangtengah Blitar", bold: 0, align: 1, format: 0 },
+        { type: 0, content: appSettings.printShopPhone || "WA: 0889-0889-0176", bold: 0, align: 1, format: 0 },
+        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
+        { type: 0, content: "NOTA TANDA TERIMA SERVICE", bold: 1, align: 1, format: 0 },
+        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
+        { type: 0, content: `NO. NOTA : ${item.nota || "-"}`, bold: 1, align: 0, format: 1 }
+      ];
+
+      if (appSettings.printShowPin !== false) {
+        entries.push({ type: 0, content: `PIN STATUS : ${pin3}`, bold: 1, align: 0, format: 0 });
+      }
+
+      entries.push(
+        { type: 0, content: "Cek Online: rovcell.com", bold: 0, align: 1, format: 0 },
+        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
+        { type: 0, content: `TGL MASUK  : ${formatDateDDMMYYYY(item.date)}`, bold: 0, align: 0, format: 0 },
+        { type: 0, content: `TGL KELUAR : ${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}`, bold: 0, align: 0, format: 0 },
+        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
+        { type: 0, content: `PELANGGAN : ${item.nama || "-"}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: `NO. HP/WA : ${item.phone || "-"}`, bold: 0, align: 0, format: 0 },
+        { type: 0, content: `UNIT/TIPE : ${item.merk || "-"}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: `KERUSAKAN : ${item.kerusakan || "-"}`, bold: 0, align: 0, format: 0 },
+        { type: 0, content: "--------------------------------", bold: 0, align: 1, format: 0 },
+        { type: 0, content: `STATUS     : ${item.status || "-"}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: `KETERANGAN : ${item.keterangan || "-"}`, bold: 0, align: 0, format: 0 }
+      );
+
+      if (appSettings.printShowGaransi !== false) {
+        entries.push({ type: 0, content: `GARANSI    : ${warrantyInfo.label}`, bold: 0, align: 0, format: 0 });
+      }
+
+      entries.push(
+        { type: 0, content: "================================", bold: 0, align: 1, format: 0 },
+        { type: 0, content: `TOTAL BIAYA : ${biayaText}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: `PEMBAYARAN  : ${item.isPaid ? "LUNAS" : "BELUM LUNAS"}`, bold: 1, align: 0, format: 0 },
+        { type: 0, content: "================================", bold: 0, align: 1, format: 0 },
+        { type: 0, content: appSettings.printFooterNote || "Terima kasih atas kepercayaan Anda.", bold: 0, align: 1, format: 0 },
+        { type: 0, content: " ", bold: 0, align: 0, format: 0 }
+      );
+
+      const jsonStr = JSON.stringify(entries);
+      return `data:application/json;charset=utf-8,${encodeURIComponent(jsonStr)}`;
+    }
+
     function executeThermalPrint() {
       if (!activeThermalPrintItem && !currentReceiptHtmlForPrint) return;
 
@@ -5674,15 +5728,15 @@
 
       closeThermalPreviewModal();
 
-      // Jika dibuka di Android atau iOS (iPhone/iPad), langsung arahkan ke aplikasi printer Thermer
-      if ((isAndroid || isIOS) && receiptText) {
-        const encodedText = encodeURIComponent(receiptText);
-        const thermerUrl = `thermer://print?text=${encodedText}`;
+      // Pada Android & iOS, kirim data JSON resmi ke aplikasi Thermer (my.bluetoothprint.scheme://)
+      if ((isAndroid || isIOS) && activeThermalPrintItem) {
+        const jsonDataUri = buildThermerJsonDataUri(activeThermalPrintItem);
+        const thermerSchemeUrl = `my.bluetoothprint.scheme://${jsonDataUri}`;
 
         try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
+          if (navigator.clipboard && navigator.clipboard.writeText && receiptText) {
             navigator.clipboard.writeText(receiptText).catch(() => {});
-          } else {
+          } else if (receiptText) {
             const tempArea = document.createElement("textarea");
             tempArea.value = receiptText;
             tempArea.style.position = "fixed";
@@ -5694,27 +5748,8 @@
           }
         } catch (e) {}
 
-        showCustomAlert(
-          isIOS
-            ? "Membuka aplikasi Thermer di iOS (teks nota juga disalin ke clipboard)..."
-            : "Mengirim nota ke aplikasi printer Thermer...",
-          true
-        );
-
-        window.location.href = thermerUrl;
-
-        // Fallback khusus iOS jika aplikasi Thermer belum terpasang atau tidak merespons dalam 1.8 detik
-        if (isIOS && currentReceiptHtmlForPrint) {
-          setTimeout(() => {
-            if (!document.hidden) {
-              const printArea = document.getElementById("printReceiptArea");
-              if (printArea) {
-                printArea.innerHTML = currentReceiptHtmlForPrint;
-                window.print();
-              }
-            }
-          }, 1800);
-        }
+        showCustomAlert("Mengirim nota JSON ke aplikasi printer Thermer...", true);
+        window.location.href = thermerSchemeUrl;
         return;
       }
 
