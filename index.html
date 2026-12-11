@@ -49,579 +49,16 @@
 
   <script>
     tailwind.config = {
-// Track live print/service-receipt settings revision and last-updated timestamp
-let receiptSettingsRevision = 0;
-let receiptSettingsUpdatedAt = new Date().toISOString();
-
-function bumpReceiptSettingsRevision() {
-  receiptSettingsRevision += 1;
-  receiptSettingsUpdatedAt = new Date().toISOString();
-  return {
-    revision: receiptSettingsRevision,
-    updatedAt: receiptSettingsUpdatedAt,
-  };
-}
-
-function getLatestReceiptSettings() {
-  // Always read directly from current state/storage so stale cached values are never used
-  const baseSettings =
-    typeof getPrintSettings === 'function'
-      ? getPrintSettings()
-      : typeof loadPrintSettings === 'function'
-      ? loadPrintSettings()
-      : typeof appSettings !== 'undefined' && appSettings.printSettings
-      ? appSettings.printSettings
-      : typeof settings !== 'undefined' && settings.print
-      ? settings.print
-      : {};
-
-  return {
-    ...baseSettings,
-    _revision: receiptSettingsRevision,
-    _updatedAt: receiptSettingsUpdatedAt,
-  };
-}
-
-function refreshOpenReceiptPreviewIfAny() {
-  try {
-    const previewContainer =
-      document.getElementById('receiptPreview') ||
-      document.getElementById('receipt-preview') ||
-      document.getElementById('notaPreview') ||
-      document.querySelector('[data-receipt-preview]');
-
-    if (!previewContainer) return;
-
-    const isVisible =
-      previewContainer.offsetParent !== null ||
-      !previewContainer.classList.contains('hidden');
-
-    if (!isVisible) return;
-
-    const activeRecord =
-      typeof getActiveServiceRecord === 'function'
-        ? getActiveServiceRecord()
-        : typeof currentServiceRecord !== 'undefined'
-        ? currentServiceRecord
-        : typeof selectedService !== 'undefined'
-        ? selectedService
-        : null;
-
-    if (!activeRecord) return;
-
-    const latestSettings = getLatestReceiptSettings();
-    const freshHtml = buildThermalReceiptHtml(activeRecord, latestSettings);
-    previewContainer.innerHTML = freshHtml;
-    previewContainer.setAttribute('data-settings-rev', String(receiptSettingsRevision));
-    previewContainer.setAttribute('data-settings-updated', receiptSettingsUpdatedAt);
-  } catch (err) {
-    console.warn('Gagal menyegarkan pratinjau nota secara otomatis:', err);
-  }
-}
-
-function formatReceiptDateTime(record, latestSettings) {
-  const showDateTime =
-    latestSettings.showDateTime !== false &&
-    latestSettings.includeDateTime !== false &&
-    latestSettings.hideDateTime !== true;
-
-  if (!showDateTime) return '';
-
-  const rawDate =
-    record?.updatedAt ||
-    record?.tanggalMasuk ||
-    record?.createdAt ||
-    record?.date ||
-    Date.now();
-  const parsedDate = new Date(rawDate);
-  const validDate = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
-
-  try {
-    return validDate.toLocaleString('id-ID', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  } catch (_) {
-    return validDate.toISOString().replace('T', ' ').slice(0, 16);
-  }
-}
-
-function resolveOnlineStatusBadge(record, latestSettings) {
-  const showOnlineStatus =
-    latestSettings.showOnlineStatus !== false &&
-    latestSettings.includeOnlineStatus !== false &&
-    latestSettings.hideOnlineStatus !== true;
-
-  if (!showOnlineStatus) return '';
-
-  const customStatusText =
-    latestSettings.onlineStatusText ||
-    latestSettings.customOnlineStatus ||
-    '';
-
-  if (customStatusText.trim()) {
-    return customStatusText.trim();
-  }
-
-  const isOnline =
-    typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'
-      ? navigator.onLine
-      : true;
-
-  if (record && typeof record.onlineStatus === 'string' && record.onlineStatus.trim()) {
-    return record.onlineStatus.trim();
-  }
-
-  return isOnline ? 'Status: Online' : 'Status: Offline';
-}
-
-function escapeReceiptHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-function buildThermalReceiptHtml(record, latestSettings) {
-  const s = latestSettings || getLatestReceiptSettings();
-  const notaConfig = s.notaTerimaService || s.notaService || s.serviceNota || {};
-
-  const paperWidthMm = Number(s.paperWidth || s.thermalWidth || s.widthMm || 58);
-  const baseFontPx = Math.max(
-    9,
-    Math.min(20, Number(s.fontSize || notaConfig.fontSize || 12) || 12)
-  );
-
-  const storeName =
-    notaConfig.storeName ||
-    notaConfig.shopName ||
-    s.storeName ||
-    s.shopName ||
-    s.businessName ||
-    'LAYANAN SERVICE';
-
-  const storeAddress =
-    notaConfig.address ||
-    notaConfig.storeAddress ||
-    s.address ||
-    s.storeAddress ||
-    '';
-
-  const storePhone =
-    notaConfig.phone ||
-    notaConfig.storePhone ||
-    s.phone ||
-    s.storePhone ||
-    '';
-
-  const notaTitle =
-    notaConfig.title ||
-    notaConfig.heading ||
-    s.notaTitle ||
-    'NOTA TERIMA SERVICE';
-
-  const notaNotes =
-    notaConfig.notes ||
-    notaConfig.terms ||
-    notaConfig.defaultNotes ||
-    s.notaNotes ||
-    '';
-
-  const footerText =
-    s.footerText ||
-    s.footer ||
-    notaConfig.footerText ||
-    notaConfig.footer ||
-    'Terima kasih atas kepercayaan Anda.';
-
-  const dateTimeLabel = formatReceiptDateTime(record, s);
-  const onlineStatusLabel = resolveOnlineStatusBadge(record, s);
-
-  const ticketCode =
-    record?.noNota ||
-    record?.kodeService ||
-    record?.ticketId ||
-    record?.id ||
-    '-';
-
-  const customerName =
-    record?.namaPelanggan ||
-    record?.pelanggan ||
-    record?.customerName ||
-    record?.nama ||
-    '-';
-
-  const customerPhone =
-    record?.noHp ||
-    record?.telepon ||
-    record?.phone ||
-    '';
-
-  const deviceName =
-    record?.perangkat ||
-    record?.unit ||
-    record?.device ||
-    record?.model ||
-    '-';
-
-  const complaintText =
-    record?.keluhan ||
-    record?.kerusakan ||
-    record?.issue ||
-    record?.complaint ||
-    '-';
-
-  const estimateCost =
-    record?.estimasiBiaya ||
-    record?.biaya ||
-    record?.estimate ||
-    '';
-
-  return `
-    <div class="thermal-receipt-sheet" style="
-      width: 100%;
-      box-sizing: border-box;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: ${baseFontPx}px;
-      line-height: 1.42;
-      color: #111827;
-      background: #ffffff;
-      padding: 4px 2px;
-      word-break: break-word;
-      overflow-wrap: anywhere;
-    ">
-      <div style="text-align: center; margin-bottom: 8px;">
-        <div style="font-size: ${Math.round(baseFontPx * 1.25)}px; font-weight: 700; letter-spacing: 0.03em;">
-          ${escapeReceiptHtml(storeName)}
-        </div>
-        ${
-          storeAddress
-            ? `<div style="font-size: ${Math.round(baseFontPx * 0.9)}px; color: #374151; margin-top: 2px;">${escapeReceiptHtml(storeAddress)}</div>`
-            : ''
-        }
-        ${
-          storePhone
-            ? `<div style="font-size: ${Math.round(baseFontPx * 0.9)}px; color: #374151;">Telp: ${escapeReceiptHtml(storePhone)}</div>`
-            : ''
-        }
-        <div style="margin-top: 6px; padding: 3px 6px; border-top: 1px dashed #111827; border-bottom: 1px dashed #111827; font-weight: 700; font-size: ${Math.round(baseFontPx * 1.05)}px;">
-          ${escapeReceiptHtml(notaTitle)}
-        </div>
-      </div>
-
-      ${
-        dateTimeLabel || onlineStatusLabel
-          ? `<div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: ${Math.round(baseFontPx * 0.85)}px; color: #374151; margin-bottom: 8px; flex-wrap: wrap;">
-              <span>${escapeReceiptHtml(dateTimeLabel)}</span>
-              ${
-                onlineStatusLabel
-                  ? `<span style="font-weight: 600;">${escapeReceiptHtml(onlineStatusLabel)}</span>`
-                  : ''
-              }
-            </div>`
-          : ''
-      }
-
-      <div style="border-top: 1px dashed #9ca3af; padding-top: 6px; margin-bottom: 8px;">
-        <div><strong>No. Nota:</strong> ${escapeReceiptHtml(ticketCode)}</div>
-        <div><strong>Pelanggan:</strong> ${escapeReceiptHtml(customerName)}</div>
-        ${
-          customerPhone
-            ? `<div><strong>HP:</strong> ${escapeReceiptHtml(customerPhone)}</div>`
-            : ''
-        }
-        <div><strong>Unit/Perangkat:</strong> ${escapeReceiptHtml(deviceName)}</div>
-        <div><strong>Keluhan:</strong> ${escapeReceiptHtml(complaintText)}</div>
-        ${
-          estimateCost !== '' && estimateCost !== null && estimateCost !== undefined
-            ? `<div><strong>Estimasi:</strong> ${escapeReceiptHtml(estimateCost)}</div>`
-            : ''
-        }
-      </div>
-
-      ${
-        notaNotes
-          ? `<div style="border-top: 1px dashed #9ca3af; padding-top: 6px; margin-bottom: 8px; font-size: ${Math.round(baseFontPx * 0.9)}px; color: #1f2937;">
-              <div style="font-weight: 700; margin-bottom: 2px;">Catatan Nota Service:</div>
-              <div>${escapeReceiptHtml(notaNotes)}</div>
-            </div>`
-          : ''
-      }
-
-      <div style="border-top: 1px dashed #111827; padding-top: 8px; text-align: center; font-size: ${Math.round(baseFontPx * 0.92)}px; color: #111827;">
-        <div>${escapeReceiptHtml(footerText)}</div>
-        <div style="font-size: ${Math.round(baseFontPx * 0.72)}px; color: #6b7280; margin-top: 4px;">
-          Lebar Kertas: ${escapeReceiptHtml(paperWidthMm)}mm • Rev #${escapeReceiptHtml(s._revision ?? receiptSettingsRevision)}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-// Hook into existing save settings flow if present so saving immediately bumps revision & refreshes preview
-if (typeof window.savePrintSettings === 'function') {
-  const originalSavePrintSettings = window.savePrintSettings;
-  window.savePrintSettings = function (...args) {
-    const result = originalSavePrintSettings.apply(this, args);
-    bumpReceiptSettingsRevision();
-    refreshOpenReceiptPreviewIfAny();
-    return result;
-  };
-}
-
-if (typeof window.saveServiceReceiptSettings === 'function') {
-  const originalSaveServiceReceiptSettings = window.saveServiceReceiptSettings;
-  window.saveServiceReceiptSettings = function (...args) {
-    const result = originalSaveServiceReceiptSettings.apply(this, args);
-    bumpReceiptSettingsRevision();
-    refreshOpenReceiptPreviewIfAny();
-    return result;
-  };
-}
-
-async function renderFreshOffscreenThermalCanvas(record, latestSettings) {
-  const s = latestSettings || getLatestReceiptSettings();
-  const paperWidthMm = Number(s.paperWidth || s.thermalWidth || s.widthMm || 58);
-
-  // Target thermal content column width in pixels (e.g., ~300px for 58mm, ~420px for 80mm)
-  const contentWidthPx = paperWidthMm >= 75 ? 420 : 300;
-  const generousMarginPx = Math.max(28, Math.round(contentWidthPx * 0.1));
-  const exportWidthPx = contentWidthPx + generousMarginPx * 2;
-
-  // Create a completely isolated offscreen host away from any existing preview DOM node
-  const offscreenHost = document.createElement('div');
-  offscreenHost.setAttribute('aria-hidden', 'true');
-  offscreenHost.style.position = 'fixed';
-  offscreenHost.style.left = '-10000px';
-  offscreenHost.style.top = '0';
-  offscreenHost.style.width = `${exportWidthPx}px`;
-  offscreenHost.style.padding = `${generousMarginPx}px`;
-  offscreenHost.style.boxSizing = 'border-box';
-  offscreenHost.style.backgroundColor = '#ffffff';
-  offscreenHost.style.zIndex = '-1';
-  offscreenHost.style.pointerEvents = 'none';
-
-  const receiptCard = document.createElement('div');
-  receiptCard.style.width = `${contentWidthPx}px`;
-  receiptCard.style.margin = '0 auto';
-  receiptCard.style.boxSizing = 'border-box';
-  receiptCard.style.backgroundColor = '#ffffff';
-  receiptCard.innerHTML = buildThermalReceiptHtml(record, s);
-
-  offscreenHost.appendChild(receiptCard);
-  document.body.appendChild(offscreenHost);
-
-  try {
-    // Allow layout and webfont metrics to settle cleanly
-    if (document.fonts && document.fonts.ready) {
-      await document.fonts.ready;
-    }
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
-    const measuredContentWidth = Math.max(
-      contentWidthPx,
-      Math.ceil(receiptCard.scrollWidth || receiptCard.getBoundingClientRect().width)
-    );
-    const measuredContentHeight = Math.max(
-      120,
-      Math.ceil(receiptCard.scrollHeight || receiptCard.getBoundingClientRect().height)
-    );
-
-    let sourceCanvas = null;
-
-    if (typeof window.html2canvas === 'function') {
-      sourceCanvas = await window.html2canvas(offscreenHost, {
-        backgroundColor: '#ffffff',
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        width: measuredContentWidth + generousMarginPx * 2,
-        height: measuredContentHeight + generousMarginPx * 2,
-        windowWidth: measuredContentWidth + generousMarginPx * 2,
-        windowHeight: measuredContentHeight + generousMarginPx * 2,
-      });
-    } else {
-      // Fallback SVG foreignObject rasterization if html2canvas is unavailable
-      const totalWidth = measuredContentWidth + generousMarginPx * 2;
-      const totalHeight = measuredContentHeight + generousMarginPx * 2;
-      const serialized = new XMLSerializer().serializeToString(offscreenHost);
-      const svgMarkup = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="${totalWidth}" height="${totalHeight}">
-          <foreignObject width="100%" height="100%">
-            <div xmlns="http://www.w3.org/1999/xhtml">${serialized}</div>
-          </foreignObject>
-        </svg>
-      `;
-      const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-      const svgUrl = URL.createObjectURL(svgBlob);
-
-      try {
-        const img = await new Promise((resolve, reject) => {
-          const image = new Image();
-          image.onload = () => resolve(image);
-          image.onerror = reject;
-          image.src = svgUrl;
-        });
-
-        sourceCanvas = document.createElement('canvas');
-        sourceCanvas.width = totalWidth * 2;
-        sourceCanvas.height = totalHeight * 2;
-        const sCtx = sourceCanvas.getContext('2d');
-        sCtx.fillStyle = '#ffffff';
-        sCtx.fillRect(0, 0, sourceCanvas.width, sourceCanvas.height);
-        sCtx.drawImage(img, 0, 0, sourceCanvas.width, sourceCanvas.height);
-      } finally {
-        URL.revokeObjectURL(svgUrl);
-      }
-    }
-
-    // Build final output canvas with guaranteed generous margins and vertical/horizontal auto-fit
-    const finalCanvas = document.createElement('canvas');
-    const outputWidth = 1080;
-    const outputHeight = Math.max(
-      640,
-      Math.round(
-        ((measuredContentHeight + generousMarginPx * 2) /
-          (measuredContentWidth + generousMarginPx * 2)) *
-          outputWidth
-      )
-    );
-
-    finalCanvas.width = outputWidth;
-    finalCanvas.height = outputHeight;
-
-    const ctx = finalCanvas.getContext('2d');
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
-
-    const outerMarginX = Math.round(outputWidth * 0.06);
-    const outerMarginY = Math.round(outputHeight * 0.05);
-    const availableW = Math.max(100, outputWidth - outerMarginX * 2);
-    const availableH = Math.max(100, outputHeight - outerMarginY * 2);
-
-    // Auto-fit horizontally and vertically with generous outer margin so nothing is clipped
-    const fitScale = Math.min(
-      availableW / sourceCanvas.width,
-      availableH / sourceCanvas.height,
-      1.25
-    );
-
-    const drawW = Math.round(sourceCanvas.width * fitScale);
-    const drawH = Math.round(sourceCanvas.height * fitScale);
-    const drawX = Math.round((outputWidth - drawW) / 2);
-    const drawY = Math.round((outputHeight - drawH) / 2);
-
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(sourceCanvas, drawX, drawY, drawW, drawH);
-
-    return finalCanvas;
-  } finally {
-    if (offscreenHost && offscreenHost.parentNode) {
-      offscreenHost.parentNode.removeChild(offscreenHost);
-    }
-  }
-}
-
-async function handleSimpanPngThermal(recordOverride = null) {
-  try {
-    const targetRecord =
-      recordOverride ||
-      (typeof getActiveServiceRecord === 'function'
-        ? getActiveServiceRecord()
-        : typeof currentServiceRecord !== 'undefined'
-        ? currentServiceRecord
-        : typeof selectedService !== 'undefined'
-        ? selectedService
-        : null);
-
-    if (!targetRecord) {
-      if (typeof showToast === 'function') {
-        showToast('Tidak ada data service yang dipilih untuk disimpan.', 'error');
-      }
-      return;
-    }
-
-    // Fetch latest live settings directly (including Nota Terima Service, date/time, font size, footer, online status)
-    const latestSettings = getLatestReceiptSettings();
-    const canvas = await renderFreshOffscreenThermalCanvas(targetRecord, latestSettings);
-
-    const ticketCode = String(
-      targetRecord.noNota ||
-        targetRecord.kodeService ||
-        targetRecord.ticketId ||
-        targetRecord.id ||
-        'nota-service'
-    )
-      .trim()
-      .replace(/[^a-zA-Z0-9-_]+/g, '-');
-
-    const revSuffix = `rev${latestSettings._revision ?? receiptSettingsRevision}`;
-    const filename = `nota-thermal-${ticketCode}-${revSuffix}.png`;
-
-    await new Promise((resolve, reject) => {
-      canvas.toBlob((blob) => {
-        if (!blob) {
-          reject(new Error('Gagal menghasilkan blob PNG thermal.'));
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        resolve();
-      }, 'image/png');
-    });
-
-    if (typeof showToast === 'function') {
-      showToast(`PNG Thermal tersimpan (${filename}).`, 'success');
-    }
-  } catch (err) {
-    console.error('Gagal menyimpan PNG Thermal:', err);
-    if (typeof showToast === 'function') {
-      showToast('Terjadi kesalahan saat mengekspor PNG Thermal.', 'error');
-    }
-  }
-}
-
-window.bumpReceiptSettingsRevision = bumpReceiptSettingsRevision;
-window.refreshOpenReceiptPreviewIfAny = refreshOpenReceiptPreviewIfAny;
-window.handleSimpanPngThermal = handleSimpanPngThermal;
-
-      const originalDisabled = btn.disabled;
-      btn.disabled = true;
-      try {
-        const latestSettings = applySavedPrintSettings(getLiveReceiptSettings());
-        const activeEntry =
-          window.currentServiceEntry ||
-          window.selectedEntry ||
-          (typeof currentEntry !== 'undefined' ? currentEntry : null) ||
-          null;
-        await exportThermalPngCrisp(activeEntry, latestSettings);
-      } catch (err) {
-        console.error('Error generating thermal PNG:', err);
-      } finally {
-        btn.disabled = originalDisabled;
-      }
-    },
-    true
-  );
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bindLiveThermalReceiptSync);
-} else {
-  bindLiveThermalReceiptSync();
-}
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              blue: '#00f3ff',
+              dark: '#050b14',
+              card: '#0a192f',
+              border: '#1e3a8a',
+              glow: 'rgba(0, 243, 255, 0.3)'
+            }
           },
           fontFamily: {
             orbitron: ['Orbitron', 'sans-serif'],
@@ -2643,10 +2080,6 @@ if (document.readyState === 'loading') {
                 <input type="checkbox" id="receiptShowTrackingUrl" class="rounded text-neon-blue bg-neon-dark border-neon-border">
                 <span>Tampilkan Info Cek Online</span>
               </label>
-              <label class="flex items-center space-x-2 text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="receiptShowDateTime" class="rounded text-neon-blue bg-neon-dark border-neon-border">
-                <span>Tampilkan Tanggal &amp; Jam</span>
-              </label>
             </div>
           </div>
 
@@ -3662,7 +3095,6 @@ if (document.readyState === 'loading') {
       detailMode: "compact",
       showPin: true,
       showTrackingUrl: true,
-      showDateTime: true,
       footerNote: "Simpan nota tanda terima ini sebagai bukti pengambilan unit. Cek progres service online di rovcell.com."
     };
 
@@ -4462,33 +3894,6 @@ if (document.readyState === 'loading') {
       const parts = isoDate.split("-");
       if (parts.length !== 3) return isoDate;
       return `${parts[2]}-${parts[1]}-${parts[0]}`;
-    }
-
-    function formatReceiptDateTime(item) {
-      const dateStr = item && item.date ? formatDateDDMMYYYY(item.date) : formatDateDDMMYYYY(getTodayIsoDateStr());
-      let timeStr = "";
-      if (item && item.createdTime && typeof item.createdTime === "string") {
-        timeStr = item.createdTime.trim();
-      } else if (item && item.createdAt) {
-        const d = new Date(item.createdAt);
-        if (!isNaN(d.getTime())) {
-          timeStr = d.toLocaleTimeString("id-ID", {
-            timeZone: "Asia/Jakarta",
-            hour: "2-digit",
-            minute: "2-digit",
-            hour12: false
-          }).replace(/\./g, ":");
-        }
-      }
-      if (!timeStr) {
-        timeStr = new Date().toLocaleTimeString("id-ID", {
-          timeZone: "Asia/Jakarta",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        }).replace(/\./g, ":");
-      }
-      return `${dateStr} • ${timeStr} WIB`;
     }
 
     function isStatusCancelled(status) {
@@ -5522,15 +4927,6 @@ if (document.readyState === 'loading') {
           keluarDate = null;
         }
 
-        const nowDate = new Date();
-        const nowTimeWib = nowDate.toLocaleTimeString("id-ID", {
-          timeZone: "Asia/Jakarta",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false
-        }).replace(/\./g, ":");
-
-        const existingItem = existingIdx !== -1 ? serviceList[existingIdx] : null;
         const record = {
           nota,
           nama,
@@ -5544,9 +4940,7 @@ if (document.readyState === 'loading') {
           isPaid,
           status,
           garansi,
-          date: existingItem ? existingItem.date : todayIso,
-          createdAt: existingItem && existingItem.createdAt ? existingItem.createdAt : nowDate.toISOString(),
-          createdTime: existingItem && existingItem.createdTime ? existingItem.createdTime : nowTimeWib,
+          date: existingIdx !== -1 ? serviceList[existingIdx].date : todayIso,
           keluarDate
         };
 
@@ -6126,8 +5520,6 @@ if (document.readyState === 'loading') {
       const receiptCfg = { ...DEFAULT_RECEIPT_CONFIG, ...(appSettings.receiptConfig || {}) };
       const showReceiptPin = isReceiptOnly ? receiptCfg.showPin !== false : appSettings.printShowPin !== false;
       const showReceiptTracking = isReceiptOnly ? receiptCfg.showTrackingUrl !== false : true;
-      const showReceiptDateTime = isReceiptOnly && receiptCfg.showDateTime !== false;
-      const receiptDateTimeText = formatReceiptDateTime(item);
       const docTitleText = isReceiptOnly
         ? (receiptCfg.title || "NOTA TANDA TERIMA SERVICE")
         : "NOTA TANDA TERIMA SERVICE";
@@ -6144,12 +5536,6 @@ if (document.readyState === 'loading') {
         ? `width:100%; height:100%; box-sizing:border-box; margin:0; padding:10px 14px; display:flex; flex-direction:column; justify-content:flex-start; gap:5px; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:800; color:#000000; background:#ffffff; line-height:1.22;`
         : `width:100%; height:100%; box-sizing:border-box; margin:0; padding:4px 12px; display:flex; flex-direction:column; justify-content:flex-start; gap:6px; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:800; color:#000000; background:#ffffff; line-height:1.22;`;
 
-      const receiptDateTimeBanner = showReceiptDateTime
-        ? `<div style="width:100%; max-width:100%; box-sizing:border-box; border:1.5px solid #000000; border-radius:${px(7, 4)}; padding:${px(4, 2.5)} ${px(10, 6)}; text-align:center; font-size:${px(16, 12.5)}; font-weight:900; color:#000000; margin-bottom:${px(7, 4)};">
-            TANGGAL &amp; JAM: ${escapeHtml(receiptDateTimeText)}
-          </div>`
-        : "";
-
       const shopHeaderBlock = `
         <div>
           <div style="width:100%; max-width:100%; box-sizing:border-box; text-align:center; margin-bottom:${px(6, 4)}; padding:${px(2, 1)} 0; color:#000000;">
@@ -6160,7 +5546,6 @@ if (document.readyState === 'loading') {
           <div style="width:100%; max-width:100%; box-sizing:border-box; border:2px solid #000000; border-radius:${px(8, 5)}; padding:${px(5, 3)} ${px(12, 8)}; text-align:center; font-size:${px(19, 14)}; font-weight:900; letter-spacing:0.6px; text-transform:uppercase; color:#000000; margin-bottom:${px(8, 5)};">
             ${escapeHtml(docTitleText)}
           </div>
-          ${receiptDateTimeBanner}
         </div>
       `;
 
@@ -7618,7 +7003,6 @@ if (document.readyState === 'loading') {
       document.getElementById("receiptFooterNote").value = DEFAULT_RECEIPT_CONFIG.footerNote;
       document.getElementById("receiptShowPin").checked = DEFAULT_RECEIPT_CONFIG.showPin;
       document.getElementById("receiptShowTrackingUrl").checked = DEFAULT_RECEIPT_CONFIG.showTrackingUrl;
-      document.getElementById("receiptShowDateTime").checked = DEFAULT_RECEIPT_CONFIG.showDateTime;
     }
 
     function openAdminProfileModal(mainGroup = "profile", subTab = "account") {
@@ -7671,7 +7055,6 @@ if (document.readyState === 'loading') {
       document.getElementById("receiptFooterNote").value = rCfg.footerNote || DEFAULT_RECEIPT_CONFIG.footerNote;
       document.getElementById("receiptShowPin").checked = rCfg.showPin !== false;
       document.getElementById("receiptShowTrackingUrl").checked = rCfg.showTrackingUrl !== false;
-      document.getElementById("receiptShowDateTime").checked = rCfg.showDateTime !== false;
       switchPrintSettingSubTab("full");
 
       const tblCfg = appSettings.tableConfig || DEFAULT_TABLE_CONFIG;
@@ -7879,8 +7262,7 @@ if (document.readyState === 'loading') {
         detailMode: document.getElementById("receiptShowCustomerMeta").value || DEFAULT_RECEIPT_CONFIG.detailMode,
         footerNote: document.getElementById("receiptFooterNote").value.trim() || DEFAULT_RECEIPT_CONFIG.footerNote,
         showPin: document.getElementById("receiptShowPin").checked,
-        showTrackingUrl: document.getElementById("receiptShowTrackingUrl").checked,
-        showDateTime: document.getElementById("receiptShowDateTime").checked
+        showTrackingUrl: document.getElementById("receiptShowTrackingUrl").checked
       };
       await persistAppSettingsToStorageAndCloud();
       closeAdminProfileModal();
