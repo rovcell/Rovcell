@@ -2461,7 +2461,11 @@
         <button type="button" onclick="closeThermalPreviewModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
           Batal
         </button>
-        <button type="button" id="btnExecuteThermalPrint" onclick="executeThermalPrint(event)" class="w-full py-2.5 px-4 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
+        <button type="button" id="btnDownloadThermalPng" onclick="downloadThermalNotaPng()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer">
+          <i class="fa-solid fa-file-image"></i>
+          <span>Simpan PNG Thermal</span>
+        </button>
+        <button type="button" id="btnExecuteThermalPrint" onclick="executeThermalPrint(event)" class="col-span-2 w-full py-2.5 px-4 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
           <i class="fa-solid fa-print"></i>
           <span>Cetak Nota A4</span>
         </button>
@@ -5727,6 +5731,348 @@
         window.print();
       }, 180);
       return false;
+    }
+
+    function wrapThermalTextLines(ctx, text, maxWidth) {
+      const cleanText = String(text || "-").trim() || "-";
+      const words = cleanText.split(/\s+/);
+      const lines = [];
+      let currentLine = "";
+
+      for (const word of words) {
+        if (ctx.measureText(word).width > maxWidth) {
+          if (currentLine) {
+            lines.push(currentLine);
+            currentLine = "";
+          }
+          let chunk = "";
+          for (const ch of word) {
+            const testChunk = chunk + ch;
+            if (ctx.measureText(testChunk).width > maxWidth && chunk) {
+              lines.push(chunk);
+              chunk = ch;
+            } else {
+              chunk = testChunk;
+            }
+          }
+          currentLine = chunk;
+          continue;
+        }
+
+        const candidate = currentLine ? `${currentLine} ${word}` : word;
+        if (ctx.measureText(candidate).width <= maxWidth) {
+          currentLine = candidate;
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      }
+
+      if (currentLine) lines.push(currentLine);
+      return lines.length > 0 ? lines : ["-"];
+    }
+
+    function generateThermalNotaPngBlob(item, printMode = "full") {
+      return new Promise((resolve) => {
+        try {
+          const isReceiptOnly = printMode === "receipt";
+          const is80mm = appSettings.printPaperWidth === "80mm";
+          const canvasWidth = is80mm ? 640 : 576;
+          const padX = 24;
+          const innerW = canvasWidth - padX * 2;
+          const pin3 = getPhonePin3(item.phone);
+          const warrantyInfo = calculateWarrantyInfo(item);
+          const biayaText = isStatusNoCostYet(item.status) && (!item.biaya || Number(item.biaya) === 0)
+            ? "Menunggu Konfirmasi"
+            : formatRupiah(item.biaya);
+
+          const measureCanvas = document.createElement("canvas");
+          const mCtx = measureCanvas.getContext("2d");
+
+          const shopName = String(appSettings.printShopName || "ROVCELL SMARTPHONE").toUpperCase();
+          const shopAddr = String(appSettings.printShopAddress || "Jl. Maluku No. 7 Sananwetan Kota Blitar");
+          const shopPhone = String(appSettings.printShopPhone || "0889 0889 0176");
+          const footerNote = String(
+            appSettings.printFooterNote ||
+              "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda."
+          );
+
+          mCtx.font = "900 32px Arial, sans-serif";
+          const shopNameLines = wrapThermalTextLines(mCtx, shopName, innerW);
+
+          mCtx.font = "700 20px Arial, sans-serif";
+          const addrLines = wrapThermalTextLines(mCtx, shopAddr, innerW);
+
+          mCtx.font = "900 20px Arial, sans-serif";
+          const phoneLines = wrapThermalTextLines(mCtx, shopPhone, innerW);
+
+          mCtx.font = "800 18px Arial, sans-serif";
+          const footerLines = wrapThermalTextLines(mCtx, footerNote, innerW - 12);
+
+          let detailRows = [];
+          if (!isReceiptOnly) {
+            const rawPairs = [
+              ["TGL MASUK", formatDateDDMMYYYY(item.date)],
+              ["TGL KELUAR", item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"],
+              ["PELANGGAN", item.nama || "-"],
+              ["NO. HP / WA", item.phone || "-"],
+              ["UNIT / TIPE HP", item.merk || "-"],
+              ["KERUSAKAN", item.kerusakan || "-"],
+              ["TEKNISI", item.teknisi || "Romy"],
+              ["STATUS", item.status || "-"],
+              ["KETERANGAN", item.keterangan || "-"]
+            ];
+            if (appSettings.printShowGaransi !== false) {
+              rawPairs.push(["GARANSI", warrantyInfo.label]);
+            }
+
+            const labelColW = 165;
+            const valColW = innerW - labelColW - 12;
+            mCtx.font = "800 20px Arial, sans-serif";
+            detailRows = rawPairs.map(([lbl, val]) => ({
+              label: lbl,
+              lines: wrapThermalTextLines(mCtx, val, valColW)
+            }));
+          }
+
+          let estimatedHeight = 40;
+          estimatedHeight += shopNameLines.length * 38;
+          estimatedHeight += addrLines.length * 26;
+          estimatedHeight += phoneLines.length * 26 + 14;
+          estimatedHeight += 48 + 18; // Judul Nota + garis
+          estimatedHeight += 146; // Tabel No. Nota, PIN & URL
+          if (!isReceiptOnly) {
+            detailRows.forEach((r) => {
+              estimatedHeight += Math.max(28, r.lines.length * 26 + 6);
+            });
+            estimatedHeight += 126; // Kotak Total Biaya & Pembayaran
+          }
+          estimatedHeight += footerLines.length * 24 + 36;
+
+          const maxThermalHeight = isReceiptOnly ? 760 : 1480;
+          const scaleRatio = estimatedHeight > maxThermalHeight ? maxThermalHeight / estimatedHeight : 1;
+          const finalHeight = Math.round(estimatedHeight * scaleRatio);
+
+          const canvas = document.createElement("canvas");
+          canvas.width = canvasWidth;
+          canvas.height = finalHeight;
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.save();
+          if (scaleRatio < 1) {
+            ctx.scale(1, scaleRatio);
+          }
+
+          let y = 20;
+          ctx.fillStyle = "#000000";
+          ctx.textBaseline = "top";
+
+          ctx.textAlign = "center";
+          ctx.font = "900 32px Arial, sans-serif";
+          shopNameLines.forEach((line) => {
+            ctx.fillText(line, canvasWidth / 2, y);
+            y += 38;
+          });
+
+          ctx.font = "700 20px Arial, sans-serif";
+          addrLines.forEach((line) => {
+            ctx.fillText(line, canvasWidth / 2, y);
+            y += 26;
+          });
+
+          ctx.font = "900 20px Arial, sans-serif";
+          phoneLines.forEach((line) => {
+            ctx.fillText(line, canvasWidth / 2, y);
+            y += 26;
+          });
+
+          y += 6;
+          ctx.strokeStyle = "#000000";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(padX, y, innerW, 44, 8);
+          ctx.stroke();
+
+          ctx.font = "900 20px Arial, sans-serif";
+          ctx.fillText("NOTA TANDA TERIMA SERVICE", canvasWidth / 2, y + 12);
+          y += 56;
+
+          const showPin = appSettings.printShowPin !== false;
+          const boxTopY = y;
+          const headerH = 34;
+          const valH = 54;
+          const urlH = 38;
+          const totalBoxH = headerH + valH + urlH;
+
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(padX, boxTopY, innerW, totalBoxH, 10);
+          ctx.stroke();
+
+          const halfW = innerW / 2;
+          if (showPin) {
+            ctx.beginPath();
+            ctx.moveTo(padX + halfW, boxTopY);
+            ctx.lineTo(padX + halfW, boxTopY + headerH + valH);
+            ctx.stroke();
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(padX, boxTopY + headerH);
+          ctx.lineTo(padX + innerW, boxTopY + headerH);
+          ctx.stroke();
+
+          ctx.font = "900 16px Arial, sans-serif";
+          if (showPin) {
+            ctx.fillText("NO. NOTA", padX + halfW / 2, boxTopY + 9);
+            ctx.fillText("PIN CEK STATUS", padX + halfW + halfW / 2, boxTopY + 9);
+          } else {
+            ctx.fillText("NO. NOTA", canvasWidth / 2, boxTopY + 9);
+          }
+
+          ctx.font = "900 28px Arial, sans-serif";
+          if (showPin) {
+            ctx.fillText(String(item.nota || "-"), padX + halfW / 2, boxTopY + headerH + 12);
+            ctx.fillText(String(pin3), padX + halfW + halfW / 2, boxTopY + headerH + 12);
+          } else {
+            ctx.fillText(String(item.nota || "-"), canvasWidth / 2, boxTopY + headerH + 12);
+          }
+
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padX, boxTopY + headerH + valH);
+          ctx.lineTo(padX + innerW, boxTopY + headerH + valH);
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.font = "800 17px Arial, sans-serif";
+          ctx.fillText("Cek Proses Online: rovcell.com", canvasWidth / 2, boxTopY + headerH + valH + 10);
+
+          y = boxTopY + totalBoxH + 16;
+
+          if (!isReceiptOnly) {
+            const labelColW = 165;
+            const valRightX = padX + innerW;
+
+            detailRows.forEach((row) => {
+              ctx.textAlign = "left";
+              ctx.font = "800 18px Arial, sans-serif";
+              ctx.fillText(row.label, padX, y);
+
+              ctx.textAlign = "right";
+              ctx.font = "900 19px Arial, sans-serif";
+              let lineY = y;
+              row.lines.forEach((ln) => {
+                ctx.fillText(ln, valRightX, lineY);
+                lineY += 25;
+              });
+
+              y += Math.max(28, row.lines.length * 25 + 6);
+            });
+
+            y += 6;
+            const costBoxH = 104;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(padX, y, innerW, costBoxH, 10);
+            ctx.stroke();
+
+            ctx.textAlign = "left";
+            ctx.font = "900 18px Arial, sans-serif";
+            ctx.fillText("TOTAL BIAYA", padX + 14, y + 14);
+
+            ctx.textAlign = "right";
+            ctx.font = "900 24px Arial, sans-serif";
+            ctx.fillText(biayaText, padX + innerW - 14, y + 12);
+
+            ctx.save();
+            ctx.setLineDash([6, 5]);
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(padX, y + 52);
+            ctx.lineTo(padX + innerW, y + 52);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.textAlign = "left";
+            ctx.font = "900 17px Arial, sans-serif";
+            ctx.fillText("PEMBAYARAN", padX + 14, y + 66);
+
+            ctx.textAlign = "right";
+            ctx.font = "900 18px Arial, sans-serif";
+            ctx.fillText(item.isPaid ? "LUNAS" : "BELUM LUNAS", padX + innerW - 14, y + 66);
+
+            y += costBoxH + 16;
+          }
+
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(padX, y);
+          ctx.lineTo(padX + innerW, y);
+          ctx.stroke();
+          y += 10;
+
+          ctx.textAlign = "center";
+          ctx.font = "800 17px Arial, sans-serif";
+          footerLines.forEach((line) => {
+            ctx.fillText(line, canvasWidth / 2, y);
+            y += 23;
+          });
+
+          ctx.restore();
+
+          canvas.toBlob((blob) => {
+            resolve(blob);
+          }, "image/png");
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function downloadThermalNotaPng() {
+      const item = activeThermalPrintItem;
+      if (!item) {
+        showCustomAlert("Pilih data nota terlebih dahulu sebelum menyimpan PNG thermal.");
+        return;
+      }
+
+      const btn = document.getElementById("btnDownloadThermalPng");
+      const originalHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i><span>Menyiapkan PNG...</span>`;
+      }
+
+      try {
+        const blob = await generateThermalNotaPngBlob(item, activeThermalPrintMode || "full");
+        if (!blob) {
+          showCustomAlert("Gagal membuat gambar PNG nota thermal.");
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        const suffix = activeThermalPrintMode === "receipt" ? "TERIMA" : "NOTA";
+        link.href = url;
+        link.download = `THERMAL-${suffix}-${item.nota || "ROVCELL"}.png`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showCustomAlert(`Nota thermal PNG (${item.nota}) berhasil disimpan!`, true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalHtml;
+        }
+      }
     }
 
     window.addEventListener("beforeprint", fitReceiptToSingleA4Page);
