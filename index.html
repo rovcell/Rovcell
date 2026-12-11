@@ -533,7 +533,7 @@
       85% { opacity: 0.6; }
       100% { transform: translate3d(0, 105vh, 0); opacity: 0; }
     }
-    /* Cetak Nota Ukuran Kertas A4 Penuh Kanan Kiri Atas Bawah */
+    /* Cetak Nota Ukuran Kertas A4 Penuh 1 Halaman dengan Font Besar & Proporsional */
     #printReceiptArea {
       display: none;
     }
@@ -548,10 +548,10 @@
         color: #000000 !important;
         margin: 0 !important;
         padding: 0 !important;
-        width: 100% !important;
-        height: auto !important;
+        width: 210mm !important;
+        height: 296mm !important;
         min-height: 0 !important;
-        max-height: 295mm !important;
+        max-height: 296mm !important;
         overflow: hidden !important;
         -webkit-font-smoothing: antialiased !important;
         text-rendering: geometricPrecision !important;
@@ -570,14 +570,14 @@
         display: block !important;
         visibility: visible !important;
         position: static !important;
-        width: 100% !important;
+        width: 210mm !important;
         max-width: 210mm !important;
-        height: auto !important;
-        max-height: none !important;
+        height: 296mm !important;
+        max-height: 296mm !important;
         background: #ffffff !important;
         color: #000000 !important;
         margin: 0 auto !important;
-        padding: 7mm 9mm !important;
+        padding: 5.5mm 7mm !important;
         box-sizing: border-box !important;
         font-family: Arial, Helvetica, sans-serif !important;
         overflow: hidden !important;
@@ -588,12 +588,14 @@
       }
       #printReceiptArea > div {
         width: 100% !important;
-        height: auto !important;
-        max-height: none !important;
+        height: 100% !important;
+        max-height: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
-        display: block !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
         box-sizing: border-box !important;
         overflow: hidden !important;
         page-break-inside: avoid !important;
@@ -2000,9 +2002,9 @@
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">Ukuran Font Cetak</label>
               <select id="printFontSize" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
-                <option value="14px">Kecil (14px)</option>
-                <option value="16px">Standar A4 (16px)</option>
-                <option value="18px">Besar (18px)</option>
+                <option value="16px">Standar Besar A4 (16px)</option>
+                <option value="18px">Besar A4 (18px)</option>
+                <option value="20px">Ekstra Besar A4 (20px)</option>
               </select>
             </div>
           </div>
@@ -2648,6 +2650,7 @@
     let currentAdminPassword = "rovcell123";
     let activeQrisNotaItem = null;
     let activeThermalPrintItem = null;
+    let activeThermalPrintMode = "full";
     let currentReceiptHtmlForPrint = "";
     let isAppInitialized = false;
     let activeListBadgeFilter = "all";
@@ -3028,7 +3031,7 @@
       printShopAddress: "Jl. Maluku No. 7 Sananwetan Kota Blitar",
       printShopPhone: "0889 0889 0176",
       printPaperWidth: "A4",
-      printFontSize: "16px",
+      printFontSize: "18px",
       printFooterNote: "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda.",
       printShowGaransi: true,
       printShowPin: true,
@@ -5418,10 +5421,17 @@
     }
 
     // =========================================================================
-    // CETAK NOTA UKURAN KERTAS A4 PENUH KANAN KIRI ATAS BAWAH
+    // CETAK NOTA UKURAN KERTAS A4 PENUH 1 HALAMAN DENGAN FONT BESAR & PROPORSIONAL
     // =========================================================================
     function buildNotaReceiptHtml(item, isPreview = false, printMode = "full") {
-      const baseFontSize = isPreview ? "12.5px" : (appSettings.printFontSize || "17px");
+      const configuredSize = parseInt(String(appSettings.printFontSize || "18px").replace(/[^0-9]/g, ""), 10) || 18;
+      const scaleFactor = Math.max(0.85, Math.min(1.15, configuredSize / 18));
+
+      const px = (baseVal, minVal = 9) => {
+        const computed = isPreview ? Math.round(baseVal * 0.64 * scaleFactor) : Math.round(baseVal * scaleFactor);
+        return `${Math.max(minVal, computed)}px`;
+      };
+
       const pin3 = getPhonePin3(item.phone);
       const warrantyInfo = calculateWarrantyInfo(item);
       const biayaText = isStatusNoCostYet(item.status) && (!item.biaya || Number(item.biaya) === 0)
@@ -5429,170 +5439,199 @@
         : formatRupiah(item.biaya);
 
       const isReceiptOnly = printMode === "receipt";
-      const padOuter = isPreview ? "0 0 8px 0" : "0";
-      const shopTitleSize = isPreview ? "24px" : "34px";
-      const shopSubSize = isPreview ? "12.5px" : "16.5px";
-      const badgeTitleSize = isPreview ? "13.5px" : "17.5px";
-      const notaBigSize = isPreview ? "17px" : "25px";
-      const rowFontSize = isPreview ? "12px" : "16px";
+      const baseFontSize = px(18, 12);
 
       const containerStyle = isPreview
-        ? `width:100%; box-sizing:border-box; margin:0; padding:${padOuter}; display:block; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:700; color:#000000; background:#ffffff; line-height:1.35;`
-        : `width:100%; box-sizing:border-box; margin:0; padding:${padOuter}; display:block; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:700; color:#000000; background:#ffffff; line-height:1.32;`;
+        ? `width:100%; height:100%; box-sizing:border-box; margin:0; padding:4px; display:flex; flex-direction:column; justify-content:space-between; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:700; color:#000000; background:#ffffff; line-height:1.25;`
+        : `width:100%; height:100%; box-sizing:border-box; margin:0; padding:0; display:flex; flex-direction:column; justify-content:space-between; font-family:Arial, Helvetica, sans-serif; font-size:${baseFontSize}; font-weight:700; color:#000000; background:#ffffff; line-height:1.25;`;
 
       const shopHeaderBlock = `
-        <div style="width:100%; max-width:100%; box-sizing:border-box; text-align:center; margin-bottom:${isPreview ? "7px" : "8px"}; padding:${isPreview ? "3px 0" : "2px 0"}; color:#000000;">
-          <div style="width:100%; max-width:100%; font-size:${shopTitleSize}; font-weight:900; letter-spacing:0.3px; text-transform:uppercase; line-height:1.15; color:#000000;">${escapeHtml(appSettings.printShopName || "ROVCELL SMARTPHONE")}</div>
-          <div style="width:100%; max-width:100%; font-size:${shopSubSize}; font-weight:800; margin-top:3px; line-height:1.25; color:#000000;">${escapeHtml(appSettings.printShopAddress || "Jl. Maluku No. 7 Sananwetan Kota Blitar")}</div>
-          <div style="width:100%; max-width:100%; font-size:${shopSubSize}; font-weight:900; margin-top:2px; line-height:1.25; color:#000000;">${escapeHtml(appSettings.printShopPhone || "0889 0889 0176")}</div>
+        <div>
+          <div style="width:100%; max-width:100%; box-sizing:border-box; text-align:center; margin-bottom:${px(8, 4)}; padding:${px(3, 1)} 0; color:#000000;">
+            <div style="width:100%; max-width:100%; font-size:${px(38, 20)}; font-weight:900; letter-spacing:0.4px; text-transform:uppercase; line-height:1.1; color:#000000;">${escapeHtml(appSettings.printShopName || "ROVCELL SMARTPHONE")}</div>
+            <div style="width:100%; max-width:100%; font-size:${px(19, 11)}; font-weight:800; margin-top:${px(4, 2)}; line-height:1.2; color:#000000;">${escapeHtml(appSettings.printShopAddress || "Jl. Maluku No. 7 Sananwetan Kota Blitar")}</div>
+            <div style="width:100%; max-width:100%; font-size:${px(19, 11)}; font-weight:900; margin-top:${px(3, 1)}; line-height:1.2; color:#000000;">${escapeHtml(appSettings.printShopPhone || "0889 0889 0176")}</div>
+          </div>
+          <div style="width:100%; max-width:100%; box-sizing:border-box; border:2.5px solid #000000; border-radius:${px(10, 6)}; padding:${px(8, 5)} ${px(14, 8)}; text-align:center; font-size:${px(20, 12)}; font-weight:900; letter-spacing:0.7px; text-transform:uppercase; color:#000000; margin-bottom:${px(8, 4)};">
+            NOTA TANDA TERIMA SERVICE
+          </div>
+          <div style="width:100%; max-width:100%; border-top:2px solid #000000; margin-bottom:${px(9, 5)};"></div>
         </div>
-        <div style="width:100%; max-width:100%; box-sizing:border-box; border:2px solid #000000; border-radius:${isPreview ? "8px" : "10px"}; padding:${isPreview ? "6px 12px" : "7px 14px"}; text-align:center; font-size:${badgeTitleSize}; font-weight:900; letter-spacing:0.6px; text-transform:uppercase; color:#000000; margin-bottom:${isPreview ? "7px" : "8px"};">
-          NOTA TANDA TERIMA SERVICE
-        </div>
-        <div style="width:100%; max-width:100%; border-top:2px solid #000000; margin-bottom:${isPreview ? "8px" : "9px"};"></div>
       `;
 
       const notaPinUrlTableBlock = `
-        <table style="width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; border:2px solid #000000; border-radius:${isPreview ? "8px" : "10px"}; overflow:hidden; margin-bottom:${isPreview ? "9px" : "10px"}; color:#000000;">
+        <table style="width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; border:2.5px solid #000000; border-radius:${px(10, 6)}; overflow:hidden; margin-bottom:${px(10, 5)}; color:#000000;">
           <tr>
-            <th style="width:${appSettings.printShowPin !== false ? "50%" : "100%"}; border-bottom:1.5px solid #000000; ${appSettings.printShowPin !== false ? "border-right:1.5px solid #000000;" : ""} padding:${isPreview ? "5px 6px" : "6px 8px"}; text-align:center; font-size:${isPreview ? "11px" : "14px"}; font-weight:900; letter-spacing:0.5px; color:#000000;">
+            <th style="width:${appSettings.printShowPin !== false ? "50%" : "100%"}; border-bottom:2px solid #000000; ${appSettings.printShowPin !== false ? "border-right:2px solid #000000;" : ""} padding:${px(7, 4)} ${px(8, 5)}; text-align:center; font-size:${px(16, 10)}; font-weight:900; letter-spacing:0.6px; color:#000000;">
               NO. NOTA
             </th>
             ${
               appSettings.printShowPin !== false
-                ? `<th style="width:50%; border-bottom:1.5px solid #000000; padding:${isPreview ? "5px 6px" : "6px 8px"}; text-align:center; font-size:${isPreview ? "11px" : "14px"}; font-weight:900; letter-spacing:0.5px; color:#000000;">
+                ? `<th style="width:50%; border-bottom:2px solid #000000; padding:${px(7, 4)} ${px(8, 5)}; text-align:center; font-size:${px(16, 10)}; font-weight:900; letter-spacing:0.6px; color:#000000;">
                     PIN CEK STATUS
                   </th>`
                 : ""
             }
           </tr>
           <tr>
-            <td style="${appSettings.printShowPin !== false ? "border-right:1.5px solid #000000;" : ""} padding:${isPreview ? "7px 6px" : "9px 8px"}; text-align:center; font-size:${notaBigSize}; font-weight:900; letter-spacing:0.6px; color:#000000; word-break:break-word;">
+            <td style="${appSettings.printShowPin !== false ? "border-right:2px solid #000000;" : ""} padding:${px(11, 6)} ${px(8, 5)}; text-align:center; font-size:${px(28, 16)}; font-weight:900; letter-spacing:0.8px; color:#000000; word-break:break-word;">
               ${escapeHtml(item.nota)}
             </td>
             ${
               appSettings.printShowPin !== false
-                ? `<td style="padding:${isPreview ? "7px 6px" : "9px 8px"}; text-align:center; font-size:${notaBigSize}; font-weight:900; letter-spacing:1.5px; color:#000000;">
+                ? `<td style="padding:${px(11, 6)} ${px(8, 5)}; text-align:center; font-size:${px(28, 16)}; font-weight:900; letter-spacing:2px; color:#000000;">
                     ${escapeHtml(pin3)}
                   </td>`
                 : ""
             }
           </tr>
           <tr>
-            <td colspan="${appSettings.printShowPin !== false ? "2" : "1"}" style="border-top:2px dashed #000000; padding:${isPreview ? "5px 8px" : "6px 10px"}; text-align:center; font-size:${isPreview ? "11px" : "14px"}; font-weight:800; color:#000000;">
+            <td colspan="${appSettings.printShowPin !== false ? "2" : "1"}" style="border-top:2px dashed #000000; padding:${px(7, 4)} ${px(10, 6)}; text-align:center; font-size:${px(16, 10)}; font-weight:800; color:#000000;">
               Cek Proses Online: rovcell.com
             </td>
           </tr>
         </table>
       `;
 
+      const footerBlock = `
+        <div style="width:100%; border-top:2px solid #000000; padding-top:${px(8, 5)}; text-align:center; font-size:${px(15, 10)}; font-weight:700; line-height:1.3; color:#000000;">
+          ${escapeHtml(appSettings.printFooterNote || "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda.")}
+        </div>
+      `;
+
       if (isReceiptOnly) {
         return `
           <div style="${containerStyle}">
-            ${shopHeaderBlock}
-            ${notaPinUrlTableBlock}
-            <div style="width:100%; border-top:1.5px solid #000000; padding-top:${isPreview ? "6px" : "7px"}; text-align:center; font-size:${isPreview ? "10.5px" : "13px"}; font-weight:700; line-height:1.3; color:#000000;">
-              ${escapeHtml(appSettings.printFooterNote || "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda.")}
+            <div>
+              ${shopHeaderBlock}
+              ${notaPinUrlTableBlock}
             </div>
+            ${footerBlock}
           </div>
         `;
       }
 
+      const rowSize = px(18, 11.5);
+      const cellPad = `${px(5, 2.5)} 0`;
+
       return `
         <div style="${containerStyle}">
-          ${shopHeaderBlock}
-          ${notaPinUrlTableBlock}
+          <div>
+            ${shopHeaderBlock}
+            ${notaPinUrlTableBlock}
 
-          <!-- RINCIAN TANGGAL, PELANGGAN, KERUSAKAN & STATUS -->
-          <table style="width:100%; border-collapse:collapse; margin-bottom:${isPreview ? "3px" : "4px"};">
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 0" : "4px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; color:#000000;">TGL MASUK</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:800; color:#000000;">${formatDateDDMMYYYY(item.date)}</td>
-            </tr>
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 0" : "4px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; color:#000000;">TGL KELUAR</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:800; color:#000000;">${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}</td>
-            </tr>
-          </table>
+            <!-- RINCIAN TANGGAL, PELANGGAN, KERUSAKAN & STATUS -->
+            <table style="width:100%; border-collapse:collapse; margin-bottom:${px(4, 2)};">
+              <tr>
+                <td style="padding:${cellPad}; font-size:${rowSize}; font-weight:800; text-transform:uppercase; color:#000000;">TGL MASUK</td>
+                <td style="padding:${cellPad}; text-align:right; font-size:${rowSize}; font-weight:800; color:#000000;">${formatDateDDMMYYYY(item.date)}</td>
+              </tr>
+              <tr>
+                <td style="padding:${cellPad}; font-size:${rowSize}; font-weight:800; text-transform:uppercase; color:#000000;">TGL KELUAR</td>
+                <td style="padding:${cellPad}; text-align:right; font-size:${rowSize}; font-weight:800; color:#000000;">${item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-"}</td>
+              </tr>
+            </table>
 
-          <div style="border-top:1.5px dashed #000000; margin:${isPreview ? "4px 0 5px 0" : "5px 0 6px 0"};"></div>
+            <div style="border-top:1.5px dashed #000000; margin:${px(5, 3)} 0;"></div>
 
-          <table style="width:100%; border-collapse:collapse; margin-bottom:${isPreview ? "4px" : "6px"};">
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 8px 2.5px 0" : "4.5px 10px 4.5px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">PELANGGAN</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4.5px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.nama)}</td>
-            </tr>
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 8px 2.5px 0" : "4.5px 10px 4.5px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">NO. HP / WA</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4.5px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:800; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.phone)}</td>
-            </tr>
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 8px 2.5px 0" : "4.5px 10px 4.5px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">UNIT / TIPE HP</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4.5px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.merk)}</td>
-            </tr>
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 8px 2.5px 0" : "4.5px 10px 4.5px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">KERUSAKAN</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4.5px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:800; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.kerusakan)}</td>
-            </tr>
-            <tr>
-              <td style="padding:${isPreview ? "2.5px 8px 2.5px 0" : "4.5px 10px 4.5px 0"}; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">TEKNISI</td>
-              <td style="padding:${isPreview ? "2.5px 0" : "4.5px 0"}; text-align:right; font-size:${rowFontSize}; font-weight:800; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.teknisi || "Romy")}</td>
-            </tr>
-          </table>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:${px(5, 3)};">
+              <tr>
+                <td style="padding:${px(5, 2.5)} ${px(10, 6)} ${px(5, 2.5)} 0; font-size:${rowSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">PELANGGAN</td>
+                <td style="padding:${px(5, 2.5)} 0; text-align:right; font-size:${rowSize}; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.nama)}</td>
+              </tr>
+              <tr>
+                <td style="padding:${px(5, 2.5)} ${px(10, 6)} ${px(5, 2.5)} 0; font-size:${rowSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">NO. HP / WA</td>
+                <td style="padding:${px(5, 2.5)} 0; text-align:right; font-size:${rowSize}; font-weight:800; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.phone)}</td>
+              </tr>
+              <tr>
+                <td style="padding:${px(5, 2.5)} ${px(10, 6)} ${px(5, 2.5)} 0; font-size:${rowSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">UNIT / TIPE HP</td>
+                <td style="padding:${px(5, 2.5)} 0; text-align:right; font-size:${rowSize}; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.merk)}</td>
+              </tr>
+              <tr>
+                <td style="padding:${px(5, 2.5)} ${px(10, 6)} ${px(5, 2.5)} 0; font-size:${rowSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">KERUSAKAN</td>
+                <td style="padding:${px(5, 2.5)} 0; text-align:right; font-size:${rowSize}; font-weight:800; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.kerusakan)}</td>
+              </tr>
+              <tr>
+                <td style="padding:${px(5, 2.5)} ${px(10, 6)} ${px(5, 2.5)} 0; font-size:${rowSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">TEKNISI</td>
+                <td style="padding:${px(5, 2.5)} 0; text-align:right; font-size:${rowSize}; font-weight:800; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(item.teknisi || "Romy")}</td>
+              </tr>
+            </table>
 
-          <div style="border-top:1.5px dashed #000000; margin:${isPreview ? "4px 0 6px 0" : "5px 0 7px 0"};"></div>
+            <div style="border-top:1.5px dashed #000000; margin:${px(5, 3)} 0 ${px(7, 4)} 0;"></div>
 
-          <table style="width:100%; border-collapse:collapse; margin-bottom:${isPreview ? "6px" : "8px"};">
-            <tr>
-              <td style="vertical-align:middle; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; padding-right:8px; white-space:nowrap; color:#000000;">STATUS SERVICE</td>
-              <td style="text-align:right; vertical-align:middle;">
-                <span style="display:inline-block; border:1.5px solid #000000; border-radius:6px; padding:${isPreview ? "3px 10px" : "4px 12px"}; font-size:${rowFontSize}; font-weight:900; color:#000000;">
-                  ${escapeHtml(item.status)}
-                </span>
-              </td>
-            </tr>
-          </table>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:${px(8, 4)};">
+              <tr>
+                <td style="vertical-align:middle; font-size:${rowSize}; font-weight:800; text-transform:uppercase; padding-right:8px; white-space:nowrap; color:#000000;">STATUS SERVICE</td>
+                <td style="text-align:right; vertical-align:middle;">
+                  <span style="display:inline-block; border:2px solid #000000; border-radius:${px(7, 4)}; padding:${px(5, 3)} ${px(14, 8)}; font-size:${rowSize}; font-weight:900; color:#000000;">
+                    ${escapeHtml(item.status)}
+                  </span>
+                </td>
+              </tr>
+            </table>
 
-          <div style="margin-bottom:${isPreview ? "6px" : "8px"};">
-            <div style="font-size:${isPreview ? "11px" : "13.5px"}; font-weight:800; text-transform:uppercase; margin-bottom:3px; color:#000000;">KETERANGAN PERBAIKAN:</div>
-            <div style="border:1.5px solid #000000; border-radius:6px; padding:${isPreview ? "6px 9px" : "8px 11px"}; min-height:${isPreview ? "28px" : "34px"}; font-size:${rowFontSize}; font-weight:700; word-break:break-word; color:#000000;">
-              ${escapeHtml(item.keterangan || "-")}
+            <div style="margin-bottom:${px(8, 4)};">
+              <div style="font-size:${px(15, 10)}; font-weight:800; text-transform:uppercase; margin-bottom:${px(4, 2)}; color:#000000;">KETERANGAN PERBAIKAN:</div>
+              <div style="border:2px solid #000000; border-radius:${px(7, 4)}; padding:${px(9, 5)} ${px(12, 7)}; min-height:${px(42, 24)}; font-size:${rowSize}; font-weight:700; word-break:break-word; color:#000000;">
+                ${escapeHtml(item.keterangan || "-")}
+              </div>
+            </div>
+
+            ${
+              appSettings.printShowGaransi !== false
+                ? `<table style="width:100%; border-collapse:collapse; margin-bottom:${px(8, 4)};">
+                    <tr>
+                      <td style="padding:2px 8px 2px 0; font-size:${rowSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">GARANSI</td>
+                      <td style="padding:2px 0; text-align:right; font-size:${rowSize}; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(warrantyInfo.label)}</td>
+                    </tr>
+                  </table>`
+                : ""
+            }
+
+            <!-- TOTAL BIAYA & STATUS PEMBAYARAN -->
+            <div style="border:2.5px solid #000000; border-radius:${px(10, 6)}; padding:${px(10, 6)} ${px(14, 8)}; margin-bottom:${px(8, 4)};">
+              <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                  <td style="padding:2px 8px 5px 0; font-size:${px(18, 11.5)}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">TOTAL BIAYA</td>
+                  <td style="padding:2px 0 5px 0; text-align:right; font-size:${px(23, 14)}; font-weight:900; vertical-align:middle; color:#000000;">${escapeHtml(biayaText)}</td>
+                </tr>
+                <tr>
+                  <td colspan="2" style="border-top:1.5px dashed #000000; padding:0;"></td>
+                </tr>
+                <tr>
+                  <td style="padding:5px 8px 2px 0; font-size:${px(17, 11)}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">STATUS PEMBAYARAN</td>
+                  <td style="padding:5px 0 2px 0; text-align:right; font-size:${px(18, 11.5)}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">${item.isPaid ? "LUNAS" : "BELUM LUNAS"}</td>
+                </tr>
+              </table>
             </div>
           </div>
 
-          ${
-            appSettings.printShowGaransi !== false
-              ? `<table style="width:100%; border-collapse:collapse; margin-bottom:${isPreview ? "6px" : "8px"};">
-                  <tr>
-                    <td style="padding:2px 8px 2px 0; font-size:${rowFontSize}; font-weight:800; text-transform:uppercase; vertical-align:top; white-space:nowrap; color:#000000;">GARANSI</td>
-                    <td style="padding:2px 0; text-align:right; font-size:${rowFontSize}; font-weight:900; vertical-align:top; word-break:break-word; color:#000000;">${escapeHtml(warrantyInfo.label)}</td>
-                  </tr>
-                </table>`
-              : ""
-          }
-
-          <!-- TOTAL BIAYA & CATATAN KAKI -->
-          <div style="border:2px solid #000000; border-radius:8px; padding:${isPreview ? "7px 11px" : "9px 13px"}; margin-bottom:${isPreview ? "7px" : "9px"};">
-            <table style="width:100%; border-collapse:collapse;">
-              <tr>
-                <td style="padding:2px 8px 4px 0; font-size:${isPreview ? "12.5px" : "16px"}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">TOTAL BIAYA</td>
-                <td style="padding:2px 0 4px 0; text-align:right; font-size:${isPreview ? "15px" : "20px"}; font-weight:900; vertical-align:middle; color:#000000;">${escapeHtml(biayaText)}</td>
-              </tr>
-              <tr>
-                <td colspan="2" style="border-top:1.5px dashed #000000; padding:0;"></td>
-              </tr>
-              <tr>
-                <td style="padding:4px 8px 2px 0; font-size:${isPreview ? "12px" : "15px"}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">STATUS PEMBAYARAN</td>
-                <td style="padding:4px 0 2px 0; text-align:right; font-size:${isPreview ? "12.5px" : "16px"}; font-weight:900; text-transform:uppercase; vertical-align:middle; color:#000000;">${item.isPaid ? "LUNAS" : "BELUM LUNAS"}</td>
-              </tr>
-            </table>
-          </div>
-
-          <div style="width:100%; border-top:1.5px solid #000000; padding-top:${isPreview ? "6px" : "7px"}; text-align:center; font-size:${isPreview ? "10.5px" : "13px"}; font-weight:700; line-height:1.3; color:#000000;">
-            ${escapeHtml(appSettings.printFooterNote || "Kunjungi website untuk cek e-nota, progres service, Pembayaran qris & klaim garansi. Terima kasih atas kepercayaan Anda.")}
-          </div>
+          ${footerBlock}
         </div>
       `;
+    }
+
+    function fitReceiptToSingleA4Page() {
+      const printArea = document.getElementById("printReceiptArea");
+      if (!printArea) return;
+      const inner = printArea.firstElementChild;
+      if (!inner) return;
+
+      inner.style.transform = "";
+      inner.style.transformOrigin = "";
+      inner.style.width = "100%";
+      inner.style.height = "100%";
+
+      const availableHeight = printArea.clientHeight || (296 * 3.7795275591);
+      const contentHeight = inner.scrollHeight;
+
+      if (contentHeight > availableHeight && availableHeight > 0) {
+        const ratio = Math.max(0.72, Math.min(1, availableHeight / contentHeight));
+        inner.style.transformOrigin = "top center";
+        inner.style.transform = `scale(${ratio.toFixed(4)})`;
+        inner.style.width = `${(100 / ratio).toFixed(2)}%`;
+        inner.style.height = `${(100 / ratio).toFixed(2)}%`;
+      }
     }
 
     function openThermalPrintPreview(notaCode, printMode = "full") {
@@ -5607,6 +5646,7 @@
       if (!item) return;
 
       activeThermalPrintItem = item;
+      activeThermalPrintMode = printMode;
       currentReceiptHtmlForPrint = buildNotaReceiptHtml(item, false, printMode);
       const previewReceiptHtml = buildNotaReceiptHtml(item, true, printMode);
 
@@ -5653,10 +5693,13 @@
       closeThermalPreviewModal();
 
       setTimeout(() => {
+        fitReceiptToSingleA4Page();
         window.print();
       }, 180);
       return false;
     }
+
+    window.addEventListener("beforeprint", fitReceiptToSingleA4Page);
 
     // =========================================================================
     // BAGIKAN STATUS SERVICE (KARTU GAMBAR CANVAS & TEKS)
@@ -6447,7 +6490,7 @@
       document.getElementById("printShopPhone").value = appSettings.printShopPhone || "0889 0889 0176";
       document.getElementById("printShopAddress").value = appSettings.printShopAddress || "Jl. Maluku No. 7 Sananwetan Kota Blitar";
       document.getElementById("printPaperWidth").value = appSettings.printPaperWidth || "A4";
-      document.getElementById("printFontSize").value = ["14px", "16px", "18px"].includes(appSettings.printFontSize) ? appSettings.printFontSize : "16px";
+      document.getElementById("printFontSize").value = ["16px", "18px", "20px"].includes(appSettings.printFontSize) ? appSettings.printFontSize : "18px";
       document.getElementById("printFooterNote").value = appSettings.printFooterNote || "";
       document.getElementById("printShowGaransi").checked = appSettings.printShowGaransi !== false;
       document.getElementById("printShowPin").checked = appSettings.printShowPin !== false;
@@ -6646,8 +6689,8 @@
       appSettings.printShopName = document.getElementById("printShopName").value.trim() || "ROVCELL SMARTPHONE";
       appSettings.printShopPhone = document.getElementById("printShopPhone").value.trim();
       appSettings.printShopAddress = document.getElementById("printShopAddress").value.trim();
-      appSettings.printPaperWidth = document.getElementById("printPaperWidth").value || "80mm";
-      appSettings.printFontSize = document.getElementById("printFontSize").value || "13px";
+      appSettings.printPaperWidth = document.getElementById("printPaperWidth").value || "A4";
+      appSettings.printFontSize = document.getElementById("printFontSize").value || "18px";
       appSettings.printFooterNote = document.getElementById("printFooterNote").value.trim();
       appSettings.printShowGaransi = document.getElementById("printShowGaransi").checked;
       appSettings.printShowPin = document.getElementById("printShowPin").checked;
