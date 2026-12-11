@@ -2416,10 +2416,10 @@
         <button type="button" onclick="closeThermalPreviewModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
           Batal
         </button>
-        <button type="button" id="btnExecuteThermalPrint" onclick="executeThermalPrint()" class="w-full py-2.5 px-4 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
+        <a id="btnExecuteThermalPrint" href="javascript:void(0)" onclick="return executeThermalPrint(event)" class="w-full py-2.5 px-4 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer no-underline">
           <i class="fa-solid fa-print"></i>
           <span>Cetak Sekarang</span>
-        </button>
+        </a>
       </div>
     </div>
   </div>
@@ -5583,6 +5583,18 @@
         previewBox.innerHTML = receiptHtml;
       }
 
+      // Siapkan href langsung pada tombol Cetak Sekarang agar browser mobile tidak memblokir URL scheme Thermer
+      const printBtn = document.getElementById("btnExecuteThermalPrint");
+      if (printBtn) {
+        const ua = navigator.userAgent || "";
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (isMobile) {
+          printBtn.setAttribute("href", buildThermerJsonDataUri(item));
+        } else {
+          printBtn.setAttribute("href", "javascript:void(0)");
+        }
+      }
+
       const modal = document.getElementById("thermalPreviewModal");
       if (modal) modal.classList.remove("hidden");
     }
@@ -5713,11 +5725,24 @@
       );
 
       const jsonStr = JSON.stringify(entries);
-      return `data:application/json;charset=utf-8,${encodeURIComponent(jsonStr)}`;
+      // Gunakan format URL scheme resmi Thermer / Bluetooth Print tanpa charset tambahan agar dikenali Android Intent
+      return `my.bluetoothprint.scheme://data:application/json,${encodeURIComponent(jsonStr)}`;
     }
 
-    function executeThermalPrint() {
-      if (!activeThermalPrintItem && !currentReceiptHtmlForPrint) return;
+    function triggerBrowserFallbackPrint() {
+      const printArea = document.getElementById("printReceiptArea");
+      if (!printArea || !currentReceiptHtmlForPrint) return;
+      printArea.innerHTML = currentReceiptHtmlForPrint;
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
+    function executeThermalPrint(event) {
+      if (!activeThermalPrintItem && !currentReceiptHtmlForPrint) {
+        if (event) event.preventDefault();
+        return false;
+      }
 
       const ua = navigator.userAgent || "";
       const isAndroid = /Android/i.test(ua);
@@ -5730,9 +5755,9 @@
 
       // Pada Android & iOS, kirim data JSON resmi ke aplikasi Thermer (my.bluetoothprint.scheme://)
       if ((isAndroid || isIOS) && activeThermalPrintItem) {
-        const jsonDataUri = buildThermerJsonDataUri(activeThermalPrintItem);
-        const thermerSchemeUrl = `my.bluetoothprint.scheme://${jsonDataUri}`;
+        const thermerSchemeUrl = buildThermerJsonDataUri(activeThermalPrintItem);
 
+        // Salin teks struk ke clipboard sebagai cadangan
         try {
           if (navigator.clipboard && navigator.clipboard.writeText && receiptText) {
             navigator.clipboard.writeText(receiptText).catch(() => {});
@@ -5748,18 +5773,37 @@
           }
         } catch (e) {}
 
-        showCustomAlert("Mengirim nota JSON ke aplikasi printer Thermer...", true);
-        window.location.href = thermerSchemeUrl;
-        return;
+        showCustomAlert("Membuka aplikasi Thermer... (Teks struk juga tersalin ke clipboard)", true);
+
+        // Biarkan tag <a> mengeksekusi href secara natural jika berasal dari klik langsung,
+        // atau buka via anchor/location.assign serta siapkan fallback window.print jika aplikasi Thermer tidak merespons
+        let appOpened = false;
+        const onVisibilityChange = () => {
+          if (document.hidden) {
+            appOpened = true;
+            document.removeEventListener("visibilitychange", onVisibilityChange);
+          }
+        };
+        document.addEventListener("visibilitychange", onVisibilityChange);
+
+        if (!event || !event.currentTarget || event.currentTarget.tagName !== "A") {
+          window.location.assign(thermerSchemeUrl);
+        }
+
+        // Jika setelah 1.6 detik halaman masih aktif (aplikasi Thermer tidak terpasang/diblokir WebView), jalankan cetak standar browser
+        setTimeout(() => {
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+          if (!appOpened && !document.hidden) {
+            triggerBrowserFallbackPrint();
+          }
+        }, 1600);
+
+        return true;
       }
 
-      // Fallback untuk desktop: cetak melalui dialog print browser
-      const printArea = document.getElementById("printReceiptArea");
-      if (!printArea || !currentReceiptHtmlForPrint) return;
-      printArea.innerHTML = currentReceiptHtmlForPrint;
-      setTimeout(() => {
-        window.print();
-      }, 150);
+      if (event) event.preventDefault();
+      triggerBrowserFallbackPrint();
+      return false;
     }
 
     // =========================================================================
