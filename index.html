@@ -2655,11 +2655,15 @@
 
       <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button type="button" onclick="closeThermalPreviewModal()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition cursor-pointer">
-          Tutup
+          Batal
         </button>
-        <button type="button" id="btnDownloadThermalPng" onclick="downloadThermalNotaPng()" class="w-full py-2.5 px-4 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
-          <i class="fa-solid fa-download"></i>
-          <span>Cetak Ulang PNG</span>
+        <button type="button" id="btnDownloadThermalPng" onclick="downloadThermalNotaPng()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer">
+          <i class="fa-solid fa-file-image"></i>
+          <span>Simpan PNG Thermal</span>
+        </button>
+        <button type="button" id="btnExecuteThermalPrint" onclick="executeThermalPrint(event)" class="col-span-2 w-full py-2.5 px-4 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
+          <i class="fa-solid fa-print"></i>
+          <span>Cetak Nota A4</span>
         </button>
       </div>
     </div>
@@ -4733,15 +4737,15 @@
           const rowAltClass = idx % 2 === 1 ? "nota-theme-row-1 bg-[#081528]" : "nota-theme-row-0 bg-[#0b1d35]";
           const garansiEnd = item.keluarDate ? calculateWarrantyEndDate(item.keluarDate, item.garansi) : null;
           const garansiLabel = !item.garansi || item.garansi === "Tidak ada"
-            ? "Tidak ada"
-            : `${escapeHtml(item.garansi)}${garansiEnd ? ` (s/d ${garansiEnd})` : ""}`;
+            ? "Garansi: Tidak ada"
+            : `Garansi: ${escapeHtml(item.garansi)}${garansiEnd ? ` (s/d ${garansiEnd})` : ""}`;
 
           return `
-            <tr class="block mb-3 rounded-2xl border border-cyan-400/70 shadow-[0_0_16px_rgba(0,243,255,0.12)] overflow-hidden ${rowAltClass}">
-              <td class="block p-0">
-                <!-- Baris 1: Header Kartu (No. Nota, PIN, Status Lunas & Badge Mata + Teknisi) -->
-                <div class="px-2.5 py-2 bg-[#061224]/95 border-b border-slate-700/80 flex items-center justify-between gap-1.5 flex-wrap">
-                  <div class="flex items-center gap-1.5 flex-wrap">
+            <tr class="block mb-2 rounded-xl border border-cyan-400/65 shadow-[0_0_12px_rgba(0,243,255,0.08)] overflow-hidden ${rowAltClass}">
+              <td class="block p-2 sm:p-2.5 space-y-1.5">
+                <!-- Baris 1: No. Nota, PIN, Toggle Lunas & Badge Mata + Teknisi -->
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <div class="flex items-center gap-1 flex-wrap">
                     ${cols.nota ? `
                       <span class="px-2 py-0.5 rounded-md bg-[#041926] border border-neon-blue font-orbitron font-extrabold text-neon-blue text-[10px] tracking-wider">${escapeHtml(item.nota)}</span>
                       <span class="px-2 py-0.5 rounded-md bg-[#162033] border border-slate-700/80 text-[9.5px] font-bold text-slate-200">PIN: ${pin}</span>
@@ -4754,7 +4758,7 @@
                           ? "bg-emerald-950/90 border-emerald-500/50 text-emerald-300 hover:bg-emerald-500/25"
                           : "bg-amber-950/90 border-amber-500/50 text-amber-300 hover:bg-amber-500/25"
                       }">
-                        <span class="w-1.5 h-1.5 rounded-full ${item.isPaid ? "bg-emerald-400" : "bg-amber-400"}"></span>
+                        <span class="w-2 h-2 rounded-full ${item.isPaid ? "bg-emerald-400" : "bg-amber-400"}"></span>
                         <span>${item.isPaid ? "LUNAS" : "BELUM LUNAS"}</span>
                       </button>
                     `}
@@ -4772,142 +4776,123 @@
                   </div>
                 </div>
 
-                <!-- Grid Tabel Terstruktur Rapi dengan Garis Pemisah Sel -->
-                <div class="divide-y divide-slate-700/75 text-[10.5px] sm:text-[11px]">
-                  <!-- Baris Tanggal Masuk & Keluar -->
-                  ${cols.dates ? `
-                    <div class="grid grid-cols-2 divide-x divide-slate-700/75 bg-[#08162b]/60">
-                      <div class="px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                        <i class="fa-regular fa-calendar text-neon-blue text-[9.5px] shrink-0"></i>
-                        <span class="text-slate-400 truncate">Masuk: <strong class="text-white font-bold">${formatDateSlashDDMMYYYY(item.date)}</strong></span>
-                      </div>
-                      <div class="px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                        <i class="fa-regular fa-calendar-check ${item.keluarDate ? "text-emerald-400" : "text-slate-500"} text-[9.5px] shrink-0"></i>
-                        <span class="text-slate-400 truncate">Keluar: <strong class="text-white font-bold">${item.keluarDate ? formatDateSlashDDMMYYYY(item.keluarDate) : "-"}</strong></span>
-                      </div>
-                    </div>
-                  ` : ""}
-
-                  <!-- Baris Pelanggan & WhatsApp -->
+                <!-- Baris 2 & 3 Ringkas: Tanggal & Pelanggan -->
+                <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] sm:text-[11px] text-slate-300">
                   ${cols.customer ? `
-                    <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 bg-[#0a1b33]/70">
-                      <div class="flex items-center gap-1.5 min-w-0">
-                        <i class="fa-regular fa-user text-neon-blue text-[9.5px] shrink-0"></i>
-                        <span class="text-slate-400 shrink-0">Pelanggan:</span>
-                        <strong class="text-white font-bold truncate">${escapeHtml(item.nama || "-")}</strong>
-                      </div>
-                      <a href="https://wa.me/${escapeHtml((item.phone || "").replace(/^0/, "62"))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-emerald-300 hover:underline font-semibold shrink-0">
-                        <i class="fa-brands fa-whatsapp text-emerald-400 text-[10px]"></i>
-                        <span>${escapeHtml(item.phone)}</span>
-                      </a>
+                    <div class="flex items-center gap-1 min-w-0">
+                      <i class="fa-regular fa-user text-neon-blue text-[9.5px]"></i>
+                      <strong class="text-white font-bold truncate">${escapeHtml(item.nama || "-")}</strong>
+                      <span class="text-slate-400 inline-flex items-center gap-0.5">(<i class="fa-brands fa-whatsapp text-emerald-400 text-[9.5px]"></i><span>${escapeHtml(item.phone)}</span>)</span>
                     </div>
                   ` : ""}
-
-                  <!-- Baris Tipe HP & Kerusakan (2 Kolom Terpisah Tegas) -->
-                  ${cols.device || cols.issue ? `
-                    <div class="grid grid-cols-2 divide-x divide-slate-700/75 bg-[#061122]">
-                      ${cols.device ? `
-                        <div class="px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                          <i class="fa-solid fa-mobile-screen-button text-neon-blue text-[9.5px] shrink-0"></i>
-                          <span class="text-slate-400 shrink-0">HP:</span>
-                          <strong class="text-white font-extrabold truncate">${escapeHtml(item.merk)}</strong>
-                        </div>
-                      ` : ""}
-                      ${cols.issue ? `
-                        <div class="px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                          <i class="fa-solid fa-triangle-exclamation text-amber-400 text-[9.5px] shrink-0"></i>
-                          <span class="text-slate-400 shrink-0">Rusak:</span>
-                          <strong class="text-amber-300 font-bold truncate">${escapeHtml(item.kerusakan)}</strong>
-                        </div>
-                      ` : ""}
-                    </div>
-                  ` : ""}
-
-                  <!-- Baris Keterangan + Tombol Edit Cepat -->
-                  <div class="px-2.5 py-1.5 flex items-center justify-between gap-2 bg-[#08162b]/70">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <i class="fa-solid fa-clipboard-list text-neon-blue text-[9.5px] shrink-0"></i>
-                      <span class="text-slate-400 shrink-0">Ket:</span>
-                      <span class="italic text-slate-200 truncate">${escapeHtml(item.keterangan || "-")}</span>
-                    </div>
-                    <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-0.5 rounded bg-[#162033] hover:bg-slate-700 border border-slate-700 text-white text-[9.5px] font-bold shrink-0 transition cursor-pointer">
-                      Edit
-                    </button>
-                  </div>
-
-                  <!-- Baris Rincian Keuangan 3 Kolom + Bagi Hasil 2 Kolom -->
-                  ${cols.finance ? `
-                    <div class="bg-[#050e1c]">
-                      <div class="grid grid-cols-3 divide-x divide-slate-700/75 text-[10px] sm:text-[10.5px]">
-                        <div class="px-2 py-1.5">
-                          <span class="block text-[9px] text-slate-400">Biaya Jual</span>
-                          <strong class="text-emerald-400 font-bold">Rp ${biayaVal.toLocaleString("id-ID")}</strong>
-                        </div>
-                        <div class="px-2 py-1.5">
-                          <span class="block text-[9px] text-slate-400">Harga Modal</span>
-                          <strong class="text-amber-400 font-bold">Rp ${modalVal.toLocaleString("id-ID")}</strong>
-                        </div>
-                        <div class="px-2 py-1.5">
-                          <span class="block text-[9px] text-slate-400">Laba Bersih</span>
-                          <strong class="text-cyan-300 font-bold">Rp ${netVal.toLocaleString("id-ID")}</strong>
-                        </div>
-                      </div>
-                      <div class="border-t border-slate-700/75 px-2.5 py-1.5 flex items-center justify-between gap-2 bg-[#071326]">
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] sm:text-[10.5px]">
-                          <span class="text-slate-300">Teknisi 40%: <strong class="text-amber-400 font-bold">Rp ${techVal.toLocaleString("id-ID")}</strong></span>
-                          <span class="text-slate-300">Toko 60%: <strong class="text-cyan-300 font-bold">Rp ${shopVal.toLocaleString("id-ID")}</strong></span>
-                        </div>
-                        <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-0.5 rounded bg-[#092438] hover:bg-cyan-500/20 border border-cyan-500/45 text-cyan-200 text-[9.5px] font-bold inline-flex items-center gap-1 shrink-0 transition cursor-pointer">
-                          <i class="fa-solid fa-pen text-[8.5px] text-neon-blue"></i>
-                          <span>Biaya</span>
-                        </button>
-                      </div>
-                    </div>
-                  ` : ""}
-
-                  <!-- Baris Garansi & Dropdown Status Pengerjaan -->
-                  <div class="px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 bg-[#08162b]/80">
-                    ${cols.warranty ? `
-                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/85 border border-emerald-500/45 text-emerald-300 text-[9.5px] font-bold">
-                        <i class="fa-solid fa-shield-halved text-emerald-400 text-[9px]"></i>
-                        <span>Garansi: ${garansiLabel}</span>
+                  ${cols.dates ? `
+                    <div class="flex items-center gap-1.5 text-[10px] text-slate-300 shrink-0">
+                      <span class="inline-flex items-center gap-1">
+                        <i class="fa-regular fa-calendar text-neon-blue text-[9.5px]"></i>
+                        <span>Masuk: <strong class="text-white font-bold">${formatDateSlashDDMMYYYY(item.date)}</strong></span>
                       </span>
-                    ` : ""}
-
-                    ${cols.status ? `
-                      <div class="flex items-center gap-1.5 flex-1 min-w-[165px]">
-                        <label class="text-[10px] text-slate-400 font-medium shrink-0">Status:</label>
-                        <select onchange="quickUpdateStatus('${escapeHtml(item.nota)}', this.value)" class="admin-card-status-compact flex-1 bg-[#040a14] border border-slate-700 rounded-lg px-2 text-white font-bold focus:outline-none focus:border-neon-blue cursor-pointer">
-                          ${statusOptionsList.map((st) => `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
-                        </select>
-                      </div>
-                    ` : ""}
-                  </div>
-
-                  <!-- Baris Aksi 5 Tombol Sejajar -->
-                  ${cols.actions ? `
-                    <div class="px-2.5 py-2 flex items-center gap-1 bg-[#050d1a]">
-                      <span class="text-[10px] text-slate-400 font-medium shrink-0 mr-0.5">Aksi:</span>
-                      <div class="grid grid-cols-5 gap-1 flex-1 min-w-0">
-                        <button type="button" onclick="openThermalPrintPreview('${escapeHtml(item.nota)}', 'full')" class="py-1.5 px-1 rounded-md bg-[#092438] hover:bg-cyan-500/25 border border-cyan-500/45 text-cyan-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
-                          <i class="fa-solid fa-print text-[8.5px]"></i><span>Nota</span>
-                        </button>
-                        <button type="button" onclick="openThermalPrintPreview('${escapeHtml(item.nota)}', 'receipt')" class="py-1.5 px-1 rounded-md bg-[#0e1b3d] hover:bg-indigo-500/25 border border-indigo-500/45 text-indigo-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
-                          <i class="fa-solid fa-receipt text-[8.5px]"></i><span>Terima</span>
-                        </button>
-                        <button type="button" onclick="editServiceItem('${escapeHtml(item.nota)}')" class="py-1.5 px-1 rounded-md bg-[#161c28] hover:bg-slate-700 border border-slate-700 text-slate-200 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
-                          <i class="fa-solid fa-pen text-[8.5px]"></i><span>Edit</span>
-                        </button>
-                        <button type="button" onclick="sendWhatsAppNotification('${escapeHtml(item.nota)}')" class="py-1.5 px-1 rounded-md bg-[#08291e] hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
-                          <i class="fa-brands fa-whatsapp text-[9px]"></i><span>WA</span>
-                        </button>
-                        <button type="button" onclick="deleteServiceItem('${escapeHtml(item.nota)}')" class="py-1.5 px-1 rounded-md bg-[#2b1019] hover:bg-rose-500/25 border border-rose-500/45 text-rose-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
-                          <i class="fa-solid fa-trash text-[8.5px]"></i><span>Hapus</span>
-                        </button>
-                      </div>
+                      ${item.keluarDate ? `
+                        <span class="text-slate-600">|</span>
+                        <span class="inline-flex items-center gap-1">
+                          <i class="fa-regular fa-calendar-check text-emerald-400 text-[9.5px]"></i>
+                          <span>Keluar: <strong class="text-white font-bold">${formatDateSlashDDMMYYYY(item.keluarDate)}</strong></span>
+                        </span>
+                      ` : ""}
                     </div>
                   ` : ""}
                 </div>
+
+                <!-- Baris 4: Banner Tipe HP & Kerusakan Ringkas -->
+                ${cols.device || cols.issue ? `
+                  <div class="w-full py-1 px-2.5 rounded-lg bg-[#040a14] border border-slate-800/90 flex flex-wrap items-center justify-between gap-1.5 text-[11px] sm:text-xs">
+                    ${cols.device ? `
+                      <div class="flex items-center gap-1.5 font-extrabold text-white">
+                        <i class="fa-solid fa-mobile-screen-button text-neon-blue text-[10px]"></i>
+                        <span>${escapeHtml(item.merk)}</span>
+                      </div>
+                    ` : ""}
+                    ${cols.issue ? `
+                      <div class="text-[10.5px] text-slate-300 truncate">
+                        <span class="text-slate-400">Kerusakan: </span><strong class="text-amber-300 font-bold">${escapeHtml(item.kerusakan)}</strong>
+                      </div>
+                    ` : ""}
+                  </div>
+                ` : ""}
+
+                <!-- Baris 5: Box Keterangan + Tombol Edit -->
+                <div class="bg-[#06101f] border border-slate-800/90 rounded-lg px-2.5 py-1 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0 text-[10.5px]">
+                    <i class="fa-solid fa-clipboard-list text-neon-blue text-[9.5px] shrink-0"></i>
+                    <span class="italic text-slate-200 truncate">Ket: ${escapeHtml(item.keterangan || "-")}</span>
+                  </div>
+                  <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-0.5 rounded bg-[#162033] hover:bg-slate-700 border border-slate-700 text-white text-[9.5px] font-bold shrink-0 transition cursor-pointer">
+                    Edit
+                  </button>
+                </div>
+
+                <!-- Baris 6: Box Rincian Keuangan + Tombol Biaya -->
+                ${cols.finance ? `
+                  <div class="bg-[#06101f] border border-slate-800/90 rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <div class="space-y-0.5 text-[10px] sm:text-[10.5px] min-w-0 leading-tight">
+                      <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span class="text-slate-300">Jual: <strong class="text-emerald-400 font-bold">Rp ${biayaVal.toLocaleString("id-ID")}</strong></span>
+                        <span class="text-slate-300">Modal: <strong class="text-amber-400 font-bold">Rp ${modalVal.toLocaleString("id-ID")}</strong></span>
+                        <span class="text-slate-300">Bersih: <strong class="text-cyan-300 font-bold">Rp ${netVal.toLocaleString("id-ID")}</strong></span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                        <span class="text-slate-300">T40%: <strong class="text-amber-400 font-bold">Rp ${techVal.toLocaleString("id-ID")}</strong></span>
+                        <span class="text-slate-300">S60%: <strong class="text-cyan-300 font-bold">Rp ${shopVal.toLocaleString("id-ID")}</strong></span>
+                      </div>
+                    </div>
+                    <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-1 rounded bg-[#092438] hover:bg-cyan-500/20 border border-cyan-500/45 text-cyan-200 text-[9.5px] font-bold inline-flex items-center gap-1 shrink-0 transition cursor-pointer">
+                      <i class="fa-solid fa-pen text-[8.5px] text-neon-blue"></i>
+                      <span>Biaya</span>
+                    </button>
+                  </div>
+                ` : ""}
+
+                <!-- Baris 7: Pill Garansi & Dropdown Status Sejajar -->
+                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                  ${cols.warranty ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/85 border border-emerald-500/45 text-emerald-300 text-[9.5px] font-bold">
+                      <i class="fa-solid fa-shield-halved text-emerald-400 text-[9px]"></i>
+                      <span>${garansiLabel}</span>
+                    </span>
+                  ` : ""}
+
+                  ${cols.status ? `
+                    <div class="flex items-center gap-1.5 flex-1 min-w-[165px]">
+                      <label class="text-[10px] text-slate-400 font-medium shrink-0">Status:</label>
+                      <select onchange="quickUpdateStatus('${escapeHtml(item.nota)}', this.value)" class="admin-card-status-compact flex-1 bg-[#040a14] border border-slate-800 rounded-lg px-2 text-white font-bold focus:outline-none focus:border-neon-blue cursor-pointer">
+                        ${statusOptionsList.map((st) => `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
+                      </select>
+                    </div>
+                  ` : ""}
+                </div>
+
+                <!-- Baris 8: Aksi 5 Tombol Sejajar -->
+                ${cols.actions ? `
+                  <div class="flex items-center gap-1 pt-0.5">
+                    <span class="text-[10px] text-slate-400 font-medium shrink-0 mr-0.5">Aksi:</span>
+                    <div class="grid grid-cols-5 gap-1 flex-1 min-w-0">
+                      <button type="button" onclick="openThermalPrintPreview('${escapeHtml(item.nota)}', 'full')" class="py-1 px-1 rounded-md bg-[#092438] hover:bg-cyan-500/25 border border-cyan-500/45 text-cyan-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
+                        <i class="fa-solid fa-print text-[8.5px]"></i><span>Nota</span>
+                      </button>
+                      <button type="button" onclick="openThermalPrintPreview('${escapeHtml(item.nota)}', 'receipt')" class="py-1 px-1 rounded-md bg-[#0e1b3d] hover:bg-indigo-500/25 border border-indigo-500/45 text-indigo-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
+                        <i class="fa-solid fa-receipt text-[8.5px]"></i><span>Terima</span>
+                      </button>
+                      <button type="button" onclick="editServiceItem('${escapeHtml(item.nota)}')" class="py-1 px-1 rounded-md bg-[#161c28] hover:bg-slate-700 border border-slate-700 text-slate-200 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
+                        <i class="fa-solid fa-pen text-[8.5px]"></i><span>Edit</span>
+                      </button>
+                      <button type="button" onclick="sendWhatsAppNotification('${escapeHtml(item.nota)}')" class="py-1 px-1 rounded-md bg-[#08291e] hover:bg-emerald-500/25 border border-emerald-500/45 text-emerald-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
+                        <i class="fa-brands fa-whatsapp text-[9px]"></i><span>WA</span>
+                      </button>
+                      <button type="button" onclick="deleteServiceItem('${escapeHtml(item.nota)}')" class="py-1 px-1 rounded-md bg-[#2b1019] hover:bg-rose-500/25 border border-rose-500/45 text-rose-300 text-[9.5px] font-bold flex items-center justify-center gap-1 transition cursor-pointer truncate">
+                        <i class="fa-solid fa-trash text-[8.5px]"></i><span>Hapus</span>
+                      </button>
+                    </div>
+                  </div>
+                ` : ""}
               </td>
             </tr>
           `;
@@ -6154,38 +6139,17 @@
 
       const renderSingleCopy = (copyIdx) => {
         if (mode === "receipt") {
-          const isDetailed = (pCfg.receiptShowCustomerMeta || "compact") === "detailed";
           return `
             <div style="font-family:${fontFamily}; font-size:${baseFontSize}; font-weight:${weightStyle}; border:${borderStyle}; padding:10px 10px 12px 10px; color:#000000; background:#ffffff; margin-bottom:12px; box-sizing:border-box;">
               ${renderFullWidthShopHeader(pCfg.receiptDocTitle || "NOTA TANDA TERIMA SERVICE")}
               ${renderNotaPinBox(!!pCfg.receiptShowTrackingUrl)}
 
-              ${pCfg.receiptShowDate !== false ? `
-                <table style="width:100%; border-collapse:collapse; font-size:0.84em; margin-bottom:4px;">
-                  <tr>
-                    <td style="padding:2.5px 0; font-weight:800; text-transform:uppercase;">TANGGAL MASUK</td>
-                    <td style="padding:2.5px 0; text-align:right; font-weight:900;">${formatDateDDMMYYYY(item.date)}</td>
-                  </tr>
-                </table>
-              ` : ""}
-
-              ${isDetailed ? `
-                <div style="border-top:1.5px dashed #000000; margin:6px 0;"></div>
-                <table style="width:100%; border-collapse:collapse; font-size:0.84em; margin-bottom:4px;">
-                  <tr>
-                    <td style="padding:2.5px 0; font-weight:800; text-transform:uppercase;">PELANGGAN</td>
-                    <td style="padding:2.5px 0; text-align:right; font-weight:800;">${escapeHtml(item.nama || "-")}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:2.5px 0; font-weight:800; text-transform:uppercase;">UNIT / TIPE</td>
-                    <td style="padding:2.5px 0; text-align:right; font-weight:800;">${escapeHtml(item.merk || "-")}</td>
-                  </tr>
-                  <tr>
-                    <td style="padding:2.5px 0; font-weight:800; text-transform:uppercase;">KERUSAKAN</td>
-                    <td style="padding:2.5px 0; text-align:right; font-weight:800;">${escapeHtml(item.kerusakan || "-")}</td>
-                  </tr>
-                </table>
-              ` : ""}
+              <table style="width:100%; border-collapse:collapse; font-size:0.84em; margin-bottom:4px;">
+                <tr>
+                  <td style="padding:2.5px 0; font-weight:800; text-transform:uppercase;">TANGGAL MASUK</td>
+                  <td style="padding:2.5px 0; text-align:right; font-weight:900;">${formatDateDDMMYYYY(item.date)}</td>
+                </tr>
+              </table>
 
               ${copies > 1 ? `
                 <div style="text-align:center; font-size:0.72em; font-weight:800; margin-top:4px;">
@@ -6313,329 +6277,7 @@
       return html;
     }
 
-    // Helper Pembungkus Teks Multi-Baris pada Canvas Thermal PNG
-    function wrapCanvasLines(ctx, text, maxWidth) {
-      const words = String(text || "-").split(/\s+/);
-      const lines = [];
-      let currentLine = "";
-
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        const testLine = currentLine ? `${currentLine} ${word}` : word;
-        if (ctx.measureText(testLine).width <= maxWidth) {
-          currentLine = testLine;
-        } else {
-          if (currentLine) lines.push(currentLine);
-          currentLine = word;
-        }
-      }
-      if (currentLine) lines.push(currentLine);
-      return lines.length > 0 ? lines : ["-"];
-    }
-
-    // Generator Gambar PNG Hitam-Putih Tajam untuk Printer Thermal & Nota Digital (Tanpa PDF)
-    function generateThermalNotaPngDataUrl(item, mode = "full") {
-      const pCfg = { ...DEFAULT_PRINT_SETTINGS, ...(appSettings.print || {}) };
-      const prCfg = { ...DEFAULT_PRINTER_SETTINGS, ...(appSettings.printer || {}) };
-
-      const pin = getCustomerPin(item.phone);
-      const cancelled = isCancelledStatus(item.status);
-      const payLabel = cancelled ? "DIBATALKAN" : item.isPaid ? "LUNAS" : "BELUM LUNAS";
-      const garansiEnd = item.keluarDate ? calculateWarrantyEndDate(item.keluarDate, item.garansi) : null;
-      const garansiDisplayText = !item.garansi || item.garansi === "Tidak ada"
-        ? "Tidak ada"
-        : `${item.garansi}${garansiEnd ? ` (s/d ${garansiEnd})` : ""}`;
-
-      const width = prCfg.paperWidth === "58mm" ? 420 : 576;
-      const pad = 24;
-      const innerW = width - pad * 2;
-      const isReceipt = mode === "receipt";
-      const isDetailedReceipt = (pCfg.receiptShowCustomerMeta || "compact") === "detailed";
-      const copies = Number(prCfg.copiesCount) || 1;
-
-      const measureCanvas = document.createElement("canvas");
-      const mCtx = measureCanvas.getContext("2d");
-
-      const footerText = isReceipt
-        ? (pCfg.receiptFooterNote || "Simpan nota ini untuk pengambilan unit & pengecekan status service online.")
-        : (pCfg.footerNote || "Terima kasih atas kepercayaan Anda. Nota ini merupakan bukti sah transaksi & klaim garansi (segel utuh).");
-
-      mCtx.font = "bold 18px Arial, sans-serif";
-      const ketLines = !isReceipt ? wrapCanvasLines(mCtx, item.keterangan || "-", innerW - 28) : [];
-      mCtx.font = "bold 16px Arial, sans-serif";
-      const footerLines = wrapCanvasLines(mCtx, footerText, innerW - 12);
-
-      // Hitung tinggi presisi per rangkap
-      let singleCopyHeight = 285; // Header + Nota/PIN Box
-      if (isReceipt) {
-        if (pCfg.receiptShowDate !== false) singleCopyHeight += 36;
-        if (isDetailedReceipt) singleCopyHeight += 112;
-        if (copies > 1) singleCopyHeight += 28;
-        singleCopyHeight += 24 + footerLines.length * 22 + 24;
-      } else {
-        singleCopyHeight += 76; // Tgl Masuk & Keluar
-        singleCopyHeight += 136 + (pCfg.showTeknisi ? 32 : 0); // Pelanggan, HP, Unit, Kerusakan, Teknisi
-        singleCopyHeight += 52; // Status
-        singleCopyHeight += 42 + ketLines.length * 24; // Keterangan Box
-        if (pCfg.showGaransi) singleCopyHeight += 38;
-        singleCopyHeight += 96; // Kotak Total Biaya & Pembayaran
-        if (copies > 1) singleCopyHeight += 28;
-        singleCopyHeight += 18 + footerLines.length * 22 + 24;
-      }
-
-      const cutGap = copies > 1 ? 34 : 0;
-      const totalHeight = Math.max(380, singleCopyHeight * copies + cutGap * (copies - 1) + 20);
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = totalHeight;
-      const ctx = canvas.getContext("2d");
-
-      // Background Putih Murni Tajam untuk Printer Thermal
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#000000";
-      ctx.strokeStyle = "#000000";
-
-      const drawDashedLine = (yPos) => {
-        ctx.save();
-        ctx.setLineDash([7, 5]);
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(pad, yPos);
-        ctx.lineTo(width - pad, yPos);
-        ctx.stroke();
-        ctx.restore();
-      };
-
-      const drawKeyValueRow = (label, value, yPos, boldVal = true) => {
-        ctx.textAlign = "left";
-        ctx.font = "800 18px Arial, sans-serif";
-        ctx.fillText(label, pad + 6, yPos);
-
-        ctx.textAlign = "right";
-        ctx.font = boldVal ? "900 18px Arial, sans-serif" : "700 18px Arial, sans-serif";
-        const maxValW = innerW * 0.62;
-        let valStr = String(value || "-");
-        while (ctx.measureText(valStr).width > maxValW && valStr.length > 3) {
-          valStr = valStr.slice(0, -4) + "...";
-        }
-        ctx.fillText(valStr, width - pad - 6, yPos);
-      };
-
-      let offsetY = 10;
-
-      for (let c = 0; c < copies; c++) {
-        const startY = offsetY;
-        let y = startY + 34;
-
-        // 1. Nama Toko
-        ctx.textAlign = "center";
-        ctx.font = "900 30px Arial, sans-serif";
-        ctx.fillText(String(pCfg.shopName || "ROVCELL SMARTPHONE").toUpperCase(), width / 2, y);
-        y += 12;
-
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(pad, y);
-        ctx.lineTo(width - pad, y);
-        ctx.stroke();
-        y += 22;
-
-        // Alamat & Telp
-        ctx.font = "800 15px Arial, sans-serif";
-        ctx.fillText(pCfg.shopAddress || "Jl. Maluku No. 7 Sananwetan Kota Blitar", width / 2, y);
-        y += 20;
-        ctx.fillText(`WA / Telp: ${pCfg.shopPhone || "0889 0889 0176"}`, width / 2, y);
-        y += 14;
-
-        // Badge Judul Dokumen
-        const docTitle = isReceipt
-          ? (pCfg.receiptDocTitle || "NOTA TANDA TERIMA SERVICE")
-          : (pCfg.fullDocTitle || "NOTA SERVICE & BUKTI PEMBAYARAN");
-        drawRoundedRectPath(ctx, pad, y, innerW, 34, 8);
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.font = "900 16px Arial, sans-serif";
-        ctx.fillText(docTitle.toUpperCase(), width / 2, y + 23);
-        y += 46;
-
-        // 2. Kotak No. Nota & PIN Cek Status
-        const showTrackUrl = isReceipt ? !!pCfg.receiptShowTrackingUrl : true;
-        const boxH = showTrackUrl ? 104 : 74;
-        drawRoundedRectPath(ctx, pad, y, innerW, boxH, 10);
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // Garis horizontal & vertikal pemisah Nota/PIN
-        ctx.beginPath();
-        ctx.moveTo(pad, y + 30);
-        ctx.lineTo(width - pad, y + 30);
-        ctx.moveTo(width / 2, y);
-        ctx.lineTo(width / 2, y + 74);
-        ctx.stroke();
-
-        ctx.font = "800 15px Arial, sans-serif";
-        ctx.fillText("NO. NOTA", pad + innerW * 0.25, y + 21);
-        ctx.fillText("PIN CEK STATUS", pad + innerW * 0.75, y + 21);
-
-        ctx.font = "900 26px Arial, sans-serif";
-        ctx.fillText(item.nota || "-", pad + innerW * 0.25, y + 61);
-        ctx.fillText(pin, pad + innerW * 0.75, y + 61);
-
-        if (showTrackUrl) {
-          drawDashedLine(y + 74);
-          ctx.font = "800 15px Arial, sans-serif";
-          ctx.fillText(pCfg.receiptTrackingLabel || "Cek Proses Online: rovcell.com", width / 2, y + 95);
-        }
-
-        y += boxH + 24;
-
-        if (isReceipt) {
-          if (pCfg.receiptShowDate !== false) {
-            drawKeyValueRow("TANGGAL MASUK", formatDateDDMMYYYY(item.date), y);
-            y += 28;
-          }
-
-          if (isDetailedReceipt) {
-            drawDashedLine(y - 10);
-            y += 14;
-            drawKeyValueRow("PELANGGAN", item.nama || "-", y);
-            y += 30;
-            drawKeyValueRow("UNIT / TIPE", item.merk || "-", y);
-            y += 30;
-            drawKeyValueRow("KERUSAKAN", item.kerusakan || "-", y);
-            y += 26;
-          }
-        } else {
-          // Tanggal Masuk & Keluar
-          drawKeyValueRow("TGL MASUK", formatDateDDMMYYYY(item.date), y);
-          y += 30;
-          drawKeyValueRow("TGL KELUAR", item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-", y);
-          y += 16;
-
-          drawDashedLine(y);
-          y += 26;
-
-          // Identitas Pelanggan & Kerusakan
-          drawKeyValueRow("PELANGGAN", item.nama || "-", y);
-          y += 30;
-          drawKeyValueRow("NO. HP / WA", item.phone || "-", y);
-          y += 30;
-          drawKeyValueRow("UNIT / TIPE", item.merk || "-", y);
-          y += 30;
-          drawKeyValueRow("KERUSAKAN", item.kerusakan || "-", y);
-          y += 30;
-
-          if (pCfg.showTeknisi) {
-            drawKeyValueRow("TEKNISI", item.teknisi || "Romy", y);
-            y += 28;
-          }
-
-          drawDashedLine(y - 8);
-          y += 22;
-
-          // Status
-          ctx.textAlign = "left";
-          ctx.font = "800 18px Arial, sans-serif";
-          ctx.fillText("STATUS", pad + 6, y);
-
-          ctx.font = "900 17px Arial, sans-serif";
-          const statusStr = String(item.status || "-");
-          const statusPillW = Math.min(innerW * 0.65, ctx.measureText(statusStr).width + 24);
-          drawRoundedRectPath(ctx, width - pad - statusPillW - 4, y - 21, statusPillW, 29, 7);
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.textAlign = "center";
-          ctx.fillText(statusStr, width - pad - statusPillW / 2 - 4, y - 1);
-          y += 28;
-
-          // Keterangan Box
-          ctx.textAlign = "left";
-          ctx.font = "800 15px Arial, sans-serif";
-          ctx.fillText("KETERANGAN:", pad + 6, y);
-          y += 10;
-
-          const ketBoxH = Math.max(36, ketLines.length * 24 + 14);
-          drawRoundedRectPath(ctx, pad + 4, y, innerW - 8, ketBoxH, 8);
-          ctx.lineWidth = 1.8;
-          ctx.stroke();
-
-          ctx.font = "700 17px Arial, sans-serif";
-          ketLines.forEach((line, lIdx) => {
-            ctx.fillText(line, pad + 14, y + 23 + lIdx * 24);
-          });
-          y += ketBoxH + 24;
-
-          if (pCfg.showGaransi) {
-            drawKeyValueRow("GARANSI", garansiDisplayText, y);
-            y += 24;
-          }
-
-          drawDashedLine(y - 8);
-          y += 14;
-
-          // Kotak Total Biaya & Pembayaran
-          drawRoundedRectPath(ctx, pad + 4, y, innerW - 8, 80, 10);
-          ctx.lineWidth = 2.2;
-          ctx.stroke();
-
-          ctx.textAlign = "left";
-          ctx.font = "900 19px Arial, sans-serif";
-          ctx.fillText("TOTAL BIAYA", pad + 16, y + 28);
-          ctx.textAlign = "right";
-          ctx.font = "900 23px Arial, sans-serif";
-          ctx.fillText(formatDisplayPrice(item.biaya), width - pad - 16, y + 29);
-
-          drawDashedLine(y + 42);
-
-          ctx.textAlign = "left";
-          ctx.font = "900 18px Arial, sans-serif";
-          ctx.fillText("PEMBAYARAN", pad + 16, y + 68);
-          ctx.textAlign = "right";
-          ctx.font = "900 19px Arial, sans-serif";
-          ctx.fillText(payLabel, width - pad - 16, y + 68);
-
-          y += 94;
-        }
-
-        if (copies > 1) {
-          ctx.textAlign = "center";
-          ctx.font = "800 15px Arial, sans-serif";
-          ctx.fillText(c === 0 ? "LEMBAR PELANGGAN" : "LEMBAR ARSIP TOKO", width / 2, y + 6);
-          y += 24;
-        }
-
-        // Footer
-        drawDashedLine(y);
-        y += 22;
-        ctx.textAlign = "center";
-        ctx.font = "700 15px Arial, sans-serif";
-        footerLines.forEach((fLine, fIdx) => {
-          ctx.fillText(fLine, width / 2, y + fIdx * 21);
-        });
-        y += footerLines.length * 21 + 10;
-
-        // Bingkai Luar Jika Diaktifkan
-        if (prCfg.showBorderBox) {
-          ctx.lineWidth = 2.5;
-          ctx.strokeRect(pad - 8, startY, innerW + 16, y - startY);
-        }
-
-        offsetY = y + 12;
-
-        if (c < copies - 1 && prCfg.showCutLine) {
-          ctx.textAlign = "center";
-          ctx.font = "bold 14px Arial, sans-serif";
-          ctx.fillText("✂ ---------------- POTONG DI SINI ---------------- ✂", width / 2, offsetY + 12);
-          offsetY += 26;
-        }
-      }
-
-      return canvas.toDataURL("image/png");
-    }
-
-    function openThermalPrintPreview(nota, mode = "full", autoDownloadPng = true) {
+    function openThermalPrintPreview(nota, mode = "full") {
       const item = serviceList.find((s) => s.nota === nota);
       if (!item) return;
 
@@ -6655,6 +6297,7 @@
 
       const previewBox = document.getElementById("thermalReceiptPreviewBox");
       const paperLabel = document.getElementById("previewPaperLabel");
+      const execBtn = document.getElementById("btnExecuteThermalPrint");
 
       if (previewBox) {
         previewBox.innerHTML = htmlContent;
@@ -6669,79 +6312,40 @@
 
       if (paperLabel) {
         paperLabel.innerText = mode === "receipt"
-          ? `PNG Nota Terima (${prCfg.paperWidth})`
-          : `PNG Nota Service (${prCfg.paperWidth})`;
+          ? `Nota Terima (${prCfg.paperWidth})`
+          : `${prCfg.paperWidth}`;
+      }
+
+      if (execBtn) {
+        execBtn.innerHTML = `<i class="fa-solid fa-print"></i><span>Cetak Sekarang</span>`;
       }
 
       document.getElementById("thermalPreviewModal").classList.remove("hidden");
-
-      // Langsung otomatis cetak / unduh file PNG tanpa dialog PDF browser
-      if (autoDownloadPng) {
-        setTimeout(() => {
-          downloadThermalNotaPng();
-          if (prCfg.autoOpenThermer) {
-            triggerThermerAppPrint(item, mode);
-          }
-        }, 120);
-      }
-    }
-
-    function triggerThermerAppPrint(item, mode = "full") {
-      try {
-        const pCfg = { ...DEFAULT_PRINT_SETTINGS, ...(appSettings.print || {}) };
-        const pin = getCustomerPin(item.phone);
-        const payLabel = isCancelledStatus(item.status) ? "DIBATALKAN" : item.isPaid ? "LUNAS" : "BELUM LUNAS";
-        const garansiEnd = item.keluarDate ? calculateWarrantyEndDate(item.keluarDate, item.garansi) : null;
-        const garansiText = !item.garansi || item.garansi === "Tidak ada"
-          ? "Tidak ada"
-          : `${item.garansi}${garansiEnd ? ` (s/d ${garansiEnd})` : ""}`;
-
-        let lines = [];
-        lines.push(`[C]<b><font size='big'>${pCfg.shopName || "ROVCELL SMARTPHONE"}</font></b>`);
-        lines.push(`[C]${pCfg.shopAddress || "Jl. Maluku No. 7 Sananwetan Kota Blitar"}`);
-        lines.push(`[C]WA / Telp: ${pCfg.shopPhone || "0889 0889 0176"}`);
-        lines.push(`[C]--------------------------------`);
-        lines.push(`[C]<b>${mode === "receipt" ? (pCfg.receiptDocTitle || "NOTA TANDA TERIMA SERVICE") : (pCfg.fullDocTitle || "NOTA SERVICE & BUKTI PEMBAYARAN")}</b>`);
-        lines.push(`[C]--------------------------------`);
-        lines.push(`[L]No. Nota : <b>${item.nota}</b>`);
-        lines.push(`[L]PIN Cek  : <b>${pin}</b>`);
-        lines.push(`[L]Tgl Masuk: ${formatDateDDMMYYYY(item.date)}`);
-
-        if (mode !== "receipt") {
-          if (item.keluarDate) lines.push(`[L]Tgl Keluar: ${formatDateDDMMYYYY(item.keluarDate)}`);
-          lines.push(`[L]Pelanggan: ${item.nama || "-"}`);
-          lines.push(`[L]Unit HP  : ${item.merk || "-"}`);
-          lines.push(`[L]Kerusakan: ${item.kerusakan || "-"}`);
-          lines.push(`[L]Status   : ${item.status || "-"}`);
-          lines.push(`[L]Ket      : ${item.keterangan || "-"}`);
-          if (pCfg.showGaransi) lines.push(`[L]Garansi  : ${garansiText}`);
-          lines.push(`[C]--------------------------------`);
-          lines.push(`[L]<b>TOTAL BIAYA : ${formatDisplayPrice(item.biaya)}</b>`);
-          lines.push(`[L]<b>PEMBAYARAN  : ${payLabel}</b>`);
-        }
-
-        lines.push(`[C]--------------------------------`);
-        lines.push(`[C]${mode === "receipt" ? (pCfg.receiptFooterNote || "Simpan nota ini untuk pengambilan unit.") : (pCfg.footerNote || "Terima kasih atas kepercayaan Anda.")}`);
-        lines.push(`[L]\n`);
-
-        const payload = encodeURIComponent(lines.join("\n"));
-        window.location.href = `thermer://print?text=${payload}`;
-      } catch (e) {}
     }
 
     function closeThermalPreviewModal() {
       document.getElementById("thermalPreviewModal").classList.add("hidden");
     }
 
+    function executeThermalPrint() {
+      const printArea = document.getElementById("printReceiptArea");
+      if (!printArea || !currentReceiptHtmlForPrint) return;
+
+      printArea.innerHTML = currentReceiptHtmlForPrint;
+      printArea.className = activeThermalPrintMode === "receipt" ? "print-mode-receipt" : "print-mode-full";
+
+      setTimeout(() => {
+        window.print();
+      }, 120);
+    }
+
     function downloadThermalNotaPng() {
       if (!activeThermalPrintItem) return;
       const item = activeThermalPrintItem;
-      const mode = activeThermalPrintMode || "full";
-      const dataUrl = generateThermalNotaPngDataUrl(item, mode);
-      const prefix = mode === "receipt" ? "Nota-Terima" : "Nota-Service";
+      const dataUrl = generateShareStatusCardDataUrl(item);
       const link = document.createElement("a");
       link.href = dataUrl;
-      link.download = `${prefix}-${item.nota || "ROVCELL"}.png`;
+      link.download = `Nota-${item.nota || "ROVCELL"}.png`;
       document.body.appendChild(link);
       link.click();
       link.remove();
