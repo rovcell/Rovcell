@@ -693,12 +693,12 @@
 
   <!-- Header Toko (Sticky Centered) -->
   <header class="border-b border-neon-border bg-neon-dark/85 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 py-4 sm:py-5 flex flex-col items-center justify-center text-center gap-3.5">
-      <div class="flex flex-col items-center justify-center text-center space-y-2 w-full">
+    <div class="max-w-7xl mx-auto px-4 pt-1.5 pb-2.5 sm:pt-2 sm:pb-3 flex flex-col items-center justify-center text-center gap-2">
+      <div class="flex flex-col items-center justify-center text-center space-y-1.5 w-full">
         <div class="cursor-pointer flex flex-col items-center justify-center text-center mx-auto group" onclick="switchTab('home')">
-          <h1 class="font-orbitron font-extrabold text-4xl sm:text-5xl md:text-[54px] tracking-widest text-white text-center drop-shadow-[0_0_14px_rgba(0,243,255,0.5)] group-hover:text-neon-blue transition duration-200 leading-tight">ROVCELL</h1>
-          <p class="text-sm sm:text-base md:text-xl font-extrabold text-neon-blue tracking-[0.24em] uppercase text-center mt-1">Smartphone Service Center</p>
-          <p class="text-sm sm:text-base md:text-lg font-medium text-slate-200 mt-1.5 flex items-center justify-center text-center gap-1.5">
+          <h1 class="font-orbitron font-extrabold text-4xl sm:text-5xl md:text-[54px] tracking-widest text-white text-center drop-shadow-[0_0_14px_rgba(0,243,255,0.5)] group-hover:text-neon-blue transition duration-200 leading-none">ROVCELL</h1>
+          <p class="text-sm sm:text-base md:text-xl font-extrabold text-neon-blue tracking-[0.24em] uppercase text-center mt-0.5">Smartphone Service Center</p>
+          <p class="text-sm sm:text-base md:text-lg font-medium text-slate-200 mt-1 flex items-center justify-center text-center gap-1.5">
             <i class="fa-solid fa-location-dot text-neon-blue shrink-0"></i>
             <span>Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
           </p>
@@ -722,7 +722,7 @@
       </div>
 
       <!-- Navigasi Utama: Fokus Prioritas Cek Status + Admin Ringkas -->
-      <div class="w-full max-w-md mx-auto pt-1">
+      <div class="w-full max-w-md mx-auto">
         <nav aria-label="Navigasi Utama" class="flex items-center gap-2 p-1.5 rounded-2xl bg-[#040a14]/95 border border-cyan-500/35 shadow-[0_8px_28px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl">
           <!-- Tab Utama: Cek Status (Hero Pill Menonjol) -->
           <button type="button" id="mainNavBtn-home" onclick="switchTab('home')" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer">
@@ -789,9 +789,9 @@
           </div>
         </div>
 
-        <button type="button" onclick="searchService()" class="w-full h-12 sm:h-[50px] bg-neon-blue text-neon-dark font-bold rounded-xl hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+        <button type="button" onclick="searchService()" style="background: linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.24) 0%, var(--theme-input-bg) 52%, rgba(var(--theme-accent-rgb), 0.18) 100%);" class="w-full h-12 sm:h-[50px] text-neon-blue border border-neon-blue/55 hover:border-neon-blue hover:brightness-125 font-bold rounded-xl transition shadow-lg shadow-black/45 flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <span>Cek Progress Service</span>
+          <span>Cek Nota Service</span>
         </button>
 
         <!-- Riwayat Pengecekan Cepat -->
@@ -873,36 +873,36 @@
       </div>
 
       <!-- FAQ & Ketentuan Garansi Singkat -->
-      <div id="homeFaqSection" class="max-w-md mx-auto w-full bg-neon-card/90 border border-neon-border rounded-2xl p-3.5 sm:p-4 space-y-2">
-        <div class="flex items-center gap-2 border-b border-slate-800/80 pb-2">
-          <i class="fa-solid fa-shield-halved text-neon-blue text-xs"></i>
-          <h3 id="homeFaqTitle" class="font-orbitron font-bold text-xs text-white tracking-wide">FAQ &amp; Ketentuan Garansi</h3>
+      <div id="homeFaqSection" class="max-w-md mx-auto w-full bg-neon-card/90 border border-neon-border rounded-xl p-2.5 sm:p-3 space-y-1.5">
+        <div class="flex items-center gap-1.5 border-b border-slate-800/80 pb-1.5">
+          <i class="fa-solid fa-shield-halved text-neon-blue text-[10px]"></i>
+          <h3 id="homeFaqTitle" class="font-orbitron font-bold text-[10.5px] text-white tracking-wide">FAQ &amp; Ketentuan Garansi</h3>
         </div>
-        <div id="homeFaqList" class="space-y-2">
-          <details class="group rounded-xl bg-neon-dark/75 border border-slate-800/90 px-3 py-2 text-[11px]">
-            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none">
+        <div id="homeFaqList" class="space-y-1">
+          <details class="group rounded-lg bg-neon-dark/75 border border-slate-800/90 px-2.5 py-1.5 text-[10px]">
+            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none leading-snug">
               <span>Bagaimana syarat &amp; klaim garansi service?</span>
-              <i class="fa-solid fa-chevron-down text-[10px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
+              <i class="fa-solid fa-chevron-down text-[9px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
             </summary>
-            <p class="mt-2 text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-2">
+            <p class="mt-1.5 text-[9.5px] text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-1.5">
               Garansi berlaku sesuai durasi yang tertera pada nota (misal 1 minggu / 1 bulan) dengan syarat segel toko masih utuh, bukan karena jatuh, terkena cairan, atau kesalahan pemakaian.
             </p>
           </details>
-          <details class="group rounded-xl bg-neon-dark/75 border border-slate-800/90 px-3 py-2 text-[11px]">
-            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none">
+          <details class="group rounded-lg bg-neon-dark/75 border border-slate-800/90 px-2.5 py-1.5 text-[10px]">
+            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none leading-snug">
               <span>Berapa lama batas waktu pengambilan unit?</span>
-              <i class="fa-solid fa-chevron-down text-[10px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
+              <i class="fa-solid fa-chevron-down text-[9px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
             </summary>
-            <p class="mt-2 text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-2">
+            <p class="mt-1.5 text-[9.5px] text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-1.5">
               Harap mengambil unit maksimal 30 hari setelah status dinyatakan selesai atau dibatalkan. Unit yang tidak diambil lebih dari 30 hari di luar tanggung jawab kami.
             </p>
           </details>
-          <details class="group rounded-xl bg-neon-dark/75 border border-slate-800/90 px-3 py-2 text-[11px]">
-            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none">
+          <details class="group rounded-lg bg-neon-dark/75 border border-slate-800/90 px-2.5 py-1.5 text-[10px]">
+            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none leading-snug">
               <span>Metode pembayaran apa saja yang tersedia?</span>
-              <i class="fa-solid fa-chevron-down text-[10px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
+              <i class="fa-solid fa-chevron-down text-[9px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
             </summary>
-            <p class="mt-2 text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-2">
+            <p class="mt-1.5 text-[9.5px] text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-1.5">
               Pembayaran bisa dilakukan secara tunai di toko maupun non-tunai melalui QRIS (tersedia langsung di halaman hasil cek nota).
             </p>
           </details>
@@ -8746,12 +8746,12 @@
       if (faqTitle) faqTitle.innerText = h.faqTitle || DEFAULT_HOME_SETTINGS.faqTitle;
       if (faqList) {
         faqList.innerHTML = faqItems.map((item) => `
-          <details class="group rounded-xl bg-neon-dark/75 border border-slate-800/90 px-3 py-2 text-[11px]">
-            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none">
+          <details class="group rounded-lg bg-neon-dark/75 border border-slate-800/90 px-2.5 py-1.5 text-[10px]">
+            <summary class="font-semibold text-slate-200 cursor-pointer flex items-center justify-between gap-2 list-none leading-snug">
               <span>${escapeHtml(item.q)}</span>
-              <i class="fa-solid fa-chevron-down text-[10px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
+              <i class="fa-solid fa-chevron-down text-[9px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
             </summary>
-            <p class="mt-2 text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-2">
+            <p class="mt-1.5 text-[9.5px] text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-1.5">
               ${escapeHtml(item.a)}
             </p>
           </details>
