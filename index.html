@@ -693,12 +693,12 @@
 
   <!-- Header Toko (Sticky Centered) -->
   <header class="border-b border-neon-border bg-neon-dark/85 backdrop-blur-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 pt-1.5 pb-2.5 sm:pt-2 sm:pb-3 flex flex-col items-center justify-center text-center gap-2">
-      <div class="flex flex-col items-center justify-center text-center space-y-1.5 w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 pt-1 pb-2 sm:pt-1.5 sm:pb-2.5 flex flex-col items-center justify-center text-center gap-1.5">
+      <div class="flex flex-col items-center justify-center text-center space-y-1 w-full">
         <div class="cursor-pointer flex flex-col items-center justify-center text-center mx-auto group" onclick="switchTab('home')">
-          <h1 class="font-orbitron font-extrabold text-4xl sm:text-5xl md:text-[54px] tracking-widest text-white text-center drop-shadow-[0_0_14px_rgba(0,243,255,0.5)] group-hover:text-neon-blue transition duration-200 leading-none">ROVCELL</h1>
-          <p class="text-sm sm:text-base md:text-xl font-extrabold text-neon-blue tracking-[0.24em] uppercase text-center mt-0.5">Smartphone Service Center</p>
-          <p class="text-sm sm:text-base md:text-lg font-medium text-slate-200 mt-1 flex items-center justify-center text-center gap-1.5">
+          <h1 class="font-orbitron font-extrabold text-3xl sm:text-4xl md:text-5xl tracking-widest text-white text-center drop-shadow-[0_0_14px_rgba(0,243,255,0.5)] group-hover:text-neon-blue transition duration-200 leading-none">ROVCELL</h1>
+          <p class="text-[11px] sm:text-sm md:text-base font-extrabold text-neon-blue tracking-[0.2em] uppercase text-center mt-0.5">Smartphone Service Center</p>
+          <p class="text-[11px] sm:text-sm md:text-base font-medium text-slate-200 mt-0.5 flex items-center justify-center text-center gap-1">
             <i class="fa-solid fa-location-dot text-neon-blue shrink-0"></i>
             <span>Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
           </p>
@@ -723,15 +723,15 @@
 
       <!-- Navigasi Utama: Fokus Prioritas Cek Status + Admin Ringkas -->
       <div class="w-full max-w-md mx-auto">
-        <nav aria-label="Navigasi Utama" class="flex items-center gap-2 p-1.5 rounded-2xl bg-[#040a14]/95 border border-cyan-500/35 shadow-[0_8px_28px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl">
+        <nav aria-label="Navigasi Utama" class="flex items-center gap-1.5 p-1 rounded-xl bg-[#040a14]/95 border border-cyan-500/35 shadow-[0_8px_28px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl">
           <!-- Tab Utama: Cek Status (Hero Pill Menonjol) -->
-          <button type="button" id="mainNavBtn-home" onclick="switchTab('home')" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer">
-            <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
+          <button type="button" id="mainNavBtn-home" onclick="switchTab('home')" class="flex-1 py-1.5 sm:py-2 px-3 text-[11px] sm:text-xs font-orbitron font-extrabold tracking-wide rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer">
+            <i class="fa-solid fa-magnifying-glass text-[11px] sm:text-xs"></i>
             <span>Cek Status Service</span>
           </button>
 
           <!-- Tab Sekunder: Admin (Ringkas & Rapi) -->
-          <button type="button" id="mainNavBtn-admin" onclick="checkAdminAccess()" title="Admin Dashboard" class="shrink-0 py-2.5 px-3 text-[10.5px] sm:text-xs font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer">
+          <button type="button" id="mainNavBtn-admin" onclick="checkAdminAccess()" title="Admin Dashboard" class="shrink-0 py-1.5 sm:py-2 px-2.5 text-[10px] sm:text-[11px] font-orbitron font-semibold tracking-wide rounded-lg transition-all duration-200 flex items-center justify-center gap-1 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer">
             <i id="mainNavAdminIcon" class="fa-solid fa-lock text-[10.5px] text-cyan-400"></i>
             <span id="mainNavAdminLabel">Admin</span>
           </button>
@@ -741,55 +741,55 @@
   </header>
 
   <!-- Konten Utama -->
-  <main class="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3 sm:pt-5 pb-6 sm:pb-10 flex-grow w-full min-w-0 overflow-x-hidden relative z-10 flex flex-col justify-start">
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-1.5 sm:pt-2.5 pb-2 sm:pb-4 flex-grow w-full min-w-0 overflow-x-hidden relative z-10 flex flex-col justify-start">
 
     <!-- SECTION: HOME / CEK STATUS -->
-    <section id="tab-home" class="max-w-lg mx-auto w-full mt-2 sm:mt-4 space-y-3.5 sm:space-y-4">
-      <div id="homeSearchHeader" class="text-center space-y-2.5 sm:space-y-3">
+    <section id="tab-home" class="max-w-lg mx-auto w-full mt-0 sm:mt-1 space-y-2 sm:space-y-2.5">
+      <div id="homeSearchHeader" class="text-center space-y-1">
         <div id="storeHoursStatusWrapper">
-          <span id="storeHoursStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[10.5px] sm:text-[11px] font-semibold">
+          <span id="storeHoursStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[10px] sm:text-[10.5px] font-semibold">
             <span id="storeHoursDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             <span id="storeHoursText">Toko Buka &bull; 09.00 &ndash; 21.00 WIB</span>
           </span>
         </div>
-        <p class="max-w-md mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed px-2">
+        <p class="max-w-md mx-auto text-[11px] sm:text-xs text-slate-300 leading-snug px-2">
           Masukkan nomor nota dan PIN 3 digit nomor HP Anda untuk melihat progres perbaikan secara real-time.
         </p>
       </div>
 
-      <div id="homeSearchCard" class="max-w-md mx-auto w-full bg-neon-card px-4 py-5 sm:px-6 sm:py-6 rounded-2xl neon-glow border border-neon-border space-y-4 sm:space-y-5">
+      <div id="homeSearchCard" class="max-w-md mx-auto w-full bg-neon-card px-3 py-3 sm:px-4 sm:py-3.5 rounded-xl neon-glow border border-neon-border space-y-2.5 sm:space-y-3">
         <div class="rounded-xl bg-neon-dark/70 border border-neon-border/80 overflow-hidden divide-y divide-neon-border/70">
           <!-- Baris 1: No. Nota Service -->
-          <div class="p-3.5 sm:p-4 space-y-2">
+          <div class="p-2.5 sm:p-3 space-y-1">
             <div class="flex justify-between items-center gap-2">
-              <label for="searchNotaInput" class="block text-xs sm:text-[13px] font-medium text-neon-blue">No. Nota Service</label>
-              <div class="flex items-center gap-2.5 shrink-0">
-                <button type="button" id="clearSearchNotaBtn" onclick="clearSearchFormInputs()" class="hidden text-[11px] sm:text-xs text-slate-400 hover:text-rose-300 font-medium cursor-pointer transition">
+              <label for="searchNotaInput" class="block text-[11px] sm:text-xs font-medium text-neon-blue">No. Nota Service</label>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="clearSearchNotaBtn" onclick="clearSearchFormInputs()" class="hidden text-[10px] sm:text-[11px] text-slate-400 hover:text-rose-300 font-medium cursor-pointer transition">
                   <i class="fa-solid fa-xmark mr-0.5"></i>Bersihkan
                 </button>
-                <button type="button" onclick="openLupaNotaModal()" class="text-[11px] sm:text-xs text-neon-blue hover:underline font-medium cursor-pointer">
+                <button type="button" onclick="openLupaNotaModal()" class="text-[10px] sm:text-[11px] text-neon-blue hover:underline font-medium cursor-pointer">
                   <i class="fa-solid fa-circle-question mr-1"></i>Lupa Nota
                 </button>
               </div>
             </div>
             <div class="relative w-full flex items-center">
-              <span class="absolute left-3.5 text-neon-blue font-extrabold font-orbitron text-sm sm:text-base pointer-events-none select-none tracking-wider">ROV-</span>
-              <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchNotaInput" oninput="handleSearchNotaInput(this)" placeholder="0001" class="w-full h-11 sm:h-12 bg-neon-dark border border-neon-border rounded-xl pl-16 pr-10 text-white placeholder-slate-600 focus:outline-none focus:border-neon-blue transition font-orbitron tracking-wider">
-              <span id="searchNotaCheckIcon" class="hidden absolute right-3.5 text-emerald-400 text-xs pointer-events-none"><i class="fa-solid fa-circle-check"></i></span>
+              <span class="absolute left-3 text-neon-blue font-extrabold font-orbitron text-xs sm:text-sm pointer-events-none select-none tracking-wider">ROV-</span>
+              <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchNotaInput" oninput="handleSearchNotaInput(this)" placeholder="0001" class="w-full h-9 sm:h-10 bg-neon-dark border border-neon-border rounded-lg pl-14 pr-9 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-neon-blue transition font-orbitron tracking-wider">
+              <span id="searchNotaCheckIcon" class="hidden absolute right-3 text-emerald-400 text-xs pointer-events-none"><i class="fa-solid fa-circle-check"></i></span>
             </div>
           </div>
 
           <!-- Baris 2: PIN (3 Digit Terakhir HP) -->
-          <div class="p-3.5 sm:p-4 space-y-2">
+          <div class="p-2.5 sm:p-3 space-y-1">
             <div class="flex justify-between items-center gap-2">
-              <label for="searchPhonePin" class="block text-xs sm:text-[13px] font-medium text-neon-blue truncate">PIN (3 Digit Terakhir HP)</label>
-              <span id="searchPinCounter" class="text-[11px] font-mono text-slate-400">0/3</span>
+              <label for="searchPhonePin" class="block text-[11px] sm:text-xs font-medium text-neon-blue truncate">PIN (3 Digit Terakhir HP)</label>
+              <span id="searchPinCounter" class="text-[10px] font-mono text-slate-400">0/3</span>
             </div>
-            <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchPhonePin" maxlength="3" oninput="handleSearchPinInput(this)" placeholder="Cth: 876" class="w-full h-11 sm:h-12 bg-neon-dark border border-neon-border rounded-xl px-3 text-white placeholder-slate-600 focus:outline-none focus:border-neon-blue text-center tracking-widest font-bold transition">
+            <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchPhonePin" maxlength="3" oninput="handleSearchPinInput(this)" placeholder="Cth: 876" class="w-full h-9 sm:h-10 bg-neon-dark border border-neon-border rounded-lg px-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-neon-blue text-center tracking-widest font-bold transition">
           </div>
         </div>
 
-        <button type="button" onclick="searchService()" style="background: linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.24) 0%, var(--theme-input-bg) 52%, rgba(var(--theme-accent-rgb), 0.18) 100%);" class="w-full h-12 sm:h-[50px] text-neon-blue border border-neon-blue/55 hover:border-neon-blue hover:brightness-125 font-bold rounded-xl transition shadow-lg shadow-black/45 flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+        <button type="button" onclick="searchService()" style="background: linear-gradient(135deg, rgba(var(--theme-accent-rgb), 0.24) 0%, var(--theme-input-bg) 52%, rgba(var(--theme-accent-rgb), 0.18) 100%);" class="w-full h-9 sm:h-10 text-neon-blue border border-neon-blue/55 hover:border-neon-blue hover:brightness-125 font-bold rounded-lg transition shadow-lg shadow-black/45 flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
           <i class="fa-solid fa-magnifying-glass"></i>
           <span>Cek Nota Service</span>
         </button>
@@ -807,7 +807,7 @@
       <div id="searchResultContainer" class="hidden space-y-2.5"></div>
 
       <!-- Keunggulan Layanan (Hanya di Halaman Cek Nota & Hasil Cek Nota) -->
-      <div id="homeServiceHighlights" class="pt-1.5 sm:pt-2">
+      <div id="homeServiceHighlights" class="pt-0">
         <div class="service-highlight-table rounded-xl overflow-hidden max-w-md mx-auto">
           <table class="w-full table-fixed border-collapse relative z-10">
             <tbody class="divide-x divide-cyan-400/25">
@@ -858,23 +858,23 @@
 
       <!-- Tombol Konsultasi & Cek Estimasi via WhatsApp -->
       <div id="homeWaConsultSection" class="max-w-md mx-auto w-full">
-        <a id="homeWaConsultLink" href="https://wa.me/6288908890176?text=Halo%20Admin%20Rovcell%2C%20saya%20ingin%20konsultasi%20kerusakan%20HP%20dan%20tanya%20estimasi%20biaya%20service." target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-emerald-500/10 to-cyan-500/15 hover:from-emerald-500/25 hover:to-cyan-500/25 border border-emerald-400/40 text-white transition flex items-center justify-between gap-3 shadow-md">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center text-emerald-300 shrink-0">
-              <i class="fa-brands fa-whatsapp text-lg"></i>
+        <a id="homeWaConsultLink" href="https://wa.me/6288908890176?text=Halo%20Admin%20Rovcell%2C%20saya%20ingin%20konsultasi%20kerusakan%20HP%20dan%20tanya%20estimasi%20biaya%20service." target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500/15 via-emerald-500/10 to-cyan-500/15 hover:from-emerald-500/25 hover:to-cyan-500/25 border border-emerald-400/40 text-white transition flex items-center justify-between gap-2.5 shadow-md">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center text-emerald-300 shrink-0">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
             </span>
             <div class="min-w-0 text-left">
-              <div id="homeWaConsultTitle" class="text-xs font-extrabold text-emerald-300 truncate">Belum Punya Nota? Tanya Estimasi</div>
-              <div id="homeWaConsultSubtitle" class="text-[10.5px] text-slate-300 truncate">Konsultasi kerusakan &amp; cek stok sparepart via WA</div>
+              <div id="homeWaConsultTitle" class="text-[11px] font-extrabold text-emerald-300 truncate leading-tight">Belum Punya Nota? Tanya Estimasi</div>
+              <div id="homeWaConsultSubtitle" class="text-[9.5px] text-slate-300 truncate leading-tight mt-0.5">Konsultasi kerusakan &amp; cek stok sparepart via WA</div>
             </div>
           </div>
-          <i class="fa-solid fa-chevron-right text-xs text-emerald-300 shrink-0"></i>
+          <i class="fa-solid fa-chevron-right text-[10px] text-emerald-300 shrink-0"></i>
         </a>
       </div>
 
       <!-- FAQ & Ketentuan Garansi Singkat -->
-      <div id="homeFaqSection" class="max-w-md mx-auto w-full bg-neon-card/90 border border-neon-border rounded-xl p-2.5 sm:p-3 space-y-1.5">
-        <div class="flex items-center gap-1.5 border-b border-slate-800/80 pb-1.5">
+      <div id="homeFaqSection" class="max-w-md mx-auto w-full bg-neon-card/90 border border-neon-border rounded-xl p-2 sm:p-2.5 space-y-1">
+        <div class="flex items-center gap-1.5 border-b border-slate-800/80 pb-1">
           <i class="fa-solid fa-shield-halved text-neon-blue text-[10px]"></i>
           <h3 id="homeFaqTitle" class="font-orbitron font-bold text-[10.5px] text-white tracking-wide">FAQ &amp; Ketentuan Garansi</h3>
         </div>
@@ -2721,7 +2721,7 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-neon-border bg-neon-dark/80 py-4 px-4 text-center text-xs text-slate-500 font-orbitron relative z-10">
+  <footer class="border-t border-neon-border bg-neon-dark/80 py-2 px-3 text-center text-[10px] text-slate-500 font-orbitron relative z-10">
     <div>&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</div>
   </footer>
 
