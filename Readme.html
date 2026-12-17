@@ -1,7 +1,42 @@
-<html>
-    <body>
-        <script>
-            window.location = "https://docs.pwabuilder.com/#/builder/android?id=publish";
-        </script>
-    </body>
-</html>
+# Rovcell Smartphone Service Center
+
+Aplikasi web berbasis PWA untuk memantau status perbaikan perangkat secara real-time sekaligus mengelola layanan service di **Rovcell Smartphone Service Center**, Kota Blitar.
+
+## Fitur Utama
+
+- **Cek Status Service (Pelanggan)**: Lacak progres perbaikan menggunakan **No. Nota Service** dan **PIN 3 digit nomor HP**.
+- **Info Toko & Aksi Cepat**: Badge jam operasional & status toko otomatis, tombol konsultasi WhatsApp, serta modal FAQ & Ketentuan Garansi.
+- **Dashboard Admin & Teknisi**:
+  - Input dan manajemen data service (nama, perangkat, keluhan, biaya, modal, status pengerjaan).
+  - Sinkronisasi data real-time dengan **Firebase Firestore** (dilengkapi indikator garis hijau di bawah header saat terhubung).
+  - Pembatasan hak akses cetak nota terima untuk akun teknisi.
+  - Ringkasan keuangan dan manajemen pengaturan halaman utama, template WhatsApp, serta printer thermal.
+- **Tema & Tampilan Responsif**: Mendukung berbagai pilihan tema warna dengan penyesuaian `theme-color` otomatis untuk tampilan mobile/APK.
+
+## Teknologi
+
+- HTML5, CSS3, & JavaScript (Vanilla)
+- Tailwind CSS
+- Font Awesome
+- Firebase Firestore (real-time database)
+- Progressive Web App (Service Worker & Web App Manifest)
+
+## Struktur File Utama
+
+- `index.html` — Aplikasi utama (halaman cek status, login, dashboard admin/teknisi, dan pengaturan).
+- `manifest.json` — Konfigurasi PWA (nama aplikasi, ikon, `theme_color`, dan `background_color`).
+- `sw.js` — Service worker untuk caching dan dukungan instalasi PWA.
+
+## Informasi Toko
+
+- **Alamat**: Jl. Maluku No. 7, Karangtengah, Sananwetan, Kota Blitar
+- **Jam Operasional**: 09.00 – 21.00 WIB
+- **WhatsApp**: [0889-0889-0176](https://wa.me/6288908890176)
+- **Facebook**: [Rovcell Smartphone](https://www.facebook.com/share/1FNzNQF7K6/?mibextid=wwXIfr)
+- **Lokasi**: [Google Maps](https://maps.app.goo.gl/dFzdgYrAwKLma2DG7?g_st=ic)
+- **Website**: [rovcell.com](https://rovcell.com/)
+
+## Catatan Build APK / PWA
+
+- Pastikan `theme_color` dan `background_color` di `manifest.json` menggunakan `#050b14` agar warna status bar dan splash screen selaras dengan tema gelap aplikasi.
+- Jangan memasukkan script redirect dari file panduan bawaan PWABuilder ke dalam `index.html`.
