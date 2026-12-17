@@ -759,6 +759,12 @@
         </nav>
       </div>
     </div>
+    <!-- Indikator Garis Modern Koneksi Firebase (Panjang Penuh Bawah Header) -->
+    <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden absolute bottom-0 inset-x-0 w-full z-10 justify-center pointer-events-none">
+      <div class="relative w-full h-[3px] overflow-hidden bg-emerald-500/20">
+        <div class="h-full w-full bg-gradient-to-r from-emerald-500/30 via-emerald-400 to-emerald-500/30 shadow-[0_0_12px_rgba(52,211,153,0.9)] animate-pulse"></div>
+      </div>
+    </div>
   </header>
 
   <!-- Konten Utama -->
@@ -913,9 +919,8 @@
             <span>Secure Portal</span>
           </div>
 
-          <button type="button" id="loginCardWrenchTechBtn" onclick="openTechLoginModal()" title="Login Akun Teknisi" aria-label="Login Teknisi" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neon-dark/90 hover:bg-cyan-500/20 border border-cyan-400/45 hover:border-neon-blue text-neon-blue hover:text-white text-[10.5px] font-bold shadow-[0_0_10px_rgba(0,243,255,0.2)] transition-all duration-200 cursor-pointer">
-            <i class="fa-solid fa-user-gear text-[10.5px]"></i>
-            <span>Login Teknisi</span>
+          <button type="button" id="loginCardWrenchTechBtn" onclick="openTechLoginModal()" title="Login Akun Teknisi" aria-label="Login Teknisi" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neon-dark/90 hover:bg-cyan-500/20 border border-cyan-400/45 hover:border-neon-blue text-neon-blue hover:text-white shadow-[0_0_10px_rgba(0,243,255,0.2)] transition-all duration-200 cursor-pointer shrink-0">
+            <i class="fa-solid fa-user-gear text-xs"></i>
           </button>
         </div>
 
@@ -2984,6 +2989,11 @@
       window.collection = collection;
 
       const updateSyncStatusBadge = (connected) => {
+        const syncLine = document.getElementById("firebaseSyncLineIndicator");
+        if (syncLine) {
+          syncLine.classList.toggle("hidden", !connected);
+          syncLine.classList.toggle("flex", !!connected);
+        }
         const textEl = document.getElementById("liveSyncText");
         const dotEl = document.getElementById("liveSyncDot");
         if (textEl) {
