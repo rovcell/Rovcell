@@ -1,6 +1,7 @@
 const CACHE_NAME = 'rovcell-pwa-v1';
 const ASSETS_TO_CACHE = [
     './index.html',
+    './style.min.css',
     './manifest.json',
     './icon-192.png',
     './icon-512.png'
