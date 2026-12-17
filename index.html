@@ -48,39 +48,17 @@
   <meta name="twitter:image" content="https://rovcell.com/icon-192.png">
 
   <!-- Preconnect untuk mempercepat koneksi ke CDN -->
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./style.min.css">
 
   <!-- Stylesheets agar tampilan langsung muncul tanpa menunggu font -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            neon: {
-              blue: '#00f3ff',
-              dark: '#050b14',
-              card: '#0a192f',
-              border: '#1e3a8a',
-              glow: 'rgba(0, 243, 255, 0.3)'
-            }
-          },
-          fontFamily: {
-            orbitron: ['Orbitron', 'sans-serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
   <style>
     :root {
       --theme-bg: #050b14;
@@ -581,6 +559,32 @@
     @keyframes orbFloatPulse {
       0% { transform: translate3d(0, 0, 0) scale(0.95); opacity: 0.16; }
       100% { transform: translate3d(24px, 18px, 0) scale(1.1); opacity: 0.28; }
+    }
+    /* Optimasi performa background: tunda animasi saat initial paint & jeda saat tab tersembunyi */
+    #homeAnimatedBg:not(.home-bg-ready)::before,
+    #homeAnimatedBg:not(.home-bg-ready) .home-cyber-orb,
+    #homeAnimatedBg:not(.home-bg-ready) .home-scan-beam,
+    #homeAnimatedBg.home-bg-paused::before,
+    #homeAnimatedBg.home-bg-paused .home-cyber-orb,
+    #homeAnimatedBg.home-bg-paused .home-scan-beam {
+      animation-play-state: paused !important;
+    }
+    @media (max-width: 640px) {
+      .home-cyber-orb {
+        filter: blur(36px);
+        will-change: transform;
+      }
+      #homeAnimatedBg .home-scan-beam {
+        opacity: 0.65;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #homeAnimatedBg::before,
+      .home-cyber-orb,
+      .home-scan-beam,
+      .service-highlight-icon-anim {
+        animation: none !important;
+      }
     }
     .home-scan-beam {
       position: absolute;
@@ -8361,7 +8365,7 @@
 
         const is58mm = cfg.paperWidth === "58mm";
         const width = is58mm ? 384 : 576;
-        const padX = cfg.marginPreset === "full" ? (is58mm ? 4 : 6) : (is58mm ? 16 : 24);
+        const padX = 1;
         const innerW = width - padX * 2;
         const fontFamily = cfg.fontFamily.includes("Courier") ? "'Courier New', Courier, monospace" : "Arial, Helvetica, sans-serif";
         const fontFactor = Math.min(1.26, Math.max(1.0, cfg.baseFontPx / 36));
@@ -8420,8 +8424,8 @@
         const issueLines = wrapCanvasLines(mCtx, item.kerusakan || "-", valColMaxW);
         const ketLines = wrapCanvasLines(mCtx, item.keterangan || "-", innerW - 22);
 
-        // Pass 1: Hitung tinggi total secara presisi
-        let totalHeight = 28;
+        // Pass 1: Hitung tinggi total secara presisi (tanpa margin agar cetak ukuran penuh)
+        let totalHeight = 4;
         totalHeight += shopTitlePx + 6;
         totalHeight += addrLines.length * lineHSub;
         totalHeight += Math.round(22 * scale);
@@ -8497,7 +8501,7 @@
           totalHeight += payBoxH + 18;
         }
 
-        totalHeight += footerLines.length * lineHFooter + 28;
+        totalHeight += footerLines.length * lineHFooter + 8;
         if (cfg.showCutLine) totalHeight += 30;
 
         // Pass 2: Gambar ke Canvas Utama
@@ -8511,7 +8515,7 @@
         ctx.fillStyle = "#000000";
         ctx.strokeStyle = "#000000";
 
-        let y = 28;
+        let y = 4;
 
         ctx.textAlign = "center";
         ctx.textBaseline = "alphabetic";
@@ -9881,5 +9885,25 @@
     </div>
   </div>
 
+  <!-- Optimasi Performa Background: tunda animasi hingga halaman siap & jeda saat tab tersembunyi -->
+  <script>
+    (function () {
+      const bg = document.getElementById("homeAnimatedBg");
+      if (!bg) return;
+      const activateBg = () => bg.classList.add("home-bg-ready");
+      if ("requestIdleCallback" in window) {
+        window.addEventListener("load", () => {
+          requestIdleCallback(activateBg, { timeout: 1200 });
+        }, { once: true });
+      } else {
+        window.addEventListener("load", () => {
+          setTimeout(activateBg, 400);
+        }, { once: true });
+      }
+      document.addEventListener("visibilitychange", () => {
+        bg.classList.toggle("home-bg-paused", document.hidden);
+      });
+    })();
+  </script>
 </body>
 </html>
