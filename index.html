@@ -665,6 +665,44 @@
         visibility: hidden !important;
       }
     }
+    input[type="time"] {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 0 12px !important;
+      margin: 0 !important;
+      line-height: 40px !important;
+      text-align: center !important;
+      font-variant-numeric: tabular-nums;
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      color-scheme: dark;
+    }
+    input[type="time"]::-webkit-date-and-time-value {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100%;
+      height: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      text-align: center !important;
+      line-height: 1 !important;
+    }
+    input[type="time"]::-webkit-datetime-edit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      line-height: 1;
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="metaThemeColor" content="#050b14">
@@ -774,11 +812,15 @@
     <section id="tab-home" class="max-w-lg mx-auto w-full mt-2 sm:mt-4 space-y-3.5 sm:space-y-4">
       <div id="homeSearchHeader" class="text-center space-y-2.5 sm:space-y-3">
         <div id="storeHoursStatusWrapper" class="max-w-md mx-auto w-full">
-          <span id="storeHoursStatusBadge" class="w-full flex flex-col items-center justify-center gap-1 px-6 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 shadow-sm">
-            <span class="inline-flex items-center justify-center text-sm sm:text-base font-extrabold tracking-wide leading-tight">
-              <span id="storeHoursStatusLabel">Toko Buka</span>
+          <span id="storeHoursStatusBadge" class="relative w-full flex flex-col items-center justify-center gap-1 px-5 py-2.5 rounded-xl bg-emerald-500/[0.06] border-y border-emerald-400/25 text-emerald-300 backdrop-blur-sm">
+            <span class="inline-flex items-center justify-center font-orbitron font-bold tracking-[0.14em] uppercase leading-tight drop-shadow-[0_0_10px_rgba(52,211,153,0.35)]" style="font-size: 20px;">
+              <span id="storeHoursStatusLabel">BUKA</span>
             </span>
-            <span id="storeHoursTimeLabel" class="text-[11px] sm:text-xs font-semibold opacity-90 leading-tight">09.00 &ndash; 21.00 WIB</span>
+            <span class="w-full max-w-[260px] flex items-center justify-center gap-2.5 text-[11px] sm:text-xs font-medium tracking-widest text-slate-300/90 tabular-nums leading-tight">
+              <span id="storeHoursLineLeft" class="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-400/35"></span>
+              <span id="storeHoursTimeLabel" class="shrink-0">Senin - Minggu &bull; 10.00 - 20.00</span>
+              <span id="storeHoursLineRight" class="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-400/35"></span>
+            </span>
           </span>
         </div>
         <p class="max-w-md mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed px-2">
@@ -909,126 +951,176 @@
       </div>
     </section>
 
-    <!-- SECTION: ADMIN LOGIN -->
-    <section id="tab-login" class="max-w-lg sm:max-w-xl mx-auto w-full mt-2 sm:mt-5 hidden px-1 sm:px-2">
-      <div class="admin-login-card px-5 py-5 sm:px-8 sm:py-6 rounded-2xl neon-glow border border-neon-border space-y-4 shadow-[0_14px_35px_rgba(0,0,0,0.65)]">
-        <!-- Header Akses & Tombol Login Teknisi -->
-        <div class="flex items-center justify-between gap-2 relative z-10">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300 text-[10px] font-bold tracking-wider uppercase">
-            <i class="fa-solid fa-shield-halved text-[10px] text-neon-blue"></i>
-            <span>Secure Portal</span>
+    <!-- SECTION: ADMIN LOGIN (Compact Wide Cyber-Tech HUD Card) -->
+    <section id="tab-login" class="max-w-md mx-auto w-full mt-10 sm:mt-14 hidden">
+      <div class="admin-login-card relative overflow-hidden bg-gradient-to-b from-[#071526]/95 via-[#040c18]/95 to-[#030811]/95 px-4 pt-6 pb-4 sm:px-6 sm:pt-7 sm:pb-5 rounded-2xl border border-cyan-500/35 shadow-[0_20px_50px_rgba(0,0,0,0.7),0_0_28px_rgba(0,243,255,0.08)] backdrop-blur-md space-y-4">
+        <!-- Cyber Blueprint Grid Overlay -->
+        <div class="pointer-events-none absolute inset-0 opacity-[0.14]" style="background-image: linear-gradient(to right, rgba(34,211,238,0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(34,211,238,0.25) 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <!-- Ambient Radial Glow -->
+        <span class="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-72 h-28 rounded-full bg-cyan-400/18 blur-3xl"></span>
+        <!-- Top Laser Accent -->
+        <span class="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_12px_rgba(0,243,255,0.9)]"></span>
+        <!-- 4 Corner HUD Brackets -->
+        <span class="pointer-events-none absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-cyan-400/75 rounded-tl-sm"></span>
+        <span class="pointer-events-none absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-cyan-400/75 rounded-tr-sm"></span>
+        <span class="pointer-events-none absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-cyan-400/45 rounded-bl-sm"></span>
+        <span class="pointer-events-none absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-cyan-400/45 rounded-br-sm"></span>
+
+        <!-- Header Bar Ringkas (Emblem + Judul + Teknisi) -->
+        <div class="flex items-center justify-between gap-3 relative z-10 pb-3 border-b border-cyan-500/20">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="relative flex items-center justify-center shrink-0">
+              <span class="pointer-events-none absolute -inset-1 rounded-full border border-dashed border-cyan-400/45 animate-spin" style="animation-duration: 14s;"></span>
+              <div class="admin-logo-badge relative w-12 h-12 min-w-[48px] min-h-[48px] rounded-xl flex items-center justify-center overflow-hidden border border-cyan-400/65 shadow-[0_0_20px_rgba(0,243,255,0.3)] bg-[#040c18]">
+                <img src="./icon-192.png" alt="Logo Rovcell Smartphone" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                <div class="hidden flex-col items-center justify-center p-1">
+                  <svg class="w-5 h-5 admin-logo-icon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="6" y="2" width="12" height="20" rx="2.5" ry="2.5"></rect>
+                    <line x1="10.5" y1="5" x2="13.5" y2="5"></line>
+                    <circle cx="12" cy="18.5" r="1" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="font-orbitron text-base sm:text-lg font-extrabold tracking-[0.1em] uppercase bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-transparent truncate">Admin Login</h2>
+                <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[9.5px] font-bold tracking-[0.15em] uppercase text-cyan-300/90 px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-400/30">
+                  <span class="relative flex h-1.5 w-1.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-cyan-400"></span>
+                  </span>
+                  <span>SYS // ON</span>
+                </span>
+              </div>
+              <p class="font-mono text-[10px] text-cyan-200/65 tracking-wider truncate">ROVCELL SERVICE CONTROL</p>
+            </div>
           </div>
 
-          <button type="button" id="loginCardWrenchTechBtn" onclick="openTechLoginModal()" title="Login Akun Teknisi" aria-label="Login Teknisi" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-neon-dark/90 hover:bg-cyan-500/20 border border-cyan-400/45 hover:border-neon-blue text-neon-blue hover:text-white shadow-[0_0_10px_rgba(0,243,255,0.2)] transition-all duration-200 cursor-pointer shrink-0">
-            <i class="fa-solid fa-user-gear text-xs"></i>
+          <button type="button" id="loginCardWrenchTechBtn" onclick="openTechLoginModal()" title="Login Akun Teknisi" aria-label="Login Teknisi" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/55 hover:border-cyan-300 text-cyan-200 hover:text-white shadow-[0_0_14px_rgba(0,243,255,0.25)] transition-all duration-200 cursor-pointer shrink-0">
+            <i class="fa-solid fa-user-gear text-base"></i>
           </button>
         </div>
 
-        <!-- Emblem & Judul -->
-        <div class="text-center space-y-2 relative z-10">
-          <div class="admin-logo-badge w-16 h-16 min-w-[64px] min-h-[64px] rounded-2xl flex items-center justify-center mx-auto overflow-hidden shadow-md shadow-cyan-500/25 relative">
-            <img src="./icon-192.png" alt="Logo Rovcell Smartphone" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-            <div class="hidden flex-col items-center justify-center p-1.5">
-              <svg class="w-7 h-7 admin-logo-icon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="6" y="2" width="12" height="20" rx="2.5" ry="2.5"></rect>
-                <line x1="10.5" y1="5" x2="13.5" y2="5"></line>
-                <circle cx="12" cy="18.5" r="1" fill="currentColor" stroke="none"></circle>
-              </svg>
-              <span class="font-orbitron font-extrabold text-[7.5px] tracking-widest text-white mt-0.5 leading-none">ROVCELL</span>
-            </div>
-          </div>
-          <div class="space-y-0.5">
-            <h2 class="font-orbitron text-xl sm:text-2xl font-extrabold text-white tracking-wider">Admin Login</h2>
-            <p class="text-slate-300/85 text-xs">Masuk ke Dashboard Pengelolaan Service Rovcell</p>
-          </div>
-        </div>
-
-        <!-- Form Login Terstruktur -->
-        <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-3.5 relative z-10">
-          <div class="rounded-xl bg-neon-dark/75 border border-neon-border/80 divide-y divide-neon-border/70 overflow-hidden">
+        <!-- Form Login Lebar & Ringkas -->
+        <form id="loginForm" onsubmit="handleAdminLogin(event)" class="space-y-3 relative z-10">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Username -->
-            <div class="p-3 sm:p-3.5 space-y-1.5">
-              <label for="adminUser" class="block text-[10.5px] font-bold text-neon-blue uppercase tracking-wider">
-                <i class="fa-solid fa-user-shield mr-1"></i>Username Admin
+            <div class="space-y-1">
+              <label for="adminUser" class="flex items-center justify-between font-mono text-[10px] font-bold text-cyan-300/90 uppercase tracking-[0.14em]">
+                <span><i class="fa-solid fa-terminal text-[11px] mr-1.5 text-cyan-400"></i>Username</span>
+                <span class="text-slate-500">ID_01</span>
               </label>
-              <div class="relative flex items-center">
-                <i class="fa-solid fa-user absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
-                <input type="text" id="adminUser" autocomplete="username" required placeholder="Masukkan username..." class="w-full h-10 sm:h-11 bg-neon-dark border border-neon-border/90 rounded-lg pl-9 pr-3.5 text-white placeholder-slate-500 focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 transition">
+              <div class="relative flex items-center group">
+                <span class="pointer-events-none absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-cyan-400/50 group-focus-within:bg-cyan-400 transition"></span>
+                <i class="fa-regular fa-user absolute left-3.5 text-cyan-300/85 group-focus-within:text-cyan-200 text-sm pointer-events-none transition"></i>
+                <input type="text" id="adminUser" autocomplete="username" required placeholder="Masukkan username" class="w-full h-11 bg-[#02070f]/95 border border-cyan-500/35 rounded-xl pl-10 pr-3.5 text-sm text-white placeholder-slate-500 font-medium focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_14px_rgba(0,243,255,0.2)] transition">
               </div>
             </div>
 
             <!-- Password + Toggle Lihat Password -->
-            <div class="p-3 sm:p-3.5 space-y-1.5">
-              <label for="adminPass" class="block text-[10.5px] font-bold text-neon-blue uppercase tracking-wider">
-                <i class="fa-solid fa-key mr-1"></i>Password
+            <div class="space-y-1">
+              <label for="adminPass" class="flex items-center justify-between font-mono text-[10px] font-bold text-cyan-300/90 uppercase tracking-[0.14em]">
+                <span><i class="fa-solid fa-microchip text-[11px] mr-1.5 text-cyan-400"></i>Password</span>
+                <span class="text-slate-500">KEY_02</span>
               </label>
-              <div class="relative flex items-center">
-                <i class="fa-solid fa-lock absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
-                <input type="password" id="adminPass" autocomplete="current-password" required placeholder="••••••••" class="w-full h-10 sm:h-11 bg-neon-dark border border-neon-border/90 rounded-lg pl-9 pr-11 text-white placeholder-slate-500 focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 transition">
-                <button type="button" onclick="toggleAdminPasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" class="absolute right-3 text-slate-400 hover:text-neon-blue transition p-1 cursor-pointer">
-                  <i id="adminPassEyeIcon" class="fa-solid fa-eye text-xs"></i>
+              <div class="relative flex items-center group">
+                <span class="pointer-events-none absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-cyan-400/50 group-focus-within:bg-cyan-400 transition"></span>
+                <i class="fa-solid fa-lock absolute left-3.5 text-cyan-300/85 group-focus-within:text-cyan-200 text-sm pointer-events-none transition"></i>
+                <input type="password" id="adminPass" autocomplete="current-password" required placeholder="••••••••" class="w-full h-11 bg-[#02070f]/95 border border-cyan-500/35 rounded-xl pl-10 pr-11 text-sm text-white placeholder-slate-500 font-medium focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_14px_rgba(0,243,255,0.2)] transition">
+                <button type="button" onclick="toggleAdminPasswordVisibility()" aria-label="Tampilkan atau sembunyikan password" class="absolute right-3 text-slate-300 hover:text-cyan-200 transition p-1.5 cursor-pointer">
+                  <i id="adminPassEyeIcon" class="fa-solid fa-eye text-sm"></i>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Opsi Ingat Saya -->
-          <div class="flex items-center justify-between gap-2 bg-neon-dark/60 border border-slate-800/90 px-3.5 py-2.5 rounded-lg">
-            <label for="loginRememberMe" class="flex items-center gap-2 cursor-pointer select-none">
-              <input type="checkbox" id="loginRememberMe" checked class="w-3.5 h-3.5 rounded text-neon-blue bg-neon-dark border-neon-border focus:ring-0 cursor-pointer">
-              <span class="text-xs text-slate-200 font-medium">Ingat sesi login di perangkat ini</span>
-            </label>
-            <i class="fa-solid fa-circle-check text-emerald-400/80 text-xs"></i>
-          </div>
+          <!-- Baris Ingat Sesi + Kembali + Tombol Masuk -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-0.5">
+            <div class="flex items-center justify-between sm:justify-start gap-4 px-0.5">
+              <label for="loginRememberMe" class="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="loginRememberMe" checked class="w-3.5 h-3.5 rounded accent-cyan-400 bg-slate-900 border-cyan-500/50 focus:ring-0 cursor-pointer">
+                <span class="text-xs text-slate-300 whitespace-nowrap">Ingat sesi</span>
+              </label>
+              <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400 hover:text-cyan-300 font-medium transition cursor-pointer whitespace-nowrap">
+                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                <span>Cek Nota</span>
+              </button>
+            </div>
 
-          <!-- Tombol Masuk -->
-          <button type="submit" class="w-full h-11 sm:h-12 bg-gradient-to-r from-cyan-400 to-neon-blue text-neon-dark font-orbitron font-extrabold rounded-xl hover:from-cyan-300 hover:to-cyan-400 transition shadow-md shadow-cyan-500/25 flex items-center justify-center gap-2 text-xs sm:text-sm tracking-wide cursor-pointer">
-            <i class="fa-solid fa-right-to-bracket"></i>
-            <span>Masuk Dashboard</span>
-          </button>
-
-          <!-- Tautan Kembali ke Cek Nota -->
-          <div class="text-center pt-0.5">
-            <button type="button" onclick="switchTab('home')" class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-neon-blue font-medium transition cursor-pointer">
-              <i class="fa-solid fa-arrow-left text-[10.5px]"></i>
-              <span>Kembali ke Halaman Cek Status Service</span>
+            <button type="submit" class="relative overflow-hidden w-full sm:w-auto sm:min-w-[210px] h-11 px-5 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 hover:brightness-110 text-neon-dark font-orbitron font-extrabold rounded-xl transition shadow-[0_0_20px_rgba(0,243,255,0.32),inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center gap-2 text-xs sm:text-[13px] tracking-[0.1em] uppercase cursor-pointer">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              <span>Masuk Dashboard</span>
             </button>
           </div>
         </form>
+      </div>
+
+      <!-- Panel Info & Status Sistem Ringkas (Cyber-Tech HUD Strip) -->
+      <div class="mt-10 sm:mt-12 space-y-2.5">
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+          <!-- 1. Sinkronisasi Cloud -->
+          <div class="relative overflow-hidden rounded-xl bg-[#040c18]/85 border border-cyan-500/25 px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-center backdrop-blur-sm">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 mb-1.5 shadow-[0_0_10px_rgba(34,211,238,0.15)]">
+              <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+            </div>
+            <div class="font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-cyan-200 truncate">Cloud Sync</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-300/80 truncate mt-0.5">Real-Time</div>
+          </div>
+
+          <!-- 2. Status Toko Live -->
+          <div class="relative overflow-hidden rounded-xl bg-[#040c18]/85 border border-cyan-500/25 px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-center backdrop-blur-sm">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 mb-1.5 shadow-[0_0_10px_rgba(52,211,153,0.15)]">
+              <i class="fa-regular fa-clock text-sm"></i>
+            </div>
+            <div id="loginLiveStoreStatus" class="font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-emerald-300 truncate">BUKA</div>
+            <div id="loginLiveStoreHours" class="text-[10px] sm:text-[11px] text-slate-300/80 truncate mt-0.5 tabular-nums">10.00 - 20.00</div>
+          </div>
+
+          <!-- 3. Akses Multi-Role -->
+          <div class="relative overflow-hidden rounded-xl bg-[#040c18]/85 border border-cyan-500/25 px-2.5 py-2.5 sm:px-3.5 sm:py-3 text-center backdrop-blur-sm">
+            <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-300 mb-1.5 shadow-[0_0_10px_rgba(56,189,248,0.15)]">
+              <i class="fa-solid fa-shield-halved text-sm"></i>
+            </div>
+            <div class="font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-sky-200 truncate">Protected</div>
+            <div class="text-[10px] sm:text-[11px] text-slate-300/80 truncate mt-0.5">Admin &amp; Teknisi</div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- SECTION: ADMIN DASHBOARD -->
     <section id="tab-admin" class="hidden space-y-3.5 sm:space-y-4">
-      <!-- Header Admin Glassmorphic -->
-      <div class="relative overflow-hidden bg-gradient-to-br from-[#0c223b] via-neon-card to-[#071324] p-4 sm:p-5 rounded-2xl border border-cyan-500/35 shadow-[0_8px_30px_rgba(0,243,255,0.1)] space-y-3.5">
-        <div class="flex items-start gap-3">
-          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#071e30] border border-cyan-400/45 flex items-center justify-center text-neon-blue shadow-[0_0_15px_rgba(0,243,255,0.2)] shrink-0 mt-0.5">
-            <i class="fa-solid fa-shield-halved text-lg sm:text-xl"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="font-orbitron text-lg sm:text-xl font-extrabold text-white tracking-wide">Buku Service</h2>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/45 text-emerald-300 text-[9.5px] sm:text-[10px] font-bold tracking-wider">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>ROVCELL</span>
+      <!-- Header Admin Compact Minimalist Card -->
+      <div class="relative overflow-hidden bg-[#060f1d]/92 p-3 sm:px-4 sm:py-3.5 rounded-2xl border border-slate-700/75 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md space-y-2.5">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-1 h-7 rounded-full bg-gradient-to-b from-cyan-400 to-sky-500/40 shrink-0"></span>
+            <h2 class="font-orbitron text-base sm:text-lg font-extrabold tracking-wide text-white leading-none truncate">Buku Service</h2>
+            <span id="adminHeaderUserBadge" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/55 text-emerald-200 text-xs font-extrabold tracking-wide leading-none shadow-[0_0_10px_rgba(52,211,153,0.18)]">
+              <span class="relative flex h-2 w-2 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
               </span>
-            </div>
-            <p class="text-[11px] sm:text-xs text-slate-300/90 mt-1 leading-snug">Kelola Service Hp Rovcell Smartphone cetak nota A4 penuh &amp; WhatsApp.</p>
+              <span id="adminHeaderUserBadgeLabel">admin</span>
+            </span>
           </div>
-        </div>
-        <div class="flex items-center justify-end gap-1.5 sm:gap-2">
-          <button type="button" onclick="openAdminProfileModal('profile', 'technicians')" class="px-2.5 sm:px-3 py-1.5 bg-[#091f32] hover:bg-cyan-500/20 text-cyan-200 text-[10.5px] sm:text-xs font-semibold rounded-xl border border-cyan-500/45 hover:border-cyan-400/70 transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap">
-            <i class="fa-solid fa-user-plus text-neon-blue text-[10px]"></i>
-            <span>Akun Teknisi (<span id="headerTechCountBadge">1</span>)</span>
-          </button>
-          <button type="button" onclick="openAdminProfileModal('profile', 'account')" class="px-2.5 sm:px-3 py-1.5 bg-[#0b1726] hover:bg-cyan-500/15 text-slate-200 hover:text-cyan-200 text-[10.5px] sm:text-xs font-semibold rounded-xl border border-slate-700/90 hover:border-cyan-400/60 transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap">
-            <i class="fa-solid fa-sliders text-neon-blue text-[10px]"></i>
-            <span>Profil &amp; Pengaturan</span>
-          </button>
-          <button type="button" onclick="handleLogout()" class="px-2.5 sm:px-3 py-1.5 bg-[#29101a] hover:bg-rose-500/25 text-rose-300 hover:text-rose-200 text-[10.5px] sm:text-xs font-semibold rounded-xl border border-rose-500/40 hover:border-rose-400/60 transition inline-flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap">
+
+          <button type="button" onclick="handleLogout()" title="Keluar" class="shrink-0 h-8 px-2.5 bg-rose-500/12 hover:bg-rose-500/22 text-rose-300 hover:text-rose-200 text-[11px] font-semibold rounded-lg border border-rose-500/40 hover:border-rose-400/65 transition inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
             <i class="fa-solid fa-right-from-bracket text-[10px]"></i>
             <span>Keluar</span>
+          </button>
+        </div>
+
+        <div id="adminHeaderActionsGrid" class="grid grid-cols-2 sm:flex sm:items-center gap-2 pt-2.5 border-t border-slate-800/80">
+          <button type="button" id="adminQuickHoursBtn" onclick="openQuickStoreHoursModal()" title="Atur Cepat Status &amp; Jam Operasional" class="h-9 px-3 bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-300 text-xs font-bold tracking-wider rounded-xl border border-emerald-400/40 hover:border-emerald-300/65 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+            <i id="adminQuickHoursIcon" class="fa-regular fa-clock text-[11px]"></i>
+            <span id="adminQuickHoursLabel">BUKA</span>
+          </button>
+          <button type="button" id="adminHeaderSettingsBtn" onclick="openAdminProfileModal('profile', 'account')" class="h-9 px-3 bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-cyan-200 text-xs font-semibold rounded-xl border border-slate-700/85 hover:border-cyan-400/50 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-sliders text-neon-blue text-[11px]"></i>
+            <span>Pengaturan</span>
           </button>
         </div>
       </div>
@@ -1621,6 +1713,71 @@
         </button>
       </div>
       <div id="lupaNotaResultContainer" class="hidden pt-3 border-t border-slate-800 space-y-2 max-h-60 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- Modal Popup Cepat Jam Operasional & Status Toko -->
+  <div id="quickStoreHoursModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if(event.target===this) closeQuickStoreHoursModal()">
+    <div class="bg-neon-card p-5 sm:p-6 rounded-2xl border border-neon-border neon-glow max-w-sm w-full space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="font-orbitron font-bold text-white text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-regular fa-clock text-neon-blue"></i>
+          <span>Status &amp; Jam Toko</span>
+        </h3>
+        <button type="button" onclick="closeQuickStoreHoursModal()" class="text-slate-400 hover:text-white cursor-pointer" aria-label="Tutup">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1.5">Pilih Status Toko</label>
+          <input type="hidden" id="quickStoreModeInput" value="auto">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-quick-mode="auto" onclick="selectQuickStoreMode('auto')" class="quick-mode-btn col-span-2 py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>
+              <span>Otomatis Sesuai Jam</span>
+            </button>
+            <button type="button" data-quick-mode="open" onclick="selectQuickStoreMode('open')" class="quick-mode-btn py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 text-xs font-bold transition cursor-pointer">
+              BUKA
+            </button>
+            <button type="button" data-quick-mode="break" onclick="selectQuickStoreMode('break')" class="quick-mode-btn py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 text-xs font-bold transition cursor-pointer">
+              ISTIRAHAT
+            </button>
+            <button type="button" data-quick-mode="holiday" onclick="selectQuickStoreMode('holiday')" class="quick-mode-btn py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 text-xs font-bold transition cursor-pointer">
+              LIBUR
+            </button>
+            <button type="button" data-quick-mode="closed" onclick="selectQuickStoreMode('closed')" class="quick-mode-btn py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 text-xs font-bold transition cursor-pointer">
+              TUTUP
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 items-end">
+          <div class="min-w-0">
+            <label for="quickStoreOpenTime" class="block text-[11px] font-medium text-slate-300 mb-1">Jam Buka</label>
+            <input type="time" id="quickStoreOpenTime" class="w-full min-w-0 max-w-full box-border h-[40px] appearance-none bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-sm font-semibold tracking-wider text-center focus:outline-none focus:border-neon-blue [color-scheme:dark]">
+          </div>
+          <div class="min-w-0">
+            <label for="quickStoreCloseTime" class="block text-[11px] font-medium text-slate-300 mb-1">Jam Tutup</label>
+            <input type="time" id="quickStoreCloseTime" class="w-full min-w-0 max-w-full box-border h-[40px] appearance-none bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-sm font-semibold tracking-wider text-center focus:outline-none focus:border-neon-blue [color-scheme:dark]">
+          </div>
+        </div>
+
+        <div>
+          <label for="quickStoreReopenText" class="block text-[11px] font-medium text-slate-300 mb-1">Custom Teks Buka Kembali (Opsional)</label>
+          <input type="text" id="quickStoreReopenText" placeholder="Contoh: Buka kembali Senin, 10.00 WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="openAdminProfileModal('profile', 'home'); closeQuickStoreHoursModal();" class="px-3 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer whitespace-nowrap">
+            <i class="fa-solid fa-sliders text-[10px]"></i> Lengkap
+          </button>
+          <button type="button" onclick="saveQuickStoreHours()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-110 text-neon-dark text-xs font-orbitron font-extrabold transition cursor-pointer shadow-[0_0_16px_rgba(0,243,255,0.28)]">
+            Simpan &amp; Terapkan
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2601,38 +2758,60 @@
               </label>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div class="min-w-0">
                 <label for="homeOpenTimeInput" class="block text-[11px] font-medium text-slate-300 mb-1">Jam Buka (WIB)</label>
-                <input type="time" id="homeOpenTimeInput" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="time" id="homeOpenTimeInput" class="w-full min-w-0 max-w-full box-border h-[40px] appearance-none bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-sm font-semibold tracking-wider text-center focus:outline-none focus:border-neon-blue [color-scheme:dark]">
               </div>
-              <div>
+              <div class="min-w-0">
                 <label for="homeCloseTimeInput" class="block text-[11px] font-medium text-slate-300 mb-1">Jam Tutup (WIB)</label>
-                <input type="time" id="homeCloseTimeInput" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="time" id="homeCloseTimeInput" class="w-full min-w-0 max-w-full box-border h-[40px] appearance-none bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-sm font-semibold tracking-wider text-center focus:outline-none focus:border-neon-blue [color-scheme:dark]">
               </div>
-              <div>
+              <div class="col-span-2 sm:col-span-1 min-w-0">
                 <label for="homeStoreStatusOverrideSelect" class="block text-[11px] font-medium text-slate-300 mb-1">Mode Status Toko</label>
-                <select id="homeStoreStatusOverrideSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <select id="homeStoreStatusOverrideSelect" class="block w-full min-w-0 max-w-full box-border h-[38px] bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <option value="auto">Otomatis Sesuai Jam</option>
                   <option value="open">Paksa Buka</option>
-                  <option value="closed">Paksa Tutup / Libur</option>
+                  <option value="break">Sedang Istirahat</option>
+                  <option value="holiday">Libur</option>
+                  <option value="closed">Paksa Tutup</option>
                 </select>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               <div>
                 <label for="homeOpenStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Buka</label>
-                <input type="text" id="homeOpenStatusTextInput" placeholder="Toko Buka" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeOpenStatusTextInput" placeholder="BUKA" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              </div>
+              <div>
+                <label for="homeBreakStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Istirahat</label>
+                <input type="text" id="homeBreakStatusTextInput" placeholder="SEDANG ISTIRAHAT" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeClosedStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Tutup</label>
-                <input type="text" id="homeClosedStatusTextInput" placeholder="Toko Tutup" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeClosedStatusTextInput" placeholder="TUTUP" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              </div>
+              <div>
+                <label for="homeHolidayStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Libur</label>
+                <input type="text" id="homeHolidayStatusTextInput" placeholder="LIBUR" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeCustomHoursTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Jam Operasional (Opsional)</label>
                 <input type="text" id="homeCustomHoursTextInput" placeholder="Kosongkan = Otomatis jam WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
+              <div>
+                <label for="homeReopenTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Custom Teks Buka Kembali</label>
+                <input type="text" id="homeReopenTextInput" placeholder="Contoh: Buka kembali Senin, 10.00 WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex items-center justify-between mb-1">
+                <label for="homeStatusFontSizeInput" class="block text-[11px] font-medium text-slate-300">Ukuran Font Status Buka / Tutup</label>
+                <span id="homeStatusFontSizeValue" class="text-[11px] font-bold text-neon-blue font-mono">20px</span>
+              </div>
+              <input type="range" id="homeStatusFontSizeInput" min="12" max="36" step="1" value="20" oninput="const v=this.value;const lbl=document.getElementById('homeStatusFontSizeValue');if(lbl)lbl.innerText=v+'px';const s=document.getElementById('storeHoursStatusLabel');if(s&&s.parentElement)s.parentElement.style.fontSize=v+'px';" class="w-full accent-cyan-400 cursor-pointer">
             </div>
           </div>
 
@@ -3371,8 +3550,23 @@
         sellCostEl.disabled = financeLockedByRole;
       }
 
+      const headerSettingsBtn = document.getElementById("adminHeaderSettingsBtn");
+      const headerHoursBtn = document.getElementById("adminQuickHoursBtn");
+      const headerActionsGrid = document.getElementById("adminHeaderActionsGrid");
+      if (headerSettingsBtn) {
+        headerSettingsBtn.classList.toggle("hidden", isTech);
+      }
+      if (headerHoursBtn) {
+        headerHoursBtn.classList.toggle("hidden", isTech);
+      }
+      if (headerActionsGrid) {
+        headerActionsGrid.classList.toggle("hidden", isTech);
+        headerActionsGrid.classList.toggle("grid-cols-2", !isTech);
+      }
+
       const settingsBtns = document.querySelectorAll('button[onclick^="openAdminProfileModal"]');
       settingsBtns.forEach((btn) => {
+        if (btn.id === "adminHeaderSettingsBtn") return;
         if (isTech && !perms.canManageSettings) {
           btn.classList.add("opacity-45");
           btn.title = "Akses Profil & Pengaturan dibatasi oleh Admin";
@@ -3914,12 +4108,16 @@
       headerWaLabel: "0889-0889-0176",
       headerMapsUrl: "https://maps.app.goo.gl/dFzdgYrAwKLma2DG7?g_st=ic",
       showStoreHours: true,
-      openTime: "09:00",
-      closeTime: "21:00",
+      openTime: "10:00",
+      closeTime: "20:00",
       statusOverride: "auto",
-      openStatusText: "Toko Buka",
-      closedStatusText: "Toko Tutup",
-      customHoursText: "",
+      openStatusText: "BUKA",
+      breakStatusText: "SEDANG ISTIRAHAT",
+      holidayStatusText: "LIBUR",
+      closedStatusText: "TUTUP",
+      customHoursText: "Senin - Minggu • 10.00 - 20.00",
+      reopenText: "",
+      statusFontSize: 20,
       showWaConsult: true,
       waNumber: "6288908890176",
       waTitle: "Belum Punya Nota? Tanya Estimasi",
@@ -4756,6 +4954,17 @@
     }
 
     function updateAdminHeaderButtonUI() {
+      const userBadgeLabel = document.getElementById("adminHeaderUserBadgeLabel");
+      if (userBadgeLabel) {
+        if (isAdminLoggedIn && currentUserRole === "technician" && activeTechnicianSession) {
+          userBadgeLabel.innerText = activeTechnicianSession.username || activeTechnicianSession.name || "Teknisi";
+        } else if (isAdminLoggedIn) {
+          userBadgeLabel.innerText = currentAdminUsername || "admin";
+        } else {
+          userBadgeLabel.innerText = "admin";
+        }
+      }
+
       const iconEl = document.getElementById("mainNavAdminIcon");
       const labelEl = document.getElementById("mainNavAdminLabel");
       if (!iconEl || !labelEl) return;
@@ -7942,22 +8151,27 @@
                 </div>
               </div>
 
-              <!-- Baris Tombol Bawah: Chat Admin (atau Bayar QRIS) & Bagikan -->
-              <div class="grid ${canPayQris ? "grid-cols-3" : "grid-cols-2"} gap-2.5 pt-0.5">
-                <button type="button" onclick="chatAdminAboutNota('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
-                  <i class="fa-brands fa-whatsapp text-sm"></i>
-                  <span>Chat Admin</span>
-                </button>
+              <!-- Tombol QRIS Panjang Penuh + Nominal Bayar (Di Atas WA & Bagikan) -->
+              <div class="space-y-2.5 pt-0.5">
                 ${canPayQris ? `
-                  <button type="button" onclick="openQrisPaymentModal('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-lg shadow-cyan-500/20 transition cursor-pointer">
-                    <i class="fa-solid fa-qrcode text-sm"></i>
-                    <span>QRIS</span>
+                  <button type="button" onclick="openQrisPaymentModal('${escapeHtml(item.nota)}')" class="w-full py-2 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#04101d] font-extrabold text-xs sm:text-[13px] flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer text-center">
+                    <i class="fa-solid fa-qrcode text-sm text-[#04101d]"></i>
+                    <span>Bayar QRIS</span>
+                    <span class="font-orbitron font-extrabold text-xs px-2 py-0.5 rounded-md bg-[#04101d]/15 text-[#04101d] tracking-wide leading-tight">${biayaDisplay}</span>
                   </button>
                 ` : ""}
-                <button type="button" onclick="openShareStatusModal('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-[#081326] hover:bg-[#0e1f3d] border border-cyan-500/35 text-slate-100 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 transition cursor-pointer">
-                  <i class="fa-solid fa-share-nodes text-neon-blue text-xs"></i>
-                  <span>Bagikan</span>
-                </button>
+
+                <!-- Baris Tombol Bawah: Chat Admin & Bagikan -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="chatAdminAboutNota('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Chat Admin</span>
+                  </button>
+                  <button type="button" onclick="openShareStatusModal('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-[#081326] hover:bg-[#0e1f3d] border border-cyan-500/35 text-slate-100 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 transition cursor-pointer">
+                    <i class="fa-solid fa-share-nodes text-neon-blue text-xs"></i>
+                    <span>Bagikan</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -8798,8 +9012,8 @@
       const timeLabelEl = document.getElementById("storeHoursTimeLabel");
       if (!badgeEl || !statusLabelEl || !timeLabelEl) return;
 
-      const openDot = formatTimeDot(h.openTime, "09.00");
-      const closeDot = formatTimeDot(h.closeTime, "21.00");
+      const openDot = formatTimeDot(h.openTime, "10.00");
+      const closeDot = formatTimeDot(h.closeTime, "20.00");
 
       let isOpen = false;
       if (h.statusOverride === "open") {
@@ -8816,8 +9030,8 @@
         const hh = parseInt(wibParts.find((p) => p.type === "hour")?.value || "0", 10);
         const mm = parseInt(wibParts.find((p) => p.type === "minute")?.value || "0", 10);
         const nowMinutes = hh * 60 + mm;
-        const openMinutes = parseTimeToMinutes(h.openTime, 9 * 60);
-        const closeMinutes = parseTimeToMinutes(h.closeTime, 21 * 60);
+        const openMinutes = parseTimeToMinutes(h.openTime, 10 * 60);
+        const closeMinutes = parseTimeToMinutes(h.closeTime, 20 * 60);
         if (openMinutes <= closeMinutes) {
           isOpen = nowMinutes >= openMinutes && nowMinutes < closeMinutes;
         } else {
@@ -8825,23 +9039,95 @@
         }
       }
 
-      const openText = (h.openStatusText || "").trim() || "Toko Buka";
-      const closedText = (h.closedStatusText || "").trim() || "Toko Tutup";
+      const isBreak = h.statusOverride === "break";
+      const isHoliday = h.statusOverride === "holiday";
+      const openText = (h.openStatusText || "").trim() || "BUKA";
+      const breakText = (h.breakStatusText || "").trim() || "SEDANG ISTIRAHAT";
+      const holidayText = (h.holidayStatusText || "").trim() || "LIBUR";
+      const closedText = (h.closedStatusText || "").trim() || "TUTUP";
       const customHours = (h.customHoursText || "").trim();
+      const reopenText = (h.reopenText || "").trim();
 
+      const parsedFontSize = parseInt(h.statusFontSize, 10);
+      const statusFontSize = Number.isFinite(parsedFontSize) ? Math.min(36, Math.max(12, parsedFontSize)) : 20;
       const statusRowEl = statusLabelEl.parentElement;
+      const lineLeftEl = document.getElementById("storeHoursLineLeft");
+      const lineRightEl = document.getElementById("storeHoursLineRight");
+
       if (statusRowEl) {
-        statusRowEl.className = "inline-flex items-center justify-center text-sm sm:text-base font-extrabold tracking-wide leading-tight";
+        statusRowEl.className = isHoliday
+          ? "inline-flex items-center justify-center font-orbitron font-bold tracking-[0.14em] uppercase leading-tight drop-shadow-[0_0_10px_rgba(192,132,252,0.35)]"
+          : (isBreak
+            ? "inline-flex items-center justify-center font-orbitron font-bold tracking-[0.14em] uppercase leading-tight drop-shadow-[0_0_10px_rgba(251,191,36,0.35)]"
+            : (isOpen
+              ? "inline-flex items-center justify-center font-orbitron font-bold tracking-[0.14em] uppercase leading-tight drop-shadow-[0_0_10px_rgba(52,211,153,0.35)]"
+              : "inline-flex items-center justify-center font-orbitron font-bold tracking-[0.14em] uppercase leading-tight drop-shadow-[0_0_10px_rgba(251,113,133,0.35)]"));
+        statusRowEl.style.fontSize = `${statusFontSize}px`;
       }
 
-      if (isOpen) {
-        badgeEl.className = "w-full flex flex-col items-center justify-center gap-1 px-6 py-2.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-300 shadow-sm";
+      if (isHoliday) {
+        badgeEl.className = "relative w-full flex flex-col items-center justify-center gap-1 px-5 py-2.5 rounded-xl bg-purple-500/[0.08] border-y border-purple-400/35 text-purple-300 backdrop-blur-sm";
+        if (lineLeftEl) lineLeftEl.className = "h-px flex-1 bg-gradient-to-r from-transparent to-purple-400/40";
+        if (lineRightEl) lineRightEl.className = "h-px flex-1 bg-gradient-to-l from-transparent to-purple-400/40";
+        statusLabelEl.innerText = holidayText;
+        timeLabelEl.innerText = reopenText || customHours || `Senin - Minggu • ${openDot} - ${closeDot}`;
+      } else if (isBreak) {
+        badgeEl.className = "relative w-full flex flex-col items-center justify-center gap-1 px-5 py-2.5 rounded-xl bg-amber-500/[0.07] border-y border-amber-400/35 text-amber-300 backdrop-blur-sm";
+        if (lineLeftEl) lineLeftEl.className = "h-px flex-1 bg-gradient-to-r from-transparent to-amber-400/40";
+        if (lineRightEl) lineRightEl.className = "h-px flex-1 bg-gradient-to-l from-transparent to-amber-400/40";
+        statusLabelEl.innerText = breakText;
+        timeLabelEl.innerText = reopenText || customHours || `Senin - Minggu • ${openDot} - ${closeDot}`;
+      } else if (isOpen) {
+        badgeEl.className = "relative w-full flex flex-col items-center justify-center gap-1 px-5 py-2.5 rounded-xl bg-emerald-500/[0.06] border-y border-emerald-400/25 text-emerald-300 backdrop-blur-sm";
+        if (lineLeftEl) lineLeftEl.className = "h-px flex-1 bg-gradient-to-r from-transparent to-emerald-400/35";
+        if (lineRightEl) lineRightEl.className = "h-px flex-1 bg-gradient-to-l from-transparent to-emerald-400/35";
         statusLabelEl.innerText = openText;
-        timeLabelEl.innerText = customHours || `${openDot} – ${closeDot} WIB`;
+        timeLabelEl.innerText = customHours || `Senin - Minggu • ${openDot} - ${closeDot}`;
       } else {
-        badgeEl.className = "w-full flex flex-col items-center justify-center gap-1 px-6 py-2.5 rounded-2xl bg-rose-500/15 border border-rose-500/45 text-rose-300 shadow-sm";
-        statusLabelEl.innerText = h.statusOverride === "closed" && !(h.closedStatusText || "").trim() ? "Toko Tutup Sementara" : closedText;
-        timeLabelEl.innerText = customHours || `Buka ${openDot} – ${closeDot} WIB`;
+        badgeEl.className = "relative w-full flex flex-col items-center justify-center gap-1 px-5 py-2.5 rounded-xl bg-rose-500/[0.06] border-y border-rose-400/25 text-rose-300 backdrop-blur-sm";
+        if (lineLeftEl) lineLeftEl.className = "h-px flex-1 bg-gradient-to-r from-transparent to-rose-400/35";
+        if (lineRightEl) lineRightEl.className = "h-px flex-1 bg-gradient-to-l from-transparent to-rose-400/35";
+        statusLabelEl.innerText = closedText;
+        timeLabelEl.innerText = reopenText || customHours || `Senin - Minggu • ${openDot} - ${closeDot}`;
+      }
+
+      const loginStatusEl = document.getElementById("loginLiveStoreStatus");
+      const loginHoursEl = document.getElementById("loginLiveStoreHours");
+      if (loginStatusEl) {
+        if (isHoliday) {
+          loginStatusEl.className = "font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-purple-300 truncate";
+          loginStatusEl.innerText = holidayText;
+        } else if (isBreak) {
+          loginStatusEl.className = "font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-amber-300 truncate";
+          loginStatusEl.innerText = "ISTIRAHAT";
+        } else if (isOpen) {
+          loginStatusEl.className = "font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-emerald-300 truncate";
+          loginStatusEl.innerText = openText;
+        } else {
+          loginStatusEl.className = "font-mono text-[10.5px] sm:text-xs font-bold uppercase tracking-wider text-rose-300 truncate";
+          loginStatusEl.innerText = closedText;
+        }
+      }
+      if (loginHoursEl) {
+        loginHoursEl.innerText = `${openDot} - ${closeDot}`;
+      }
+
+      const quickBtn = document.getElementById("adminQuickHoursBtn");
+      const quickLbl = document.getElementById("adminQuickHoursLabel");
+      if (quickBtn && quickLbl) {
+        if (isHoliday) {
+          quickBtn.className = "h-9 px-3 bg-purple-500/12 hover:bg-purple-500/22 text-purple-300 text-xs font-bold tracking-wider rounded-xl border border-purple-400/40 hover:border-purple-300/65 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap";
+          quickLbl.innerText = holidayText;
+        } else if (isBreak) {
+          quickBtn.className = "h-9 px-3 bg-amber-500/12 hover:bg-amber-500/22 text-amber-300 text-xs font-bold tracking-wider rounded-xl border border-amber-400/40 hover:border-amber-300/65 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap";
+          quickLbl.innerText = "ISTIRAHAT";
+        } else if (isOpen) {
+          quickBtn.className = "h-9 px-3 bg-emerald-500/12 hover:bg-emerald-500/22 text-emerald-300 text-xs font-bold tracking-wider rounded-xl border border-emerald-400/40 hover:border-emerald-300/65 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap";
+          quickLbl.innerText = openText;
+        } else {
+          quickBtn.className = "h-9 px-3 bg-rose-500/12 hover:bg-rose-500/22 text-rose-300 text-xs font-bold tracking-wider rounded-xl border border-rose-400/40 hover:border-rose-300/65 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap";
+          quickLbl.innerText = closedText;
+        }
       }
     }
 
@@ -8953,12 +9239,20 @@
       setVal("homeHeaderWaLabelInput", h.headerWaLabel || DEFAULT_HOME_SETTINGS.headerWaLabel);
       setVal("homeHeaderMapsUrlInput", h.headerMapsUrl || DEFAULT_HOME_SETTINGS.headerMapsUrl);
       setCheck("homeShowStoreHoursToggle", h.showStoreHours);
-      setVal("homeOpenTimeInput", h.openTime || "09:00");
-      setVal("homeCloseTimeInput", h.closeTime || "21:00");
+      setVal("homeOpenTimeInput", h.openTime || "10:00");
+      setVal("homeCloseTimeInput", h.closeTime || "20:00");
       setVal("homeStoreStatusOverrideSelect", h.statusOverride || "auto");
-      setVal("homeOpenStatusTextInput", h.openStatusText ?? "Toko Buka");
-      setVal("homeClosedStatusTextInput", h.closedStatusText ?? "Toko Tutup");
+      setVal("homeOpenStatusTextInput", h.openStatusText ?? "BUKA");
+      setVal("homeBreakStatusTextInput", h.breakStatusText ?? "SEDANG ISTIRAHAT");
+      setVal("homeClosedStatusTextInput", h.closedStatusText ?? "TUTUP");
+      setVal("homeHolidayStatusTextInput", h.holidayStatusText ?? "LIBUR");
       setVal("homeCustomHoursTextInput", h.customHoursText || "");
+      setVal("homeReopenTextInput", h.reopenText || "");
+      const savedStatusFs = parseInt(h.statusFontSize, 10);
+      const statusFs = Number.isFinite(savedStatusFs) ? Math.min(36, Math.max(12, savedStatusFs)) : 20;
+      setVal("homeStatusFontSizeInput", String(statusFs));
+      const statusFsValEl = document.getElementById("homeStatusFontSizeValue");
+      if (statusFsValEl) statusFsValEl.innerText = `${statusFs}px`;
       setCheck("homeShowWaConsultToggle", h.showWaConsult);
       setVal("homeWaNumberInput", h.waNumber || "6288908890176");
       setVal("homeWaTitleInput", h.waTitle || "");
@@ -8988,12 +9282,16 @@
         headerWaLabel: getVal("homeHeaderWaLabelInput") || DEFAULT_HOME_SETTINGS.headerWaLabel,
         headerMapsUrl: getVal("homeHeaderMapsUrlInput") || DEFAULT_HOME_SETTINGS.headerMapsUrl,
         showStoreHours: getCheck("homeShowStoreHoursToggle", true),
-        openTime: getVal("homeOpenTimeInput", "09:00") || "09:00",
-        closeTime: getVal("homeCloseTimeInput", "21:00") || "21:00",
+        openTime: getVal("homeOpenTimeInput", "10:00") || "10:00",
+        closeTime: getVal("homeCloseTimeInput", "20:00") || "20:00",
         statusOverride: getVal("homeStoreStatusOverrideSelect", "auto") || "auto",
-        openStatusText: getVal("homeOpenStatusTextInput") || "Toko Buka",
-        closedStatusText: getVal("homeClosedStatusTextInput") || "Toko Tutup",
+        openStatusText: getVal("homeOpenStatusTextInput") || "BUKA",
+        breakStatusText: getVal("homeBreakStatusTextInput") || "SEDANG ISTIRAHAT",
+        closedStatusText: getVal("homeClosedStatusTextInput") || "TUTUP",
+        holidayStatusText: getVal("homeHolidayStatusTextInput") || "LIBUR",
         customHoursText: getVal("homeCustomHoursTextInput"),
+        reopenText: getVal("homeReopenTextInput"),
+        statusFontSize: Math.min(36, Math.max(12, parseInt(getVal("homeStatusFontSizeInput"), 10) || 20)),
         showWaConsult: getCheck("homeShowWaConsultToggle", true),
         waNumber: getVal("homeWaNumberInput", "6288908890176").replace(/[^0-9]/g, "") || "6288908890176",
         waTitle: getVal("homeWaTitleInput") || DEFAULT_HOME_SETTINGS.waTitle,
@@ -9012,6 +9310,73 @@
       saveAppSettingsToStorage();
       applyHomeSettings();
       showCustomAlert("Pengaturan Halaman Utama berhasil disimpan!");
+    }
+
+    function selectQuickStoreMode(mode) {
+      const hidden = document.getElementById("quickStoreModeInput");
+      if (hidden) hidden.value = mode;
+      const styles = {
+        auto: "border-cyan-400/70 bg-cyan-500/20 text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.2)]",
+        open: "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-[0_0_12px_rgba(52,211,153,0.2)]",
+        break: "border-amber-400/70 bg-amber-500/20 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.2)]",
+        holiday: "border-purple-400/70 bg-purple-500/20 text-purple-200 shadow-[0_0_12px_rgba(192,132,252,0.2)]",
+        closed: "border-rose-400/70 bg-rose-500/20 text-rose-200 shadow-[0_0_12px_rgba(251,113,133,0.2)]"
+      };
+      document.querySelectorAll(".quick-mode-btn").forEach((btn) => {
+        const m = btn.getAttribute("data-quick-mode");
+        const isColSpan = m === "auto" ? "col-span-2 " : "";
+        if (m === mode) {
+          btn.className = `quick-mode-btn ${isColSpan}py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${styles[m] || styles.auto}`;
+        } else {
+          btn.className = `quick-mode-btn ${isColSpan}py-2 px-3 rounded-xl border border-slate-700 bg-slate-900/90 text-slate-400 hover:text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5`;
+        }
+      });
+    }
+
+    function openQuickStoreHoursModal() {
+      if (isAdminLoggedIn && currentUserRole === "technician") {
+        showCustomAlert("Akses pengaturan status toko khusus untuk Admin.");
+        return;
+      }
+      const h = getHomeSettings();
+      const openEl = document.getElementById("quickStoreOpenTime");
+      const closeEl = document.getElementById("quickStoreCloseTime");
+      const reopenEl = document.getElementById("quickStoreReopenText");
+      if (openEl) openEl.value = h.openTime || "10:00";
+      if (closeEl) closeEl.value = h.closeTime || "20:00";
+      if (reopenEl) reopenEl.value = h.reopenText || "";
+      selectQuickStoreMode(h.statusOverride || "auto");
+      const modal = document.getElementById("quickStoreHoursModal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeQuickStoreHoursModal() {
+      const modal = document.getElementById("quickStoreHoursModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function saveQuickStoreHours() {
+      const current = getHomeSettings();
+      const mode = document.getElementById("quickStoreModeInput")?.value || "auto";
+      const openTime = document.getElementById("quickStoreOpenTime")?.value || current.openTime || "10:00";
+      const closeTime = document.getElementById("quickStoreCloseTime")?.value || current.closeTime || "20:00";
+      const reopenText = (document.getElementById("quickStoreReopenText")?.value || "").trim();
+
+      appSettings.home = {
+        ...current,
+        statusOverride: mode,
+        openTime,
+        closeTime,
+        reopenText
+      };
+      saveAppSettingsToStorage();
+      applyHomeSettings();
+      if (typeof populateHomeSettingsForm === "function") {
+        populateHomeSettingsForm();
+      }
+      closeQuickStoreHoursModal();
+      const modeLabels = { auto: "Otomatis", open: "BUKA", break: "SEDANG ISTIRAHAT", holiday: "LIBUR", closed: "TUTUP" };
+      showCustomAlert(`Status toko diubah ke: ${modeLabels[mode] || mode}`);
     }
 
     function resetHomeSettings() {
