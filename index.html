@@ -48,17 +48,39 @@
   <meta name="twitter:image" content="https://rovcell.com/icon-192.png">
 
   <!-- Preconnect untuk mempercepat koneksi ke CDN -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 
-  <link rel="stylesheet" href="./style.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Stylesheets agar tampilan langsung muncul tanpa menunggu font -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              blue: '#00f3ff',
+              dark: '#050b14',
+              card: '#0a192f',
+              border: '#1e3a8a',
+              glow: 'rgba(0, 243, 255, 0.3)'
+            }
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
     :root {
       --theme-bg: #050b14;
@@ -1198,7 +1220,7 @@
                   <div class="col-span-2 space-y-0.5">
                     <div class="flex items-center justify-between gap-2">
                       <label for="inputTeknisi" class="block text-[10.5px] sm:text-xs font-semibold text-slate-300"><i class="fa-solid fa-user-gear text-cyan-400 mr-1"></i>Teknisi Penanggung Jawab</label>
-                      <button type="button" onclick="openAdminProfileModal('profile', 'technicians')" class="text-[10px] text-neon-blue hover:underline font-semibold cursor-pointer">
+                      <button type="button" id="inputTeknisiManageBtn" onclick="openAdminProfileModal('profile', 'technicians')" class="text-[10px] text-neon-blue hover:underline font-semibold cursor-pointer">
                         <i class="fa-solid fa-user-plus mr-0.5"></i>Kelola Teknisi
                       </button>
                     </div>
@@ -1914,7 +1936,7 @@
 
       <!-- GROUP 1: PROFIL TOKO, AKUN, TEKNISI, WA & CETAK NOTA -->
       <div id="mainSettingsGroup-profile" class="space-y-4">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-neon-dark/85 p-1.5 rounded-xl border border-slate-800/90 text-[11px]">
+        <div class="grid grid-cols-3 gap-1.5 bg-neon-dark/85 p-1.5 rounded-xl border border-slate-800/90 text-[10.5px] sm:text-[11px]">
           <button type="button" id="profTabBtn-account" onclick="switchProfileModalTab('account')" class="px-2.5 py-2 rounded-lg font-bold bg-neon-blue text-neon-dark transition flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-user-shield"></i><span>Akun Admin</span>
           </button>
@@ -1938,6 +1960,9 @@
           </button>
           <button type="button" id="profTabBtn-backup" onclick="switchProfileModalTab('backup')" class="px-2.5 py-2 rounded-lg font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-database text-purple-400"></i><span>Backup &amp; Restore</span>
+          </button>
+          <button type="button" id="profTabBtn-website" onclick="switchProfileModalTab('website')" class="px-2.5 py-2 rounded-lg font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-globe text-cyan-400"></i><span>Website</span>
           </button>
         </div>
 
@@ -1984,6 +2009,57 @@
         </div>
 
         <!-- Panel 1B: Tambah & Kelola Akun Teknisi -->
+        <!-- Panel: Pengaturan Alamat Website -->
+        <div id="profPanel-website" class="hidden space-y-3.5">
+          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
+              <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-globe"></i> Pengaturan Alamat Website
+              </span>
+              <span id="websiteCurrentBadge" class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/35 px-2 py-0.5 rounded-full truncate max-w-[160px]">rovcell.com</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="websiteUrlInput" class="block text-[11px] font-medium text-slate-300">Alamat Website / Domain Utama</label>
+              <input type="text" id="websiteUrlInput" oninput="updateWebsitePreview()" placeholder="https://rovcell.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs sm:text-sm font-mono focus:outline-none focus:border-neon-blue">
+              <p class="text-[10.5px] text-slate-400 leading-snug">
+                Otomatis dirapikan dengan <code class="text-cyan-300">https://</code> jika belum ditulis. Dipakai untuk link cek status pada template pesan, kartu bagikan, dan nota cetak.
+              </p>
+            </div>
+
+            <div class="rounded-xl bg-[#040a14] border border-cyan-500/30 p-3 space-y-1">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Preview Link Cek Status</div>
+              <div id="websitePreviewUrl" class="text-xs sm:text-sm font-mono font-bold text-cyan-300 break-all">https://rovcell.com</div>
+            </div>
+
+            <div class="space-y-2 pt-1 border-t border-slate-800/80">
+              <div class="text-[11px] font-semibold text-slate-300">Terapkan otomatis saat simpan:</div>
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                <input type="checkbox" id="websiteSyncTemplates" checked class="w-3.5 h-3.5 rounded accent-cyan-400">
+                <span>Perbarui link di <strong>Template WA &amp; Share Teks</strong></span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                <input type="checkbox" id="websiteSyncShareCard" checked class="w-3.5 h-3.5 rounded accent-cyan-400">
+                <span>Perbarui footer <strong>Kartu Bagikan PNG</strong></span>
+              </label>
+              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                <input type="checkbox" id="websiteSyncReceipt" checked class="w-3.5 h-3.5 rounded accent-cyan-400">
+                <span>Perbarui teks cek online di <strong>Nota Thermal / Terima</strong></span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="resetWebsiteSettings()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer">
+                Reset Default
+              </button>
+              <button type="button" onclick="saveWebsiteSettings()" class="px-4 py-2 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-md shadow-cyan-500/20">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Simpan Alamat Website</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div id="profPanel-technicians" class="hidden space-y-3.5">
           <!-- Pengaturan Persentase Bagi Hasil Teknisi -->
           <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-cyan-500/35 space-y-3">
@@ -2714,20 +2790,67 @@
               </label>
             </div>
 
+            <!-- Live Preview Header & Badge Jam Operasional -->
+            <div class="rounded-xl bg-[#040a14] border border-cyan-500/35 p-3.5 sm:p-4 text-center space-y-2.5 overflow-hidden">
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-eye text-[10px]"></i> Preview Langsung Halaman Utama
+                </span>
+                <span class="text-[9.5px] font-mono text-slate-500">Live</span>
+              </div>
+              <div class="space-y-1 py-1 overflow-x-auto">
+                <div id="previewHeaderTitle" class="font-orbitron font-extrabold tracking-widest text-white leading-none drop-shadow-[0_0_12px_rgba(0,243,255,0.45)] break-words" style="font-size: 44px;">ROVCELL</div>
+                <div id="previewHeaderSubtitle" class="font-extrabold text-neon-blue tracking-[0.22em] uppercase break-words" style="font-size: 15px;">Smartphone Service Center</div>
+                <div id="previewHeaderAddressWrap" class="font-medium text-slate-200 flex items-center justify-center gap-1.5 break-words" style="font-size: 14px;">
+                  <i class="fa-solid fa-location-dot text-neon-blue shrink-0"></i>
+                  <span id="previewHeaderAddress">Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
+                </div>
+              </div>
+              <div id="previewHoursBadge" class="w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl bg-emerald-500/[0.06] border-y border-emerald-400/25 text-emerald-300">
+                <span id="previewHoursStatus" class="font-orbitron font-bold tracking-[0.14em] uppercase leading-tight" style="font-size: 20px;">BUKA</span>
+                <span id="previewHoursTime" class="text-[11px] font-medium tracking-widest text-slate-300/90 tabular-nums leading-tight">Senin - Minggu &bull; 10.00 - 20.00</span>
+              </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label for="homeHeaderTitleInput" class="block text-[11px] font-medium text-slate-300 mb-1">Judul Utama Header</label>
-                <input type="text" id="homeHeaderTitleInput" placeholder="ROVCELL" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs font-orbitron font-bold focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeHeaderTitleInput" oninput="updateHomeHeaderPreview()" placeholder="ROVCELL" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs font-orbitron font-bold focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeHeaderSubtitleInput" class="block text-[11px] font-medium text-slate-300 mb-1">Subjudul Header</label>
-                <input type="text" id="homeHeaderSubtitleInput" placeholder="Smartphone Service Center" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeHeaderSubtitleInput" oninput="updateHomeHeaderPreview()" placeholder="Smartphone Service Center" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
             </div>
 
             <div>
               <label for="homeHeaderAddressInput" class="block text-[11px] font-medium text-slate-300 mb-1">Alamat Header</label>
-              <input type="text" id="homeHeaderAddressInput" placeholder="Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+              <input type="text" id="homeHeaderAddressInput" oninput="updateHomeHeaderPreview()" placeholder="Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+            </div>
+
+            <!-- Pengaturan Ukuran Font Header -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="homeHeaderTitleSizeInput" class="block text-[10.5px] font-medium text-slate-300">Ukuran Judul</label>
+                  <span id="homeHeaderTitleSizeValue" class="text-[10.5px] font-bold text-neon-blue font-mono">44px</span>
+                </div>
+                <input type="range" id="homeHeaderTitleSizeInput" min="20" max="64" step="1" value="44" oninput="updateHomeHeaderPreview()" class="w-full accent-cyan-400 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="homeHeaderSubtitleSizeInput" class="block text-[10.5px] font-medium text-slate-300">Ukuran Subjudul</label>
+                  <span id="homeHeaderSubtitleSizeValue" class="text-[10.5px] font-bold text-neon-blue font-mono">15px</span>
+                </div>
+                <input type="range" id="homeHeaderSubtitleSizeInput" min="10" max="28" step="1" value="15" oninput="updateHomeHeaderPreview()" class="w-full accent-cyan-400 cursor-pointer">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="homeHeaderAddressSizeInput" class="block text-[10.5px] font-medium text-slate-300">Ukuran Alamat</label>
+                  <span id="homeHeaderAddressSizeValue" class="text-[10.5px] font-bold text-neon-blue font-mono">14px</span>
+                </div>
+                <input type="range" id="homeHeaderAddressSizeInput" min="10" max="24" step="1" value="14" oninput="updateHomeHeaderPreview()" class="w-full accent-cyan-400 cursor-pointer">
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2773,7 +2896,7 @@
               </div>
               <div class="col-span-2 sm:col-span-1 min-w-0">
                 <label for="homeStoreStatusOverrideSelect" class="block text-[11px] font-medium text-slate-300 mb-1">Mode Status Toko</label>
-                <select id="homeStoreStatusOverrideSelect" class="block w-full min-w-0 max-w-full box-border h-[38px] bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <select id="homeStoreStatusOverrideSelect" onchange="updateHomeHeaderPreview()" class="block w-full min-w-0 max-w-full box-border h-[38px] bg-slate-900 border border-slate-700 rounded-xl px-3 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <option value="auto">Otomatis Sesuai Jam</option>
                   <option value="open">Paksa Buka</option>
                   <option value="break">Sedang Istirahat</option>
@@ -2786,27 +2909,27 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               <div>
                 <label for="homeOpenStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Buka</label>
-                <input type="text" id="homeOpenStatusTextInput" placeholder="BUKA" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeOpenStatusTextInput" oninput="updateHomeHeaderPreview()" placeholder="BUKA" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeBreakStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Istirahat</label>
-                <input type="text" id="homeBreakStatusTextInput" placeholder="SEDANG ISTIRAHAT" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeBreakStatusTextInput" oninput="updateHomeHeaderPreview()" placeholder="SEDANG ISTIRAHAT" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeClosedStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Tutup</label>
-                <input type="text" id="homeClosedStatusTextInput" placeholder="TUTUP" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeClosedStatusTextInput" oninput="updateHomeHeaderPreview()" placeholder="TUTUP" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeHolidayStatusTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Saat Libur</label>
-                <input type="text" id="homeHolidayStatusTextInput" placeholder="LIBUR" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeHolidayStatusTextInput" oninput="updateHomeHeaderPreview()" placeholder="LIBUR" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeCustomHoursTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Teks Jam Operasional (Opsional)</label>
-                <input type="text" id="homeCustomHoursTextInput" placeholder="Kosongkan = Otomatis jam WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeCustomHoursTextInput" oninput="updateHomeHeaderPreview()" placeholder="Kosongkan = Otomatis jam WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
               <div>
                 <label for="homeReopenTextInput" class="block text-[11px] font-medium text-slate-300 mb-1">Custom Teks Buka Kembali</label>
-                <input type="text" id="homeReopenTextInput" placeholder="Contoh: Buka kembali Senin, 10.00 WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <input type="text" id="homeReopenTextInput" oninput="updateHomeHeaderPreview()" placeholder="Contoh: Buka kembali Senin, 10.00 WIB" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
               </div>
             </div>
 
@@ -2815,7 +2938,7 @@
                 <label for="homeStatusFontSizeInput" class="block text-[11px] font-medium text-slate-300">Ukuran Font Status Buka / Tutup</label>
                 <span id="homeStatusFontSizeValue" class="text-[11px] font-bold text-neon-blue font-mono">20px</span>
               </div>
-              <input type="range" id="homeStatusFontSizeInput" min="12" max="36" step="1" value="20" oninput="const v=this.value;const lbl=document.getElementById('homeStatusFontSizeValue');if(lbl)lbl.innerText=v+'px';const s=document.getElementById('storeHoursStatusLabel');if(s&&s.parentElement)s.parentElement.style.fontSize=v+'px';" class="w-full accent-cyan-400 cursor-pointer">
+              <input type="range" id="homeStatusFontSizeInput" min="12" max="36" step="1" value="20" oninput="const v=this.value;const lbl=document.getElementById('homeStatusFontSizeValue');if(lbl)lbl.innerText=v+'px';const s=document.getElementById('storeHoursStatusLabel');if(s&&s.parentElement)s.parentElement.style.fontSize=v+'px';if(typeof updateHomeHeaderPreview==='function')updateHomeHeaderPreview();" class="w-full accent-cyan-400 cursor-pointer">
             </div>
           </div>
 
@@ -3021,6 +3144,22 @@
   </div>
 
   <!-- Modal QRIS Pembayaran -->
+  <!-- Modal Preview Cek Nota dari Daftar Servis -->
+  <div id="notaPreviewModal" onclick="if(event.target === this) closeNotaPreviewModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-md my-auto space-y-2.5">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071526]/95 border border-cyan-500/45 text-cyan-100 text-xs font-bold shadow-sm">
+          <i class="fa-solid fa-eye text-neon-blue text-[11px]"></i>
+          <span>Preview Cek Nota</span>
+        </div>
+        <button type="button" onclick="closeNotaPreviewModal()" title="Tutup Preview" class="w-8 h-8 rounded-xl bg-[#071526]/95 hover:bg-rose-500/20 border border-slate-700 hover:border-rose-400/50 text-slate-300 hover:text-rose-300 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+      <div id="notaPreviewModalBody" class="max-h-[82vh] overflow-y-auto pr-0.5 space-y-2.5"></div>
+    </div>
+  </div>
+
   <div id="qrisModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
     <div class="relative w-full max-w-md flex flex-col items-center justify-center gap-3 my-auto">
       <button type="button" onclick="closeQrisModal()" aria-label="Tutup QRIS" class="absolute -top-3 -right-3 z-10 w-9 h-9 bg-slate-900/95 hover:bg-slate-800 text-white rounded-full flex items-center justify-center transition cursor-pointer shadow-lg">
@@ -3556,6 +3695,16 @@
 
       const headerSettingsBtn = document.getElementById("adminHeaderSettingsBtn");
       const headerHoursBtn = document.getElementById("adminQuickHoursBtn");
+      const manageTechBtn = document.getElementById("inputTeknisiManageBtn");
+      if (manageTechBtn) {
+        manageTechBtn.classList.toggle("hidden", isTech);
+      }
+      if (typeof populateTechnicianDropdown === "function") {
+        populateTechnicianDropdown(
+          isTech && activeTechnicianSession ? (activeTechnicianSession.name || activeTechnicianSession.username || "") : ""
+        );
+      }
+
       const headerActionsGrid = document.getElementById("adminHeaderActionsGrid");
       if (headerSettingsBtn) {
         headerSettingsBtn.classList.toggle("hidden", isTech);
@@ -4106,6 +4255,9 @@
       headerTitle: "ROVCELL",
       headerSubtitle: "Smartphone Service Center",
       headerAddress: "Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar",
+      headerTitleFontSize: 44,
+      headerSubtitleFontSize: 15,
+      headerAddressFontSize: 14,
       showHeaderSocials: true,
       headerFbLabel: "Rovcell Smartphone",
       headerFbUrl: "https://www.facebook.com/share/1FNzNQF7K6/?mibextid=wwXIfr",
@@ -4577,11 +4729,29 @@
         optionsHtml.push(`<option value="${escapeHtml(currentVal)}">${escapeHtml(currentVal)}</option>`);
       }
 
+      const isTechLocked = isAdminLoggedIn && currentUserRole === "technician" && activeTechnicianSession;
+      const lockedTechName = isTechLocked ? (activeTechnicianSession.name || activeTechnicianSession.username || "") : "";
+      if (isTechLocked && lockedTechName && !techniciansList.some((t) => t.name === lockedTechName)) {
+        optionsHtml.push(`<option value="${escapeHtml(lockedTechName)}">${escapeHtml(lockedTechName)}</option>`);
+      }
+
       selectEl.innerHTML = optionsHtml.join("");
-      if (currentVal) {
-        selectEl.value = currentVal;
-      } else if (techniciansList.length > 0) {
-        selectEl.value = techniciansList[0].name;
+      if (isTechLocked && lockedTechName) {
+        selectEl.value = lockedTechName;
+        selectEl.disabled = true;
+        selectEl.classList.add("opacity-75", "cursor-not-allowed");
+        selectEl.classList.remove("cursor-pointer");
+        selectEl.title = "Otomatis mengikuti akun teknisi yang sedang login";
+      } else {
+        selectEl.disabled = false;
+        selectEl.classList.remove("opacity-75", "cursor-not-allowed");
+        selectEl.classList.add("cursor-pointer");
+        selectEl.title = "";
+        if (currentVal) {
+          selectEl.value = currentVal;
+        } else if (techniciansList.length > 0) {
+          selectEl.value = techniciansList[0].name;
+        }
       }
     }
 
@@ -5519,7 +5689,8 @@
       const merk = document.getElementById("inputMerk")?.value.trim() || "";
       const kerusakan = document.getElementById("inputKerusakan")?.value.trim() || "";
       const keterangan = document.getElementById("inputKeterangan")?.value.trim() || "";
-      const teknisi = document.getElementById("inputTeknisi")?.value || "Romy";
+      const isTechSubmit = isAdminLoggedIn && currentUserRole === "technician" && activeTechnicianSession;
+      const teknisi = isTechSubmit ? (activeTechnicianSession.name || activeTechnicianSession.username || "Teknisi") : (document.getElementById("inputTeknisi")?.value || "Romy");
 
       const statusRadio = document.querySelector('input[name="inputStatus"]:checked');
       const status = statusRadio ? statusRadio.value : "Menunggu Pengecekan";
@@ -5930,7 +6101,7 @@
         unpaid: serviceList.filter((s) => !s.isPaid && !isCheckingStatus(s.status) && !isCancelledStatus(s.status)).length,
         paid: serviceList.filter((s) => s.isPaid && !isCancelledStatus(s.status)).length,
         cancelled: serviceList.filter((s) => isCancelledStatus(s.status)).length,
-        completed_unclaimed: serviceList.filter((s) => s.status === "Selesai").length
+        completed_unclaimed: serviceList.filter((s) => s.status === "Selesai" && !s.isPaid).length
       };
 
       const totalBadge = document.getElementById("badgeTotalServices");
@@ -5966,7 +6137,7 @@
       const piggyBtn = document.getElementById("btnFilterCompletedUnclaimedProfit");
       if (banner) {
         if (activeListBadgeFilter === "completed_unclaimed") {
-          const completedItems = serviceList.filter((s) => s.status === "Selesai");
+          const completedItems = serviceList.filter((s) => s.status === "Selesai" && !s.isPaid);
           let gross = 0;
           let modal = 0;
           completedItems.forEach((s) => {
@@ -5977,7 +6148,7 @@
           const tech = Math.round(net * (getTechSharePercent() / 100));
           const shop = net - tech;
 
-          document.getElementById("completedUnclaimedSummarySub").innerText = `Menampilkan ${completedItems.length} unit berstatus Selesai yang belum diambil`;
+          document.getElementById("completedUnclaimedSummarySub").innerText = `Menampilkan ${completedItems.length} unit berstatus Selesai yang belum diambil & belum lunas`;
           document.getElementById("completedUnclaimedNetProfit").innerText = formatRupiah(net);
           document.getElementById("completedUnclaimedTechShare").innerText = formatRupiah(tech);
           document.getElementById("completedUnclaimedShopShare").innerText = formatRupiah(shop);
@@ -6007,7 +6178,7 @@
         if (activeListBadgeFilter === "unpaid" && (item.isPaid || isCheckingStatus(item.status) || isCancelledStatus(item.status))) return false;
         if (activeListBadgeFilter === "paid" && (!item.isPaid || isCancelledStatus(item.status))) return false;
         if (activeListBadgeFilter === "cancelled" && !isCancelledStatus(item.status)) return false;
-        if (activeListBadgeFilter === "completed_unclaimed" && item.status !== "Selesai") return false;
+        if (activeListBadgeFilter === "completed_unclaimed" && (item.status !== "Selesai" || item.isPaid)) return false;
 
         if (!query) return true;
         return (
@@ -6065,7 +6236,7 @@
 
           return `
             <tr class="${rowBg} border-b border-slate-800/80 hover:bg-cyan-500/5 transition">
-              ${cols.nota ? `<td class="py-2 px-2 align-top font-orbitron font-bold text-neon-blue text-[10.5px]">${escapeHtml(item.nota)}<div class="text-[9px] text-slate-400 font-mono">PIN: ${pin}</div></td>` : ""}
+              ${cols.nota ? `<td class="py-2 px-2 align-top font-orbitron font-bold text-neon-blue text-[10.5px]"><button type="button" onclick="openNotaPreviewModal('${escapeHtml(item.nota)}')" title="Lihat Preview Cek Nota" class="text-left hover:underline hover:text-cyan-300 transition cursor-pointer inline-flex items-center gap-1"><span>${escapeHtml(item.nota)}</span><i class="fa-solid fa-up-right-from-square text-[8px] opacity-70"></i></button><div class="text-[9px] text-slate-400 font-mono">PIN: ${pin}</div></td>` : ""}
               ${cols.customer ? `<td class="py-2 px-2 align-top"><div class="font-bold text-white truncate">${escapeHtml(item.nama)}</div><div class="text-[9.5px] text-slate-400">${escapeHtml(item.phone)}</div></td>` : ""}
               ${cols.device ? `<td class="py-2 px-2 align-top text-cyan-200 font-semibold">${escapeHtml(item.merk)}</td>` : ""}
               ${cols.issue ? `<td class="py-2 px-2 align-top text-slate-300">${escapeHtml(item.kerusakan)}</td>` : ""}
@@ -6137,7 +6308,7 @@
                 <div class="flex items-center justify-between gap-1 flex-wrap">
                   <div class="flex items-center gap-1 flex-wrap min-w-0">
                     ${cols.nota ? `
-                      <span class="px-1.5 py-0.5 rounded-md border border-cyan-400/75 bg-cyan-500/10 font-orbitron font-extrabold text-[10px] text-neon-blue tracking-wider">${escapeHtml(item.nota)}</span>
+                      <button type="button" onclick="openNotaPreviewModal('${escapeHtml(item.nota)}')" title="Lihat Preview Cek Nota" class="px-1.5 py-0.5 rounded-md border border-cyan-400/75 bg-cyan-500/10 hover:bg-cyan-500/25 hover:border-cyan-300 font-orbitron font-extrabold text-[10px] text-neon-blue tracking-wider transition cursor-pointer active:scale-95">${escapeHtml(item.nota)}</button>
                       <span class="px-1.5 py-0.5 rounded-md bg-slate-800/95 border border-slate-700/90 text-slate-200 font-mono text-[9.5px] font-bold">PIN: ${pin}</span>
                     ` : ""}
                     ${!isChecking && !isCancelled ? `
@@ -6828,53 +6999,76 @@
     function generateShareStatusCardPng(item) {
       const cfg = { ...DEFAULT_SHARE_IMAGE_CONFIG, ...(appSettings.shareImageConfig || {}) };
       const canvas = document.createElement("canvas");
-      canvas.width = 760;
-      canvas.height = 1040;
+      const W = 760;
       const ctx = canvas.getContext("2d");
 
       const palettes = {
         cyber: {
-          bg1: "#040b14",
-          bg2: "#081426",
-          card: "#071324",
-          boxBg: "#0a192e",
+          bg1: "#030812",
+          bg2: "#071426",
+          card: "#061120",
+          panel: "#09182b",
+          panelAlt: "#0c2038",
           accent: "#00f3ff",
-          text: "#ffffff",
+          accentSoft: "rgba(0, 243, 255, 0.14)",
+          accentGlow: "rgba(0, 243, 255, 0.22)",
+          text: "#f8fafc",
           muted: "#94a3b8",
-          border: "#183354",
+          label: "#64748b",
+          border: "rgba(56, 189, 248, 0.22)",
+          divider: "rgba(148, 163, 184, 0.14)",
+          grid: "rgba(0, 243, 255, 0.045)",
           isLight: false
         },
         emerald: {
-          bg1: "#04120c",
-          bg2: "#092117",
-          card: "#071a12",
-          boxBg: "#0c291d",
+          bg1: "#020e09",
+          bg2: "#072016",
+          card: "#051710",
+          panel: "#082218",
+          panelAlt: "#0c2d20",
           accent: "#10b981",
-          text: "#ffffff",
+          accentSoft: "rgba(16, 185, 129, 0.14)",
+          accentGlow: "rgba(16, 185, 129, 0.24)",
+          text: "#f8fafc",
           muted: "#a7f3d0",
-          border: "#065f46",
+          label: "#6ee7b7",
+          border: "rgba(16, 185, 129, 0.26)",
+          divider: "rgba(167, 243, 208, 0.14)",
+          grid: "rgba(16, 185, 129, 0.045)",
           isLight: false
         },
         gold: {
-          bg1: "#120d05",
-          bg2: "#21180a",
-          card: "#1a1308",
-          boxBg: "#291e0c",
+          bg1: "#0f0a03",
+          bg2: "#1f1608",
+          card: "#161006",
+          panel: "#20170a",
+          panelAlt: "#2b1f0d",
           accent: "#f59e0b",
-          text: "#ffffff",
+          accentSoft: "rgba(245, 158, 11, 0.14)",
+          accentGlow: "rgba(245, 158, 11, 0.24)",
+          text: "#fffbeb",
           muted: "#fde68a",
-          border: "#78350f",
+          label: "#d97706",
+          border: "rgba(245, 158, 11, 0.28)",
+          divider: "rgba(253, 230, 138, 0.14)",
+          grid: "rgba(245, 158, 11, 0.045)",
           isLight: false
         },
         light: {
-          bg1: "#f1f5f9",
-          bg2: "#e2e8f0",
+          bg1: "#e2e8f0",
+          bg2: "#f1f5f9",
           card: "#ffffff",
-          boxBg: "#f8fafc",
+          panel: "#f8fafc",
+          panelAlt: "#f1f5f9",
           accent: "#0284c7",
+          accentSoft: "rgba(2, 132, 199, 0.10)",
+          accentGlow: "rgba(2, 132, 199, 0.14)",
           text: "#0f172a",
           muted: "#475569",
-          border: "#cbd5e1",
+          label: "#64748b",
+          border: "rgba(15, 23, 42, 0.12)",
+          divider: "rgba(15, 23, 42, 0.09)",
+          grid: "rgba(2, 132, 199, 0.045)",
           isLight: true
         }
       };
@@ -6887,11 +7081,17 @@
           bg1: activeTheme.bg,
           bg2: activeTheme.cardAlt,
           card: activeTheme.card,
-          boxBg: isLight ? "#f8fafc" : "#0a192e",
+          panel: isLight ? "#f8fafc" : "rgba(255,255,255,0.035)",
+          panelAlt: isLight ? "#f1f5f9" : "rgba(255,255,255,0.06)",
           accent: activeTheme.accent,
-          text: isLight ? "#0f172a" : "#ffffff",
+          accentSoft: isLight ? "rgba(2,132,199,0.10)" : "rgba(0,243,255,0.13)",
+          accentGlow: isLight ? "rgba(2,132,199,0.14)" : "rgba(0,243,255,0.20)",
+          text: isLight ? "#0f172a" : "#f8fafc",
           muted: isLight ? "#475569" : "#94a3b8",
+          label: isLight ? "#64748b" : "#94a3b8",
           border: activeTheme.border,
+          divider: isLight ? "rgba(15,23,42,0.10)" : "rgba(255,255,255,0.10)",
+          grid: isLight ? "rgba(15,23,42,0.04)" : "rgba(255,255,255,0.03)",
           isLight
         };
       }
@@ -6902,121 +7102,275 @@
       const warrantyExpiry = calculateWarrantyExpiryDate(item);
       const garansiRaw = item.garansi || "Tidak ada";
       const garansiText = warrantyExpiry ? `${garansiRaw} (s/d ${warrantyExpiry})` : garansiRaw;
+      const statusLabel = item.status || "Menunggu Pengecekan";
 
-      // Latar luar kartu
-      const bgGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      bgGrad.addColorStop(0, pal.bg1);
-      bgGrad.addColorStop(1, pal.bg2);
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Bingkai ganda luar halus & bingkai neon utama
+      // Hitung tinggi dinamis kartu agar selalu proporsional
       const outerX = 28;
-      const outerY = 26;
-      const outerW = canvas.width - 56;
-      const outerH = canvas.height - 52;
+      const outerY = 28;
+      const outerW = W - 56;
+      const padX = outerX + 30;
+      const innerW = outerW - 60;
 
-      ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(outerX - 10, outerY - 10, outerW + 20, outerH + 20, 34);
-      ctx.stroke();
+      const headerH = cfg.showHeader ? 98 : 16;
+      const heroNotaH = 92;
+      const stepperH = 122;
+      const row1H = 78;
+      const row2H = cfg.showDates ? 66 : 0;
+      const row3H = 90;
+      const row4H = cfg.showNotes ? 62 : 0;
+      const detailH = row1H + row2H + row3H + row4H;
+      const warrantyH = cfg.showWarranty ? 74 : 0;
+      const perfH = (cfg.showCost || cfg.showPayment) ? 44 : 18;
+      const costH = (cfg.showCost || cfg.showPayment) ? 106 : 0;
+      const footerH = 60;
 
+      let totalInnerH = 26 + headerH + 18 + heroNotaH + 20 + stepperH + 20 + detailH;
+      if (warrantyH) totalInnerH += 16 + warrantyH;
+      totalInnerH += perfH;
+      if (costH) totalInnerH += costH + 22;
+      totalInnerH += footerH;
+
+      const H = Math.max(760, outerY * 2 + totalInnerH);
+      const outerH = H - outerY * 2;
+      canvas.width = W;
+      canvas.height = H;
+
+      // Helper potong teks sesuai lebar maksimal
+      function fitText(text, maxW) {
+        const str = String(text || "-");
+        if (ctx.measureText(str).width <= maxW) return str;
+        let s = str;
+        while (s.length > 1 && ctx.measureText(s + "…").width > maxW) {
+          s = s.slice(0, -1);
+        }
+        return s + "…";
+      }
+
+      // 1. Latar Luar Gradient + Blueprint Grid Halus
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, pal.bg1);
+      bgGrad.addColorStop(0.55, pal.bg2);
+      bgGrad.addColorStop(1, pal.bg1);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < W; gx += 32) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 32) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(W, gy);
+        ctx.stroke();
+      }
+
+      // Radial glow di atas tengah
+      const topGlow = ctx.createRadialGradient(W / 2, outerY + 60, 20, W / 2, outerY + 60, 340);
+      topGlow.addColorStop(0, pal.accentGlow);
+      topGlow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, W, 420);
+
+      // 2. Bingkai Kartu Ticket Utama
+      ctx.save();
+      ctx.shadowColor = pal.isLight ? "rgba(15,23,42,0.12)" : "rgba(0,0,0,0.55)";
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 12;
       ctx.fillStyle = pal.card;
-      ctx.strokeStyle = pal.accent;
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.roundRect(outerX, outerY, outerW, outerH, 28);
       ctx.fill();
       ctx.stroke();
+      ctx.restore();
 
-      let curY = outerY + 46;
-      const padX = outerX + 26;
-      const innerW = outerW - 52;
+      // Clip interior agar garis laser atas & footer mengikuti sudut
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(outerX, outerY, outerW, outerH, 28);
+      ctx.clip();
 
-      // 1. Header Judul & Subjudul
+      // Garis laser aksen di tepi atas kartu
+      const laserGrad = ctx.createLinearGradient(outerX, 0, outerX + outerW, 0);
+      laserGrad.addColorStop(0, "rgba(0,0,0,0)");
+      laserGrad.addColorStop(0.5, pal.accent);
+      laserGrad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = laserGrad;
+      ctx.fillRect(outerX, outerY, outerW, 4);
+
+      // Footer strip paling bawah
+      const footerY = outerY + outerH - footerH;
+      ctx.fillStyle = pal.panelAlt;
+      ctx.fillRect(outerX, footerY, outerW, footerH);
+      ctx.strokeStyle = pal.divider;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(outerX, footerY);
+      ctx.lineTo(outerX + outerW, footerY);
+      ctx.stroke();
+
+      ctx.restore();
+
+      // 4 Siku HUD Corner Brackets
+      const brLen = 22;
+      const brOff = -6;
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      [
+        [outerX - brOff, outerY - brOff, 1, 1],
+        [outerX + outerW + brOff, outerY - brOff, -1, 1],
+        [outerX - brOff, outerY + outerH + brOff, 1, -1],
+        [outerX + outerW + brOff, outerY + outerH + brOff, -1, -1]
+      ].forEach(([bx, by, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(bx + dx * brLen, by);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx, by + dy * brLen);
+        ctx.stroke();
+      });
+
+      let curY = outerY + 26;
+
+      // 3. Header Brand
       if (cfg.showHeader) {
         ctx.textAlign = "center";
         ctx.fillStyle = pal.text;
-        ctx.font = "800 30px Arial, sans-serif";
-        ctx.fillText(cfg.headerTitle || "ROVCELL SMARTPHONE", canvas.width / 2, curY);
+        ctx.font = "900 31px Arial, sans-serif";
+        ctx.fillText(fitText(cfg.headerTitle || "ROVCELL SMARTPHONE", innerW), W / 2, curY + 34);
 
-        curY += 28;
         ctx.fillStyle = pal.accent;
-        ctx.font = "800 14px Arial, sans-serif";
-        ctx.fillText(cfg.subHeader || "SMARTPHONE SERVICE CENTER • KOTA BLITAR", canvas.width / 2, curY);
+        ctx.font = "800 12.5px Arial, sans-serif";
+        const subText = String(cfg.subHeader || "SMARTPHONE SERVICE CENTER • KOTA BLITAR").toUpperCase();
+        ctx.fillText(fitText(subText, innerW), W / 2, curY + 58);
 
-        curY += 28;
+        // Garis pembatas elegan dengan berlian kecil di tengah
+        const divY = curY + 80;
+        const leftG = ctx.createLinearGradient(padX, divY, W / 2 - 14, divY);
+        leftG.addColorStop(0, "rgba(0,0,0,0)");
+        leftG.addColorStop(1, pal.border);
+        ctx.strokeStyle = leftG;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, divY);
+        ctx.lineTo(W / 2 - 14, divY);
+        ctx.stroke();
+
+        const rightG = ctx.createLinearGradient(W / 2 + 14, divY, padX + innerW, divY);
+        rightG.addColorStop(0, pal.border);
+        rightG.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.strokeStyle = rightG;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 + 14, divY);
+        ctx.lineTo(padX + innerW, divY);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.accent;
+        ctx.save();
+        ctx.translate(W / 2, divY);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-3.5, -3.5, 7, 7);
+        ctx.restore();
       }
+      curY += headerH + 18;
 
-      // 2. Baris Pill Nomor Nota (Kiri) & Status Pill (Kanan)
-      const pillH = 44;
-      const leftPillW = 240;
-      ctx.fillStyle = pal.isLight ? "#e0f2fe" : "#040c18";
-      ctx.strokeStyle = pal.accent;
-      ctx.lineWidth = 2;
+      // 4. Hero Bar: No. Nota (Kiri) & Status Pill (Kanan)
+      ctx.fillStyle = pal.panel;
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.roundRect(padX, curY, leftPillW, pillH, 22);
+      ctx.roundRect(padX, curY, innerW, heroNotaH, 20);
       ctx.fill();
       ctx.stroke();
 
-      ctx.textAlign = "center";
+      // Aksen garis vertikal kiri di hero nota
       ctx.fillStyle = pal.accent;
-      ctx.font = "800 20px Arial, sans-serif";
-      ctx.fillText(item.nota || "ROV-0000", padX + leftPillW / 2, curY + 29);
+      ctx.beginPath();
+      ctx.roundRect(padX, curY + 18, 4, heroNotaH - 36, 2);
+      ctx.fill();
 
-      // Pill Status di kanan
-      const statusLabel = item.status || "Menunggu Pengecekan";
-      ctx.font = "700 17px Arial, sans-serif";
-      const rightPillW = Math.min(310, Math.max(220, ctx.measureText(statusLabel).width + 56));
-      const rightPillX = padX + innerW - rightPillW;
+      ctx.textAlign = "left";
+      ctx.fillStyle = pal.label;
+      ctx.font = "800 11px Arial, sans-serif";
+      ctx.fillText("NOMOR NOTA", padX + 22, curY + 30);
 
-      let statusFill = pal.isLight ? "#e0e7ff" : "#181836";
-      let statusStroke = pal.isLight ? "#6366f1" : "#4c468f";
-      let statusTextCol = pal.isLight ? "#312e81" : "#e2e8f0";
+      ctx.fillStyle = pal.accent;
+      ctx.font = "900 30px Arial, sans-serif";
+      ctx.fillText(item.nota || "ROV-0000", padX + 22, curY + 67);
+
+      // Pill Status di kanan dengan titik indikator
+      let sFill = pal.accentSoft;
+      let sStroke = pal.accent;
+      let sText = pal.isLight ? "#0369a1" : "#67e8f9";
+      let sDot = pal.accent;
 
       if (isCancelled) {
-        statusFill = "#3b0d18";
-        statusStroke = "#f43f5e";
-        statusTextCol = "#fda4af";
+        sFill = "rgba(244, 63, 94, 0.16)";
+        sStroke = "#f43f5e";
+        sText = "#fda4af";
+        sDot = "#f43f5e";
       } else if (statusLabel === "Selesai") {
-        statusFill = "#063729";
-        statusStroke = "#10b981";
-        statusTextCol = "#6ee7b7";
+        sFill = "rgba(16, 185, 129, 0.16)";
+        sStroke = "#10b981";
+        sText = pal.isLight ? "#047857" : "#6ee7b7";
+        sDot = "#10b981";
       } else if (statusLabel === "Diambil") {
-        statusFill = "#1e1b4b";
-        statusStroke = "#6366f1";
-        statusTextCol = "#e0e7ff";
+        sFill = "rgba(139, 92, 246, 0.16)";
+        sStroke = "#8b5cf6";
+        sText = pal.isLight ? "#6d28d9" : "#ddd6fe";
+        sDot = "#a78bfa";
+      } else if (statusLabel === "Menunggu Sparepart" || statusLabel === "Menunggu Pengecekan") {
+        sFill = "rgba(245, 158, 11, 0.16)";
+        sStroke = "#f59e0b";
+        sText = pal.isLight ? "#b45309" : "#fde68a";
+        sDot = "#f59e0b";
       }
 
-      ctx.fillStyle = statusFill;
-      ctx.strokeStyle = statusStroke;
-      ctx.lineWidth = 2;
+      ctx.font = "800 15px Arial, sans-serif";
+      const sPillW = Math.min(285, Math.max(150, ctx.measureText(statusLabel).width + 54));
+      const sPillH = 42;
+      const sPillX = padX + innerW - sPillW - 18;
+      const sPillY = curY + (heroNotaH - sPillH) / 2;
+
+      ctx.fillStyle = sFill;
+      ctx.strokeStyle = sStroke;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.roundRect(rightPillX, curY, rightPillW, pillH, 22);
+      ctx.roundRect(sPillX, sPillY, sPillW, sPillH, 21);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = statusTextCol;
-      ctx.fillText(statusLabel, rightPillX + rightPillW / 2, curY + 28);
-
-      curY += pillH + 22;
-
-      // 3. Kotak Stepper 4 Tahap
-      const stepBoxH = 128;
-      ctx.fillStyle = pal.boxBg;
-      ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 1.5;
+      ctx.fillStyle = sDot;
       ctx.beginPath();
-      ctx.roundRect(padX, curY, innerW, stepBoxH, 20);
+      ctx.arc(sPillX + 19, sPillY + sPillH / 2, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = sText;
+      ctx.fillText(fitText(statusLabel, sPillW - 40), sPillX + 32, sPillY + 26.5);
+
+      curY += heroNotaH + 20;
+
+      // 5. Stepper 4 Tahap Modern
+      ctx.fillStyle = pal.panel;
+      ctx.strokeStyle = pal.divider;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(padX, curY, innerW, stepperH, 20);
       ctx.fill();
       ctx.stroke();
 
       if (isCancelled) {
         ctx.textAlign = "center";
         ctx.fillStyle = "#fda4af";
-        ctx.font = "800 20px Arial, sans-serif";
-        ctx.fillText(statusLabel.toUpperCase(), canvas.width / 2, curY + 70);
+        ctx.font = "900 19px Arial, sans-serif";
+        ctx.fillText(statusLabel.toUpperCase(), W / 2, curY + stepperH / 2 + 7);
       } else {
         const steps = ["Pengecekan", "Perbaikan", "Selesai", "Diambil"];
         let activeIdx = 0;
@@ -7024,24 +7378,25 @@
         else if (statusLabel === "Selesai") activeIdx = 2;
         else if (statusLabel === "Diambil") activeIdx = 3;
 
-        const circleY = curY + 46;
-        const stepXs = steps.map((_, idx) => padX + (innerW / 8) + idx * (innerW / 4));
+        const cY = curY + 46;
+        const stepXs = steps.map((_, idx) => padX + innerW / 8 + idx * (innerW / 4));
 
-        // Garis dasar stepper
-        ctx.strokeStyle = pal.isLight ? "#cbd5e1" : "#1e293b";
+        // Jalur dasar
+        ctx.strokeStyle = pal.isLight ? "#cbd5e1" : "rgba(148, 163, 184, 0.22)";
         ctx.lineWidth = 4;
+        ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(stepXs[0], circleY);
-        ctx.lineTo(stepXs[3], circleY);
+        ctx.moveTo(stepXs[0], cY);
+        ctx.lineTo(stepXs[3], cY);
         ctx.stroke();
 
-        // Garis progres aktif
+        // Jalur progres aktif
         if (activeIdx > 0) {
           ctx.strokeStyle = pal.accent;
           ctx.lineWidth = 4;
           ctx.beginPath();
-          ctx.moveTo(stepXs[0], circleY);
-          ctx.lineTo(stepXs[activeIdx], circleY);
+          ctx.moveTo(stepXs[0], cY);
+          ctx.lineTo(stepXs[activeIdx], cY);
           ctx.stroke();
         }
 
@@ -7051,261 +7406,283 @@
           const isCurrent = idx === activeIdx;
 
           if (isCurrent) {
-            ctx.strokeStyle = pal.accent;
-            ctx.lineWidth = 2.5;
+            ctx.fillStyle = pal.accentSoft;
             ctx.beginPath();
-            ctx.arc(cx, circleY, 27, 0, Math.PI * 2);
+            ctx.arc(cx, cY, 27, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = pal.accent;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cY, 27, 0, Math.PI * 2);
             ctx.stroke();
           }
 
           ctx.fillStyle = done ? pal.accent : (pal.isLight ? "#e2e8f0" : "#0f172a");
-          ctx.strokeStyle = done ? pal.accent : pal.border;
+          ctx.strokeStyle = done ? pal.accent : (pal.isLight ? "#94a3b8" : "#334155");
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(cx, circleY, 20, 0, Math.PI * 2);
+          ctx.arc(cx, cY, 18.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
 
           if (done) {
-            // Gambar tanda centang putih/gelap tajam
-            ctx.strokeStyle = pal.isLight ? "#ffffff" : "#04101c";
-            ctx.lineWidth = 3.2;
+            ctx.strokeStyle = pal.isLight ? "#ffffff" : "#03101c";
+            ctx.lineWidth = 3;
             ctx.lineCap = "round";
             ctx.lineJoin = "round";
             ctx.beginPath();
-            ctx.moveTo(cx - 7, circleY + 1);
-            ctx.lineTo(cx - 2, circleY + 6);
-            ctx.lineTo(cx + 8, circleY - 6);
+            ctx.moveTo(cx - 6.5, cY + 1);
+            ctx.lineTo(cx - 1.5, cY + 6);
+            ctx.lineTo(cx + 7.5, cY - 5.5);
             ctx.stroke();
+          } else {
+            ctx.fillStyle = pal.isLight ? "#64748b" : "#475569";
+            ctx.beginPath();
+            ctx.arc(cx, cY, 4, 0, Math.PI * 2);
+            ctx.fill();
           }
 
           ctx.textAlign = "center";
-          ctx.fillStyle = done ? pal.text : pal.muted;
-          ctx.font = isCurrent ? "800 15px Arial, sans-serif" : "600 15px Arial, sans-serif";
-          ctx.fillText(stLabel, cx, curY + 102);
+          ctx.fillStyle = isCurrent ? pal.accent : (done ? pal.text : pal.muted);
+          ctx.font = isCurrent ? "800 14px Arial, sans-serif" : "600 13.5px Arial, sans-serif";
+          ctx.fillText(stLabel, cx, curY + 98);
         });
       }
 
-      curY += stepBoxH + 22;
+      curY += stepperH + 20;
 
-      // 4. Kotak Rincian Data Pelanggan, Tanggal, Unit, Kerusakan & Ket
-      const row1H = 82;
-      const row2H = cfg.showDates ? 64 : 0;
-      const row3H = (true || cfg.showIssue) ? 94 : 0;
-      const row4H = cfg.showNotes ? 62 : 0;
-      const detailBoxH = row1H + row2H + row3H + row4H;
-
-      ctx.fillStyle = pal.boxBg;
-      ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 1.5;
+      // 6. Grid Detail Ticket (Bersih dengan Hairline Divider)
+      ctx.fillStyle = pal.panel;
+      ctx.strokeStyle = pal.divider;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.roundRect(padX, curY, innerW, detailBoxH, 20);
+      ctx.roundRect(padX, curY, innerW, detailH, 20);
       ctx.fill();
       ctx.stroke();
 
       let rY = curY;
-      // Baris 1: NAMA PELANGGAN
+
+      // Baris 1: Pelanggan
       ctx.textAlign = "left";
       ctx.fillStyle = pal.accent;
-      ctx.font = "800 13px Arial, sans-serif";
-      ctx.fillText("NAMA PELANGGAN", padX + 22, rY + 28);
+      ctx.font = "800 11px Arial, sans-serif";
+      ctx.fillText("PELANGGAN", padX + 22, rY + 28);
 
       ctx.fillStyle = pal.text;
-      ctx.font = "800 21px Arial, sans-serif";
-      const namaStr = String(item.nama || "-");
-      ctx.fillText(namaStr.length > 38 ? namaStr.slice(0, 37) + "…" : namaStr, padX + 22, rY + 60);
+      ctx.font = "800 22px Arial, sans-serif";
+      ctx.fillText(fitText(item.nama || "-", innerW - 44), padX + 22, rY + 58);
       rY += row1H;
 
-      // Baris 2: Masuk & Keluar
+      // Baris 2: Tanggal Masuk & Keluar
       if (cfg.showDates) {
-        ctx.strokeStyle = pal.border;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = pal.divider;
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(padX, rY);
-        ctx.lineTo(padX + innerW, rY);
-        ctx.moveTo(padX + innerW / 2, rY);
-        ctx.lineTo(padX + innerW / 2, rY + row2H);
+        ctx.moveTo(padX + 16, rY);
+        ctx.lineTo(padX + innerW - 16, rY);
+        ctx.moveTo(padX + innerW / 2, rY + 10);
+        ctx.lineTo(padX + innerW / 2, rY + row2H - 10);
         ctx.stroke();
 
-        ctx.textAlign = "left";
-        ctx.font = "600 15px Arial, sans-serif";
-        ctx.fillStyle = pal.muted;
-        ctx.fillText("Masuk: ", padX + 22, rY + 38);
-        const masukLabelW = ctx.measureText("Masuk: ").width;
+        ctx.fillStyle = pal.label;
+        ctx.font = "700 11px Arial, sans-serif";
+        ctx.fillText("TGL MASUK", padX + 22, rY + 25);
         ctx.fillStyle = pal.text;
         ctx.font = "800 16px Arial, sans-serif";
-        ctx.fillText(formatDateDDMMYYYY(item.date), padX + 22 + masukLabelW, rY + 38);
+        ctx.fillText(formatDateDDMMYYYY(item.date), padX + 22, rY + 49);
 
-        ctx.font = "600 15px Arial, sans-serif";
-        ctx.fillStyle = pal.muted;
-        ctx.fillText("Keluar: ", padX + innerW / 2 + 22, rY + 38);
-        const keluarLabelW = ctx.measureText("Keluar: ").width;
+        ctx.fillStyle = pal.label;
+        ctx.font = "700 11px Arial, sans-serif";
+        ctx.fillText("TGL KELUAR", padX + innerW / 2 + 22, rY + 25);
         ctx.fillStyle = pal.text;
         ctx.font = "800 16px Arial, sans-serif";
-        ctx.fillText(item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-", padX + innerW / 2 + 22 + keluarLabelW, rY + 38);
+        ctx.fillText(item.keluarDate ? formatDateDDMMYYYY(item.keluarDate) : "-", padX + innerW / 2 + 22, rY + 49);
 
         rY += row2H;
       }
 
       // Baris 3: Unit HP & Kerusakan
-      ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = pal.divider;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(padX, rY);
-      ctx.lineTo(padX + innerW, rY);
-      ctx.moveTo(padX + innerW / 2, rY);
-      ctx.lineTo(padX + innerW / 2, rY + row3H);
+      ctx.moveTo(padX + 16, rY);
+      ctx.lineTo(padX + innerW - 16, rY);
+      if (cfg.showIssue) {
+        ctx.moveTo(padX + innerW / 2, rY + 12);
+        ctx.lineTo(padX + innerW / 2, rY + row3H - 12);
+      }
       ctx.stroke();
 
-      ctx.textAlign = "left";
-      ctx.fillStyle = pal.muted;
-      ctx.font = "600 14px Arial, sans-serif";
-      ctx.fillText("Unit HP", padX + 22, rY + 32);
+      ctx.fillStyle = pal.label;
+      ctx.font = "700 11px Arial, sans-serif";
+      ctx.fillText("UNIT SMARTPHONE", padX + 22, rY + 28);
       ctx.fillStyle = pal.text;
       ctx.font = "800 19px Arial, sans-serif";
-      const merkStr = String(item.merk || "-");
-      ctx.fillText(merkStr.length > 22 ? merkStr.slice(0, 21) + "…" : merkStr, padX + 22, rY + 66);
+      ctx.fillText(fitText(item.merk || "-", cfg.showIssue ? innerW / 2 - 36 : innerW - 44), padX + 22, rY + 60);
 
       if (cfg.showIssue) {
-        ctx.fillStyle = pal.muted;
-        ctx.font = "600 14px Arial, sans-serif";
-        ctx.fillText("Kerusakan", padX + innerW / 2 + 22, rY + 32);
+        ctx.fillStyle = pal.label;
+        ctx.font = "700 11px Arial, sans-serif";
+        ctx.fillText("KERUSAKAN", padX + innerW / 2 + 22, rY + 28);
         ctx.fillStyle = pal.text;
         ctx.font = "800 19px Arial, sans-serif";
-        const issueStr = String(item.kerusakan || "-");
-        ctx.fillText(issueStr.length > 22 ? issueStr.slice(0, 21) + "…" : issueStr, padX + innerW / 2 + 22, rY + 66);
+        ctx.fillText(fitText(item.kerusakan || "-", innerW / 2 - 36), padX + innerW / 2 + 22, rY + 60);
       }
       rY += row3H;
 
-      // Baris 4: Ket
+      // Baris 4: Catatan / Keterangan
       if (cfg.showNotes) {
+        ctx.strokeStyle = pal.divider;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX + 16, rY);
+        ctx.lineTo(padX + innerW - 16, rY);
+        ctx.stroke();
+
+        ctx.fillStyle = pal.label;
+        ctx.font = "700 11px Arial, sans-serif";
+        ctx.fillText("CATATAN", padX + 22, rY + 24);
+        ctx.fillStyle = pal.text;
+        ctx.font = "700 15.5px Arial, sans-serif";
+        ctx.fillText(fitText(item.keterangan || "-", innerW - 44), padX + 22, rY + 47);
+      }
+
+      curY += detailH;
+
+      // 7. Garansi Strip
+      if (cfg.showWarranty) {
+        curY += 16;
+        ctx.fillStyle = pal.accentSoft;
         ctx.strokeStyle = pal.border;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
-        ctx.moveTo(padX, rY);
-        ctx.lineTo(padX + innerW, rY);
+        ctx.roundRect(padX, curY, innerW, warrantyH, 16);
+        ctx.fill();
         ctx.stroke();
 
         ctx.textAlign = "left";
-        ctx.font = "600 15px Arial, sans-serif";
-        ctx.fillStyle = pal.muted;
-        ctx.fillText("Ket: ", padX + 22, rY + 37);
-        const ketLabelW = ctx.measureText("Ket: ").width;
+        ctx.fillStyle = pal.accent;
+        ctx.font = "800 11px Arial, sans-serif";
+        ctx.fillText("INFORMASI GARANSI", padX + 22, curY + 27);
 
         ctx.fillStyle = pal.text;
-        ctx.font = "800 16px Arial, sans-serif";
-        const ketVal = String(item.keterangan || "-");
-        ctx.fillText(ketVal.length > 44 ? ketVal.slice(0, 43) + "…" : ketVal, padX + 22 + ketLabelW, rY + 37);
+        ctx.font = "800 18px Arial, sans-serif";
+        ctx.fillText(fitText(garansiText, innerW - 44), padX + 22, curY + 54);
+        curY += warrantyH;
       }
 
-      curY += detailBoxH + 22;
+      // 8. Perforation Tear Line (Kesan Digital Ticket)
+      if (cfg.showCost || cfg.showPayment) {
+        const tearY = curY + perfH / 2;
+        ctx.save();
+        ctx.strokeStyle = pal.divider;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([7, 7]);
+        ctx.beginPath();
+        ctx.moveTo(outerX + 24, tearY);
+        ctx.lineTo(outerX + outerW - 24, tearY);
+        ctx.stroke();
+        ctx.restore();
 
-      // 5. Kotak Informasi Garansi
-      if (cfg.showWarranty) {
-        const garansiBoxH = 84;
-        ctx.fillStyle = pal.boxBg;
+        // Lekukan setengah lingkaran kiri & kanan
+        ctx.fillStyle = pal.bg1;
+        ctx.beginPath();
+        ctx.arc(outerX, tearY, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(outerX + outerW, tearY, 13, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.strokeStyle = pal.border;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.roundRect(padX, curY, innerW, garansiBoxH, 18);
-        ctx.fill();
+        ctx.arc(outerX, tearY, 13, -Math.PI / 2, Math.PI / 2);
         ctx.stroke();
-
-        ctx.textAlign = "left";
-        ctx.fillStyle = pal.muted;
-        ctx.font = "600 14px Arial, sans-serif";
-        ctx.fillText("Informasi Garansi", padX + 22, curY + 31);
-
-        ctx.fillStyle = pal.text;
-        ctx.font = "800 19px Arial, sans-serif";
-        ctx.fillText(garansiText, padX + 22, curY + 63);
-
-        curY += garansiBoxH + 22;
-      }
-
-      // 6. Kotak Total Biaya & Badge Sudah Lunas / Belum Lunas
-      if (cfg.showCost || cfg.showPayment) {
-        const costBoxH = 122;
-        ctx.fillStyle = pal.boxBg;
-        ctx.strokeStyle = pal.accent;
-        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(padX, curY, innerW, costBoxH, 22);
+        ctx.arc(outerX + outerW, tearY, 13, Math.PI / 2, (Math.PI * 3) / 2);
+        ctx.stroke();
+
+        curY += perfH;
+
+        // 9. Kotak Total Biaya & Status Pembayaran
+        ctx.fillStyle = pal.panelAlt;
+        ctx.strokeStyle = pal.accent;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(padX, curY, innerW, costH, 20);
         ctx.fill();
         ctx.stroke();
 
-        ctx.textAlign = "left";
-        ctx.fillStyle = pal.muted;
-        ctx.font = "600 15px Arial, sans-serif";
-        ctx.fillText("Total Biaya", padX + 24, curY + 34);
+        if (cfg.showCost) {
+          ctx.textAlign = "left";
+          ctx.fillStyle = pal.label;
+          ctx.font = "800 11.5px Arial, sans-serif";
+          ctx.fillText("TOTAL BIAYA SERVICE", padX + 24, curY + 34);
+
+          ctx.fillStyle = pal.accent;
+          ctx.font = "900 32px Arial, sans-serif";
+          ctx.fillText(biayaStr, padX + 24, curY + 76);
+        }
 
         if (cfg.showPayment) {
-          const badgeW = 196;
-          const badgeH = 44;
-          const badgeX = padX + 24;
-          const badgeY = curY + 54;
-
-          let payFill = "#063b29";
+          let payFill = "rgba(16, 185, 129, 0.16)";
           let payStroke = "#10b981";
-          let payText = "#34d399";
-          let payLabel = "Sudah Lunas";
+          let payText = pal.isLight ? "#047857" : "#6ee7b7";
+          let payDot = "#10b981";
+          let payLabel = "SUDAH LUNAS";
 
           if (isChecking) {
-            payFill = "#3b2a06";
+            payFill = "rgba(245, 158, 11, 0.16)";
             payStroke = "#f59e0b";
-            payText = "#fbbf24";
-            payLabel = "Menunggu Cek";
+            payText = pal.isLight ? "#b45309" : "#fde68a";
+            payDot = "#f59e0b";
+            payLabel = "MENUNGGU CEK";
           } else if (isCancelled) {
-            payFill = "#3b0d18";
+            payFill = "rgba(244, 63, 94, 0.16)";
             payStroke = "#f43f5e";
             payText = "#fda4af";
-            payLabel = "Dibatalkan";
+            payDot = "#f43f5e";
+            payLabel = "DIBATALKAN";
           } else if (!item.isPaid) {
-            payFill = "#3b0d18";
+            payFill = "rgba(244, 63, 94, 0.16)";
             payStroke = "#f43f5e";
             payText = "#fda4af";
-            payLabel = "Belum Lunas";
+            payDot = "#f43f5e";
+            payLabel = "BELUM LUNAS";
           }
+
+          ctx.font = "900 14px Arial, sans-serif";
+          const bW = Math.max(166, ctx.measureText(payLabel).width + 48);
+          const bH = 44;
+          const bX = cfg.showCost ? (padX + innerW - bW - 22) : (padX + (innerW - bW) / 2);
+          const bY = curY + (costH - bH) / 2;
 
           ctx.fillStyle = payFill;
           ctx.strokeStyle = payStroke;
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 14);
+          ctx.roundRect(bX, bY, bW, bH, 22);
           ctx.fill();
           ctx.stroke();
 
-          ctx.textAlign = "center";
+          ctx.fillStyle = payDot;
+          ctx.beginPath();
+          ctx.arc(bX + 19, bY + bH / 2, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.textAlign = "left";
           ctx.fillStyle = payText;
-          ctx.font = "800 17px Arial, sans-serif";
-          ctx.fillText(payLabel, badgeX + badgeW / 2, badgeY + 28);
+          ctx.fillText(payLabel, bX + 31, bY + 27);
         }
-
-        if (cfg.showCost) {
-          ctx.textAlign = "right";
-          ctx.fillStyle = pal.text;
-          ctx.font = "900 32px Arial, sans-serif";
-          ctx.fillText(biayaStr, padX + innerW - 24, curY + 86);
-        }
-
-        curY += costBoxH + 22;
       }
 
-      // 7. Kotak Footer Pelacakan Online
-      const footerBoxH = 54;
-      const footerY = outerY + outerH - footerBoxH - 22;
-      ctx.fillStyle = pal.boxBg;
-      ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.roundRect(padX, footerY, innerW, footerBoxH, 16);
-      ctx.fill();
-      ctx.stroke();
-
+      // 10. Teks Footer Tracking Online
       ctx.textAlign = "center";
-      ctx.fillStyle = pal.text;
-      ctx.font = "700 15px Arial, sans-serif";
-      ctx.fillText(cfg.footerText || "Lacak Online: https://rovcell.com  •  WA: 0889-0889-0176", canvas.width / 2, footerY + 32);
+      ctx.fillStyle = pal.muted;
+      ctx.font = "700 14px Arial, sans-serif";
+      const footerTxt = cfg.footerText || "Lacak Online: https://rovcell.com  •  WA: 0889-0889-0176";
+      ctx.fillText(fitText(footerTxt, innerW), W / 2, footerY + 35);
 
       return canvas.toDataURL("image/png");
     }
@@ -7421,7 +7798,8 @@
       const commonStyle = `font-family:${cfg.fontFamily};font-size:${effectiveFontPx}px;line-height:${cfg.lineHeightCss};font-weight:${cfg.fontWeightCss};color:#000000;background:#ffffff;${boxBorder}`;
 
       const docTitle = mode === "receipt" ? cfg.receiptDocTitle : cfg.fullDocTitle;
-      const trackingText = cfg.receiptTrackingLabel || "Cek Proses Online: rovcell.com";
+      const rawTrackingText = cfg.receiptTrackingLabel || "Cek Proses Online: rovcell.com";
+      const trackingText = mode === "receipt" ? rawTrackingText : rawTrackingText.replace(/cek\s+proses\s+online/gi, "Cek Nota Online");
       const showPinCol = mode === "receipt" ? cfg.receiptShowPin : cfg.showPin;
       const showTrackRow = mode === "receipt" ? cfg.receiptShowTrackingUrl : (cfg.showTrackingUrl !== false);
       const showDocBadge = mode === "receipt" ? (cfg.receiptShowDocBadge !== false) : (cfg.showDocBadge !== false);
@@ -7986,17 +8364,7 @@
       window.open(`https://wa.me/6288908890176?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
-    function renderCustomerSearchResult(item) {
-      const container = document.getElementById("searchResultContainer");
-      if (!container) return;
-
-      document.getElementById("homeSearchHeader")?.classList.add("hidden");
-      document.getElementById("homeSearchCard")?.classList.add("hidden");
-      document.getElementById("homeQuickActionsRow")?.classList.add("hidden");
-      document.getElementById("homeWaConsultSection")?.classList.add("hidden");
-      document.getElementById("homeFaqSection")?.classList.add("hidden");
-      container.classList.remove("hidden");
-
+    function buildCustomerSearchResultCardHtml(item) {
       const isChecking = isCheckingStatus(item.status);
       const isCancelled = isCancelledStatus(item.status);
       const biayaDisplay = isChecking ? "Menunggu Cek" : formatRupiah(item.biaya);
@@ -8065,24 +8433,7 @@
             ? `<span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-circle-check text-emerald-400 text-[11px]"></i>Lunas</span>`
             : `<span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/45 text-rose-300 text-[11px] font-bold"><i class="fa-solid fa-circle-exclamation text-rose-400 text-[11px]"></i>Belum Lunas</span>`;
 
-      container.innerHTML = `
-        <div class="max-w-md mx-auto w-full space-y-3">
-          <!-- Bar Atas: Tombol Cek Nota Lain & Indikator Live Update -->
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" onclick="returnToSearchForm()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#071526]/90 hover:bg-[#0b2038] border border-cyan-500/40 text-cyan-100 text-xs font-semibold transition cursor-pointer shadow-sm">
-              <i class="fa-solid fa-arrow-left text-neon-blue text-[11px]"></i>
-              <span>Cek Nota Lain</span>
-            </button>
-
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span>Live Update</span>
-            </div>
-          </div>
-
+      return `
           <!-- Bingkai Ganda Luar Neon -->
           <div class="p-2 rounded-[26px] border border-cyan-500/35 bg-[#040c18]/75 shadow-[0_0_28px_rgba(0,243,255,0.12)]">
             <!-- Kartu Utama Dalam -->
@@ -8179,9 +8530,70 @@
               </div>
             </div>
           </div>
+      `;
+    }
+
+    function renderCustomerSearchResult(item) {
+      const container = document.getElementById("searchResultContainer");
+      if (!container) return;
+
+      document.getElementById("homeSearchHeader")?.classList.add("hidden");
+      document.getElementById("homeSearchCard")?.classList.add("hidden");
+      document.getElementById("homeQuickActionsRow")?.classList.add("hidden");
+      document.getElementById("homeWaConsultSection")?.classList.add("hidden");
+      document.getElementById("homeFaqSection")?.classList.add("hidden");
+      container.classList.remove("hidden");
+
+      const cardHtml = buildCustomerSearchResultCardHtml(item);
+      container.innerHTML = `
+        <div class="max-w-md mx-auto w-full space-y-3">
+          <!-- Bar Atas: Tombol Cek Nota Lain & Indikator Live Update -->
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="returnToSearchForm()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#071526]/90 hover:bg-[#0b2038] border border-cyan-500/40 text-cyan-100 text-xs font-semibold transition cursor-pointer shadow-sm">
+              <i class="fa-solid fa-arrow-left text-neon-blue text-[11px]"></i>
+              <span>Cek Nota Lain</span>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span>Live Update</span>
+            </div>
+          </div>
+
+${cardHtml}
         </div>
       `;
     }
+
+    function openNotaPreviewModal(nota) {
+      const item = serviceList.find((s) => s.nota === nota);
+      if (!item) {
+        showCustomAlert("Data nota tidak ditemukan.", "error");
+        return;
+      }
+      const modal = document.getElementById("notaPreviewModal");
+      const body = document.getElementById("notaPreviewModalBody");
+      if (!modal || !body) return;
+      body.innerHTML = buildCustomerSearchResultCardHtml(item);
+      modal.classList.remove("hidden");
+    }
+
+    function closeNotaPreviewModal() {
+      const modal = document.getElementById("notaPreviewModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("notaPreviewModal");
+        if (modal && !modal.classList.contains("hidden")) {
+          closeNotaPreviewModal();
+        }
+      }
+    });
 
     function buildReceiptPrintHtml(item, mode = "full") {
       const cfg = getNormalizedPrintConfig();
@@ -8414,7 +8826,8 @@
         const showKet = cfg.showKeterangan !== false;
         const showPay = cfg.showPayment !== false;
         const layoutModel = cfg.fullLayoutModel || "modern";
-        const trackingText = cfg.receiptTrackingLabel || "Cek Proses Online: rovcell.com";
+        const rawTrackingText = cfg.receiptTrackingLabel || "Cek Proses Online: rovcell.com";
+      const trackingText = mode === "receipt" ? rawTrackingText : rawTrackingText.replace(/cek\s+proses\s+online/gi, "Cek Nota Online");
 
         mCtx.font = rowValFont;
         const valColMaxW = Math.round(innerW * 0.58);
@@ -9149,9 +9562,26 @@
       const hdrWaLabel = document.getElementById("headerWaLabel");
       const hdrMapsLink = document.getElementById("headerMapsLink");
 
-      if (hdrTitle) hdrTitle.innerText = h.headerTitle || DEFAULT_HOME_SETTINGS.headerTitle;
-      if (hdrSub) hdrSub.innerText = h.headerSubtitle || DEFAULT_HOME_SETTINGS.headerSubtitle;
-      if (hdrAddr) hdrAddr.innerText = h.headerAddress || DEFAULT_HOME_SETTINGS.headerAddress;
+      const clampFs = (val, min, max, fb) => {
+        const n = parseInt(val, 10);
+        return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb;
+      };
+      const titleFs = clampFs(h.headerTitleFontSize, 20, 64, DEFAULT_HOME_SETTINGS.headerTitleFontSize || 44);
+      const subFs = clampFs(h.headerSubtitleFontSize, 10, 28, DEFAULT_HOME_SETTINGS.headerSubtitleFontSize || 15);
+      const addrFs = clampFs(h.headerAddressFontSize, 10, 24, DEFAULT_HOME_SETTINGS.headerAddressFontSize || 14);
+
+      if (hdrTitle) {
+        hdrTitle.innerText = h.headerTitle || DEFAULT_HOME_SETTINGS.headerTitle;
+        hdrTitle.style.fontSize = `${titleFs}px`;
+      }
+      if (hdrSub) {
+        hdrSub.innerText = h.headerSubtitle || DEFAULT_HOME_SETTINGS.headerSubtitle;
+        hdrSub.style.fontSize = `${subFs}px`;
+      }
+      if (hdrAddr) {
+        hdrAddr.innerText = h.headerAddress || DEFAULT_HOME_SETTINGS.headerAddress;
+        if (hdrAddr.parentElement) hdrAddr.parentElement.style.fontSize = `${addrFs}px`;
+      }
       if (hdrSocials) hdrSocials.classList.toggle("hidden", !h.showHeaderSocials);
       if (hdrFbLabel) hdrFbLabel.innerText = h.headerFbLabel || DEFAULT_HOME_SETTINGS.headerFbLabel;
       if (hdrFbLink && (h.headerFbUrl || DEFAULT_HOME_SETTINGS.headerFbUrl)) {
@@ -9238,6 +9668,12 @@
       setVal("homeHeaderTitleInput", h.headerTitle || DEFAULT_HOME_SETTINGS.headerTitle);
       setVal("homeHeaderSubtitleInput", h.headerSubtitle || DEFAULT_HOME_SETTINGS.headerSubtitle);
       setVal("homeHeaderAddressInput", h.headerAddress || DEFAULT_HOME_SETTINGS.headerAddress);
+      const tFs = parseInt(h.headerTitleFontSize, 10) || 44;
+      const sFs = parseInt(h.headerSubtitleFontSize, 10) || 15;
+      const aFs = parseInt(h.headerAddressFontSize, 10) || 14;
+      setVal("homeHeaderTitleSizeInput", String(Math.min(64, Math.max(20, tFs))));
+      setVal("homeHeaderSubtitleSizeInput", String(Math.min(28, Math.max(10, sFs))));
+      setVal("homeHeaderAddressSizeInput", String(Math.min(24, Math.max(10, aFs))));
       setVal("homeHeaderFbLabelInput", h.headerFbLabel || DEFAULT_HOME_SETTINGS.headerFbLabel);
       setVal("homeHeaderFbUrlInput", h.headerFbUrl || DEFAULT_HOME_SETTINGS.headerFbUrl);
       setVal("homeHeaderWaLabelInput", h.headerWaLabel || DEFAULT_HOME_SETTINGS.headerWaLabel);
@@ -9270,6 +9706,72 @@
       setVal("homeFaq2AInput", h.faq2A || "");
       setVal("homeFaq3QInput", h.faq3Q || "");
       setVal("homeFaq3AInput", h.faq3A || "");
+      if (typeof updateHomeHeaderPreview === "function") updateHomeHeaderPreview();
+    }
+
+    function updateHomeHeaderPreview() {
+      const getV = (id, fb = "") => (document.getElementById(id)?.value ?? fb).trim();
+      const clamp = (val, min, max, fb) => {
+        const n = parseInt(val, 10);
+        return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb;
+      };
+
+      const title = getV("homeHeaderTitleInput") || DEFAULT_HOME_SETTINGS.headerTitle;
+      const sub = getV("homeHeaderSubtitleInput") || DEFAULT_HOME_SETTINGS.headerSubtitle;
+      const addr = getV("homeHeaderAddressInput") || DEFAULT_HOME_SETTINGS.headerAddress;
+
+      const tFs = clamp(getV("homeHeaderTitleSizeInput", "44"), 20, 64, 44);
+      const sFs = clamp(getV("homeHeaderSubtitleSizeInput", "15"), 10, 28, 15);
+      const aFs = clamp(getV("homeHeaderAddressSizeInput", "14"), 10, 24, 14);
+      const stFs = clamp(getV("homeStatusFontSizeInput", "20"), 12, 36, 20);
+
+      const tVal = document.getElementById("homeHeaderTitleSizeValue");
+      const sVal = document.getElementById("homeHeaderSubtitleSizeValue");
+      const aVal = document.getElementById("homeHeaderAddressSizeValue");
+      if (tVal) tVal.innerText = `${tFs}px`;
+      if (sVal) sVal.innerText = `${sFs}px`;
+      if (aVal) aVal.innerText = `${aFs}px`;
+
+      const pTitle = document.getElementById("previewHeaderTitle");
+      const pSub = document.getElementById("previewHeaderSubtitle");
+      const pAddr = document.getElementById("previewHeaderAddress");
+      const pAddrWrap = document.getElementById("previewHeaderAddressWrap");
+      if (pTitle) { pTitle.innerText = title; pTitle.style.fontSize = `${tFs}px`; }
+      if (pSub) { pSub.innerText = sub; pSub.style.fontSize = `${sFs}px`; }
+      if (pAddr) pAddr.innerText = addr;
+      if (pAddrWrap) pAddrWrap.style.fontSize = `${aFs}px`;
+
+      const pBadge = document.getElementById("previewHoursBadge");
+      const pStatus = document.getElementById("previewHoursStatus");
+      const pTime = document.getElementById("previewHoursTime");
+      if (pBadge && pStatus && pTime) {
+        const mode = getV("homeStoreStatusOverrideSelect", "auto");
+        const openTxt = getV("homeOpenStatusTextInput") || "BUKA";
+        const breakTxt = getV("homeBreakStatusTextInput") || "SEDANG ISTIRAHAT";
+        const holidayTxt = getV("homeHolidayStatusTextInput") || "LIBUR";
+        const closedTxt = getV("homeClosedStatusTextInput") || "TUTUP";
+        const customHours = getV("homeCustomHoursTextInput") || "Senin - Minggu • 10.00 - 20.00";
+        const reopenTxt = getV("homeReopenTextInput");
+
+        pStatus.style.fontSize = `${stFs}px`;
+        if (mode === "holiday") {
+          pBadge.className = "w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl bg-purple-500/[0.08] border-y border-purple-400/35 text-purple-300";
+          pStatus.innerText = holidayTxt;
+          pTime.innerText = reopenTxt || customHours;
+        } else if (mode === "break") {
+          pBadge.className = "w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl bg-amber-500/[0.07] border-y border-amber-400/35 text-amber-300";
+          pStatus.innerText = breakTxt;
+          pTime.innerText = reopenTxt || customHours;
+        } else if (mode === "closed") {
+          pBadge.className = "w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl bg-rose-500/[0.06] border-y border-rose-400/25 text-rose-300";
+          pStatus.innerText = closedTxt;
+          pTime.innerText = reopenTxt || customHours;
+        } else {
+          pBadge.className = "w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl bg-emerald-500/[0.06] border-y border-emerald-400/25 text-emerald-300";
+          pStatus.innerText = openTxt;
+          pTime.innerText = customHours;
+        }
+      }
     }
 
     function saveHomeSettings() {
@@ -9280,6 +9782,9 @@
         headerTitle: getVal("homeHeaderTitleInput") || DEFAULT_HOME_SETTINGS.headerTitle,
         headerSubtitle: getVal("homeHeaderSubtitleInput") || DEFAULT_HOME_SETTINGS.headerSubtitle,
         headerAddress: getVal("homeHeaderAddressInput") || DEFAULT_HOME_SETTINGS.headerAddress,
+        headerTitleFontSize: Math.min(64, Math.max(20, parseInt(getVal("homeHeaderTitleSizeInput"), 10) || 44)),
+        headerSubtitleFontSize: Math.min(28, Math.max(10, parseInt(getVal("homeHeaderSubtitleSizeInput"), 10) || 15)),
+        headerAddressFontSize: Math.min(24, Math.max(10, parseInt(getVal("homeHeaderAddressSizeInput"), 10) || 14)),
         showHeaderSocials: getCheck("homeShowHeaderSocialsToggle", true),
         headerFbLabel: getVal("homeHeaderFbLabelInput") || DEFAULT_HOME_SETTINGS.headerFbLabel,
         headerFbUrl: getVal("homeHeaderFbUrlInput") || DEFAULT_HOME_SETTINGS.headerFbUrl,
@@ -9409,8 +9914,94 @@
       });
     }
 
+    function normalizeWebsiteUrl(raw) {
+      let val = String(raw || "").trim();
+      if (!val) return "https://rovcell.com";
+      if (!/^https?:\/\//i.test(val)) {
+        val = "https://" + val.replace(/^\/+/, "");
+      }
+      return val.replace(/\/+$/, "");
+    }
+
+    function getWebsiteDomainOnly(rawUrl) {
+      const normalized = normalizeWebsiteUrl(rawUrl);
+      return normalized.replace(/^https?:\/\//i, "").replace(/\/.*$/, "") || "rovcell.com";
+    }
+
+    function populateWebsiteSettingsForm() {
+      const current = normalizeWebsiteUrl(appSettings.websiteUrl || "https://rovcell.com");
+      const inp = document.getElementById("websiteUrlInput");
+      if (inp) inp.value = current;
+      updateWebsitePreview();
+    }
+
+    function updateWebsitePreview() {
+      const raw = document.getElementById("websiteUrlInput")?.value || appSettings.websiteUrl || "https://rovcell.com";
+      const normalized = normalizeWebsiteUrl(raw);
+      const domain = getWebsiteDomainOnly(normalized);
+      const previewEl = document.getElementById("websitePreviewUrl");
+      const badgeEl = document.getElementById("websiteCurrentBadge");
+      if (previewEl) previewEl.innerText = normalized;
+      if (badgeEl) badgeEl.innerText = domain;
+    }
+
+    function saveWebsiteSettings() {
+      const oldUrl = normalizeWebsiteUrl(appSettings.websiteUrl || "https://rovcell.com");
+      const oldDomain = getWebsiteDomainOnly(oldUrl);
+      const newUrl = normalizeWebsiteUrl(document.getElementById("websiteUrlInput")?.value || "https://rovcell.com");
+      const newDomain = getWebsiteDomainOnly(newUrl);
+
+      appSettings.websiteUrl = newUrl;
+
+      const replaceDomainInText = (txt) => {
+        if (!txt || typeof txt !== "string") return txt;
+        const escapedOld = oldDomain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return txt
+          .replace(new RegExp(`https?://${escapedOld}/?`, "gi"), `${newUrl}/`)
+          .replace(new RegExp(escapedOld, "gi"), newDomain);
+      };
+
+      if (document.getElementById("websiteSyncTemplates")?.checked) {
+        if (typeof appSettings.waTemplate === "string") {
+          appSettings.waTemplate = replaceDomainInText(appSettings.waTemplate);
+        }
+        if (typeof appSettings.shareTemplate === "string") {
+          appSettings.shareTemplate = replaceDomainInText(appSettings.shareTemplate);
+        }
+      }
+
+      if (document.getElementById("websiteSyncShareCard")?.checked && appSettings.shareImg) {
+        appSettings.shareImg.footerText = replaceDomainInText(
+          appSettings.shareImg.footerText || `Lacak Online: ${oldUrl}  •  WA: 0889-0889-0176`
+        );
+      }
+
+      if (document.getElementById("websiteSyncReceipt")?.checked && appSettings.print) {
+        appSettings.print.receiptTrackingLabel = replaceDomainInText(
+          appSettings.print.receiptTrackingLabel || `Cek Proses Online: ${oldDomain}`
+        );
+      }
+
+      saveAppSettingsToStorage();
+      populateWebsiteSettingsForm();
+      if (typeof populateWaTemplateForm === "function") populateWaTemplateForm();
+      if (typeof populateShareCardForm === "function") populateShareCardForm();
+      if (typeof populatePrintSettingsForm === "function") populatePrintSettingsForm();
+      showCustomAlert(`Alamat website berhasil diubah ke ${newUrl}`);
+    }
+
+    function resetWebsiteSettings() {
+      const inp = document.getElementById("websiteUrlInput");
+      if (inp) inp.value = "https://rovcell.com";
+      updateWebsitePreview();
+      saveWebsiteSettings();
+    }
+
     function switchProfileModalTab(tab) {
-      ["account", "technicians", "wa", "share", "print", "printer", "backup", "home"].forEach((t) => {
+      if (tab === "website" && typeof populateWebsiteSettingsForm === "function") {
+        populateWebsiteSettingsForm();
+      }
+      ["account", "technicians", "wa", "share", "print", "printer", "backup", "home", "website"].forEach((t) => {
         const panel = document.getElementById(`profPanel-${t}`);
         const btn = document.getElementById(`profTabBtn-${t}`);
         if (panel) panel.classList.toggle("hidden", t !== tab);
