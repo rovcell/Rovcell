@@ -729,6 +729,53 @@
       margin: 0;
       line-height: 1;
     }
+
+    /* Fix iOS Safari / WebKit date input alignment & select descender clipping */
+    .rov-form-control {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      line-height: 1.4;
+      padding: 10px 12px;
+    }
+    select.rov-form-control {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 36px;
+    }
+    input[type="date"].rov-form-control {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      text-align: left !important;
+      padding-right: 36px;
+      color-scheme: dark;
+    }
+    input[type="date"].rov-form-control::-webkit-date-and-time-value {
+      text-align: left !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100%;
+      min-height: 1.4em;
+      line-height: 1.4em;
+    }
+    input[type="date"].rov-form-control::-webkit-datetime-edit,
+    input[type="date"].rov-form-control::-webkit-datetime-edit-fields-wrapper {
+      display: inline-block;
+      text-align: left !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    input[type="date"].rov-form-control::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="metaThemeColor" content="#050b14">
@@ -1543,8 +1590,22 @@
 
           <input type="hidden" id="filterDateInput">
           <input type="hidden" id="filterMonthInput">
+
+          <!-- Switcher Sub-Menu: Ringkasan Keuangan vs Gajian Teknisi -->
+          <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+            <button type="button" id="finViewBtn-summary" onclick="switchFinanceSubView('summary')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-orbitron font-bold border transition cursor-pointer inline-flex items-center justify-center gap-2 bg-neon-blue/15 text-neon-blue border-neon-blue/60 shadow-[0_0_12px_rgba(0,243,255,0.2)]">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Ringkasan &amp; Bagi Hasil</span>
+            </button>
+            <button type="button" id="finViewBtn-payroll" onclick="switchFinanceSubView('payroll')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-orbitron font-bold border transition cursor-pointer inline-flex items-center justify-center gap-2 bg-neon-dark text-slate-300 border-slate-700/80 hover:border-cyan-500/50 hover:text-white">
+              <i class="fa-solid fa-money-check-dollar"></i>
+              <span>Gajian Teknisi</span>
+              <span id="finPayrollBadgeCount" class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">0</span>
+            </button>
+          </div>
         </div>
 
+        <div id="financeView-summary" class="space-y-5">
         <!-- Hero KPI & Split Cards -->
         <div class="bg-gradient-to-br from-[#0c233a] via-neon-card to-[#061222] p-5 sm:p-6 rounded-2xl border border-cyan-500/35 shadow-[0_10px_30px_rgba(0,243,255,0.12)] space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
@@ -1569,8 +1630,8 @@
           <!-- Visual Split Progress Bar -->
           <div class="space-y-2">
             <div class="flex justify-between items-center text-[11px] font-bold">
-              <span class="text-cyan-300 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span><span class="js-hak-teknisi-label">Hak Teknisi (${getTechSharePercent()}%)</span></span>
-              <span class="text-amber-300 flex items-center gap-1.5"><span class="js-kas-toko-label">Kas Toko (${getShopSharePercent()}%)</span><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span></span>
+              <span class="text-cyan-300 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span><span class="js-hak-teknisi-label">Hak Teknisi (40%)</span></span>
+              <span class="text-amber-300 flex items-center gap-1.5"><span class="js-kas-toko-label">Kas Toko (60%)</span><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span></span>
             </div>
             <div class="w-full h-3 rounded-full bg-slate-900/90 overflow-hidden flex border border-slate-700/70 p-0.5">
               <div class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-l-full transition-all duration-300" id="financeTechRatioBar" style="width: 40%"></div>
@@ -1583,7 +1644,7 @@
             <div class="p-4 rounded-2xl bg-gradient-to-br from-cyan-500/15 to-emerald-500/5 border border-cyan-400/40 flex items-center justify-between gap-3">
               <div class="space-y-1">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-cyan-300">
-                  <i class="fa-solid fa-screwdriver-wrench"></i> <span class="js-hak-teknisi-label">Hak Teknisi (${getTechSharePercent()}%)</span>
+                  <i class="fa-solid fa-screwdriver-wrench"></i> <span class="js-hak-teknisi-label">Hak Teknisi (40%)</span>
                 </span>
                 <div id="heroTechShare" class="font-orbitron text-xl sm:text-2xl font-extrabold text-cyan-300">
                   Rp 0
@@ -1598,7 +1659,7 @@
             <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/15 to-indigo-500/5 border border-amber-400/40 flex items-center justify-between gap-3">
               <div class="space-y-1">
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                  <i class="fa-solid fa-store"></i> <span class="js-kas-toko-label">Kas Toko (${getShopSharePercent()}%)</span>
+                  <i class="fa-solid fa-store"></i> <span class="js-kas-toko-label">Kas Toko (60%)</span>
                 </span>
                 <div id="heroShopShare" class="font-orbitron text-xl sm:text-2xl font-extrabold text-amber-300">
                   Rp 0
@@ -1663,11 +1724,11 @@
                 <span id="statDailyModal" class="font-semibold text-rose-300">Rp 0</span>
               </div>
               <div class="flex justify-between bg-cyan-500/10 px-2.5 py-1.5 rounded-lg border border-cyan-500/20">
-                <span class="text-cyan-300 js-teknisi-colon-label">Teknisi ${getTechSharePercent()}%:</span>
+                <span class="text-cyan-300 js-teknisi-colon-label">Teknisi 40%:</span>
                 <span id="statDailyTech" class="font-bold text-cyan-300">Rp 0</span>
               </div>
               <div class="flex justify-between bg-amber-500/10 px-2.5 py-1.5 rounded-lg border border-amber-500/20">
-                <span class="text-amber-300 js-toko-colon-label">Toko ${getShopSharePercent()}%:</span>
+                <span class="text-amber-300 js-toko-colon-label">Toko 60%:</span>
                 <span id="statDailyShop" class="font-bold text-amber-300">Rp 0</span>
               </div>
             </div>
@@ -1688,11 +1749,11 @@
                 <span id="statMonthlyModal" class="font-semibold text-rose-300">Rp 0</span>
               </div>
               <div class="flex justify-between bg-cyan-500/10 px-2.5 py-1.5 rounded-lg border border-cyan-500/20">
-                <span class="text-cyan-300 js-teknisi-colon-label">Teknisi ${getTechSharePercent()}%:</span>
+                <span class="text-cyan-300 js-teknisi-colon-label">Teknisi 40%:</span>
                 <span id="statMonthlyTech" class="font-bold text-cyan-300">Rp 0</span>
               </div>
               <div class="flex justify-between bg-amber-500/10 px-2.5 py-1.5 rounded-lg border border-amber-500/20">
-                <span class="text-amber-300 js-toko-colon-label">Toko ${getShopSharePercent()}%:</span>
+                <span class="text-amber-300 js-toko-colon-label">Toko 60%:</span>
                 <span id="statMonthlyShop" class="font-bold text-amber-300">Rp 0</span>
               </div>
             </div>
@@ -1716,6 +1777,111 @@
 
           <div id="techReportCardsContainer" class="space-y-3"></div>
           <div id="techReportTotalBar" class="bg-slate-900/90 border border-cyan-500/30 rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+        </div>
+        </div>
+
+        <!-- SUB-VIEW: GAJIAN TEKNISI LENGKAP -->
+        <div id="financeView-payroll" class="hidden space-y-5">
+          <!-- Header & Aksi Utama Gajian -->
+          <div class="bg-gradient-to-br from-[#0b2235] via-neon-card to-[#061222] p-4 sm:p-6 rounded-2xl border border-emerald-500/30 shadow-[0_8px_25px_rgba(0,0,0,0.35)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+              <div>
+                <h3 class="font-orbitron text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-money-check-dollar text-emerald-400"></i>
+                  <span>Menu Gajian Teknisi</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Hitung komisi otomatis dari periode aktif, kelola bonus &amp; kasbon/potongan, catat pembayaran gaji, cetak slip, dan kirim via WhatsApp.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnOpenPayrollAdjust" onclick="openPayrollAdjustModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 text-[11px] font-bold transition inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-scale-balanced"></i>
+                  <span>Bonus / Kasbon</span>
+                </button>
+                <button type="button" id="btnOpenPayrollPay" onclick="openPayrollPayModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold transition inline-flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer">
+                  <i class="fa-solid fa-wallet"></i>
+                  <span>Bayar Gaji</span>
+                </button>
+                <button type="button" onclick="exportPayrollHistoryCsv()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/70 text-slate-200 text-[11px] font-bold transition inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-file-csv text-cyan-300"></i>
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 KPI Cards Gajian -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-neon-dark/85 border border-cyan-500/30 space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-screwdriver-wrench"></i> Total Komisi
+                </span>
+                <div id="payrollKpiCommission" class="font-orbitron text-base sm:text-lg font-extrabold text-cyan-300">Rp 0</div>
+                <div id="payrollKpiUnitsSub" class="text-[10px] text-slate-400">0 unit aktif</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neon-dark/85 border border-emerald-500/30 space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-plus"></i> Total Bonus
+                </span>
+                <div id="payrollKpiBonus" class="font-orbitron text-base sm:text-lg font-extrabold text-emerald-300">Rp 0</div>
+                <div class="text-[10px] text-slate-400">Insentif periode ini</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neon-dark/85 border border-rose-500/30 space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-minus"></i> Kasbon / Potongan
+                </span>
+                <div id="payrollKpiDeduction" class="font-orbitron text-base sm:text-lg font-extrabold text-rose-300">Rp 0</div>
+                <div class="text-[10px] text-slate-400">Pengurang gaji periode ini</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-neon-dark/85 border border-amber-500/35 space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-hourglass-half"></i> Sisa Belum Dibayar
+                </span>
+                <div id="payrollKpiRemaining" class="font-orbitron text-base sm:text-lg font-extrabold text-amber-300">Rp 0</div>
+                <div id="payrollKpiPaidSub" class="text-[10px] text-slate-400">Dibayar: Rp 0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rekap Gaji Per Teknisi -->
+          <div class="bg-gradient-to-b from-neon-card to-[#071324] p-4 sm:p-6 rounded-2xl border border-cyan-500/25 shadow-[0_8px_25px_rgba(0,0,0,0.35)] space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-3">
+              <div>
+                <h3 class="font-orbitron text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-users text-neon-blue"></i>
+                  <span>Rekap Gaji Per Teknisi</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Formula: <span class="text-slate-200 font-semibold">Gaji Bersih = Komisi + Bonus &minus; Kasbon/Potongan</span></p>
+              </div>
+              <span id="payrollPeriodLabel" class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-[10.5px] font-bold text-cyan-300">Bulan Ini</span>
+            </div>
+            <div id="payrollTechnicianCards" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- Riwayat Pembayaran Gaji, Bonus & Kasbon -->
+          <div class="bg-gradient-to-b from-neon-card to-[#071324] p-4 sm:p-6 rounded-2xl border border-cyan-500/25 shadow-[0_8px_25px_rgba(0,0,0,0.35)] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/90 pb-3">
+              <div>
+                <h3 class="font-orbitron text-sm sm:text-base font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-neon-blue"></i>
+                  <span>Riwayat Gajian, Bonus &amp; Kasbon</span>
+                </h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Semua catatan tersinkronisasi ke Firebase Firestore (koleksi <code class="text-cyan-300">payrolls</code>).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="payrollHistoryTechFilter" onchange="renderPayrollHistory()" class="bg-neon-dark border border-neon-border rounded-xl px-2.5 py-1.5 text-[11px] text-white font-semibold focus:outline-none focus:border-neon-blue cursor-pointer">
+                  <option value="all">Semua Teknisi</option>
+                </select>
+                <select id="payrollHistoryTypeFilter" onchange="renderPayrollHistory()" class="bg-neon-dark border border-neon-border rounded-xl px-2.5 py-1.5 text-[11px] text-white font-semibold focus:outline-none focus:border-neon-blue cursor-pointer">
+                  <option value="all">Semua Jenis</option>
+                  <option value="payout">Gaji Dibayar</option>
+                  <option value="bonus">Bonus / Insentif</option>
+                  <option value="deduction">Kasbon / Potongan</option>
+                </select>
+              </div>
+            </div>
+            <div id="payrollHistoryList" class="space-y-2.5"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1886,8 +2052,8 @@
           </div>
           <div class="bg-neon-dark/80 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
             <span>Bersih: <strong id="quickNetProfitPreview" class="text-emerald-400">-</strong></span>
-            <span><span class="js-tech-short-label">T${getTechSharePercent()}%</span>: <strong id="quickTechSharePreview" class="text-amber-400">-</strong></span>
-            <span><span class="js-shop-short-label">S${getShopSharePercent()}%</span>: <strong id="quickShopSharePreview" class="text-cyan-400">-</strong></span>
+            <span><span class="js-tech-short-label">T40%</span>: <strong id="quickTechSharePreview" class="text-amber-400">-</strong></span>
+            <span><span class="js-shop-short-label">S60%</span>: <strong id="quickShopSharePreview" class="text-cyan-400">-</strong></span>
           </div>
         </div>
       </div>
@@ -3118,14 +3284,14 @@
         </div>
 
         <div id="websiteThemeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1"></div>
-          <div class="flex justify-between items-center pt-2 border-t border-slate-800">
-            <button type="button" onclick="resetDefaultWebsiteTheme()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default</button>
-            <div class="flex gap-2">
-              <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-              <button type="button" onclick="saveWebsiteThemeSetting()" class="px-4 py-2 bg-neon-blue text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Terapkan &amp; Simpan</button>
-            </div>
+        <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+          <button type="button" onclick="resetDefaultWebsiteTheme()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
+            <button type="button" onclick="saveWebsiteThemeSetting()" class="px-4 py-2 bg-neon-blue text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Terapkan &amp; Simpan</button>
           </div>
         </div>
+      </div>
       </div>
     </div>
   </div>
@@ -3375,18 +3541,54 @@
       });
 
       // Real-time listener untuk dokumen pengaturan toko 'settings/appConfig'
-      onSnapshot(doc(db, "settings", "appConfig"), (docSnap) => {
-        if (docSnap.exists() && typeof window.applyRemoteSettingsSync === "function") {
-          window.applyRemoteSettingsSync(docSnap.data());
+      onSnapshot(
+        doc(db, "settings", "appConfig"),
+        (docSnap) => {
+          if (docSnap.exists() && typeof window.applyRemoteSettingsSync === "function") {
+            window.applyRemoteSettingsSync(docSnap.data());
+          } else if (!docSnap.exists() && typeof window.pushInitialLocalSettingsToCloud === "function") {
+            window.pushInitialLocalSettingsToCloud();
+          }
+        },
+        (err) => {
+          console.warn("Gagal listen pengaturan Firebase (settings/appConfig):", err);
         }
-      });
+      );
 
       // Real-time listener untuk kredensial admin di 'settings/adminCredentials'
-      onSnapshot(doc(db, "settings", "adminCredentials"), (docSnap) => {
-        if (docSnap.exists() && typeof window.applyRemoteAdminCredentialsSync === "function") {
-          window.applyRemoteAdminCredentialsSync(docSnap.data());
+      onSnapshot(
+        doc(db, "settings", "adminCredentials"),
+        (docSnap) => {
+          if (docSnap.exists() && typeof window.applyRemoteAdminCredentialsSync === "function") {
+            window.applyRemoteAdminCredentialsSync(docSnap.data());
+          } else if (!docSnap.exists() && typeof window.pushInitialLocalAdminCredentialsToCloud === "function") {
+            window.pushInitialLocalAdminCredentialsToCloud();
+          }
+        },
+        (err) => {
+          console.warn("Gagal listen kredensial admin Firebase:", err);
         }
-      });
+      );
+
+      // Real-time listener untuk koleksi 'payrolls' (gajian, bonus & kasbon teknisi)
+      onSnapshot(
+        collection(db, "payrolls"),
+        (snapshot) => {
+          const remotePayrolls = [];
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            if (data && data.id) {
+              remotePayrolls.push(data);
+            }
+          });
+          if (typeof window.applyRemotePayrollsSync === "function") {
+            window.applyRemotePayrollsSync(remotePayrolls);
+          }
+        },
+        (err) => {
+          console.warn("Gagal listen data gajian Firebase (payrolls):", err);
+        }
+      );
     } catch (err) {
       console.warn("Firebase initialization fallback to local storage:", err);
     }
@@ -3657,6 +3859,30 @@
         return false;
       }
       return true;
+    }
+
+    function canTechnicianQuickUpdateStatus(item) {
+      if (!isAdminLoggedIn || currentUserRole !== "technician") {
+        return { allowed: true, message: "" };
+      }
+      if (!getActiveTechnicianPermissions().canUpdateStatus) {
+        return {
+          allowed: false,
+          message: "Akses ditolak: Anda tidak memiliki izin mengubah status pengerjaan."
+        };
+      }
+      if (isSameDayServiceItem(item)) {
+        return { allowed: true, message: "" };
+      }
+      const currentStatus = String((item && item.status) || "").trim();
+      if (currentStatus === "Diambil") {
+        const entryDateText = item && item.date ? formatDateDDMMYYYY(item.date) : "hari sebelumnya";
+        return {
+          allowed: false,
+          message: `Akses ditolak: Nota ${item && item.nota ? item.nota : ""} masuk pada ${entryDateText} dan sudah berstatus "Diambil". Teknisi tidak dapat mengubah status nota yang sudah diambil dari hari sebelumnya.`
+        };
+      }
+      return { allowed: true, message: "" };
     }
 
     function applyTechnicianRoleUI() {
@@ -4290,6 +4516,7 @@
     };
 
     let appSettings = {
+      websiteUrl: "https://rovcell.com",
       techSharePercent: 40,
       waTemplate: DEFAULT_WA_TEMPLATE,
       shareFormat: "image",
@@ -4357,7 +4584,7 @@
       }
     }
 
-    function saveTechSharePercentSetting() {
+    async function saveTechSharePercentSetting() {
       const inp = document.getElementById("techSharePercentInput");
       let val = parseInt(inp?.value || "40", 10);
       if (!Number.isFinite(val) || val < 0 || val > 100) {
@@ -4366,13 +4593,17 @@
       }
       appSettings.techSharePercent = val;
       if (inp) inp.value = String(val);
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       updateTechSharePreviewHint();
       updateProfitShareLabels();
-      if (typeof updateLiveProfitPreview === "function") updateLiveProfitPreview();
+      if (typeof updateLiveProfitCalculation === "function") updateLiveProfitCalculation();
       renderAdminTable();
       updateFinancialStats();
-      showCustomAlert(`Persentase bagi hasil disimpan: Teknisi ${val}% / Toko ${100 - val}%.`);
+      notifySettingSyncResult(
+        `Persentase bagi hasil disimpan ke Firebase: Teknisi ${val}% / Toko ${100 - val}%.`,
+        `Persentase bagi hasil disimpan lokal (gagal ke Firebase): Teknisi ${val}% / Toko ${100 - val}%.`,
+        syncResult
+      );
     }
 
     // Efek Suara Piano Interaktif saat Menekan Kotak Highlight
@@ -4542,20 +4773,29 @@
       renderWebsiteThemeGrid(themeId);
     }
 
-    function saveWebsiteThemeSetting() {
+    async function saveWebsiteThemeSetting() {
       applyWebsiteTheme(selectedDraftThemeId, true);
-      syncSettingsToCloud();
+      const syncResult = await syncSettingsToCloud();
       closeAdminProfileModal();
       const themeObj = WEBSITE_THEMES.find((t) => t.id === selectedDraftThemeId);
-      showCustomAlert(`Tema "${themeObj ? themeObj.name : selectedDraftThemeId}" berhasil diterapkan & disimpan!`);
+      const themeName = themeObj ? themeObj.name : selectedDraftThemeId;
+      if (syncResult && syncResult.ok) {
+        showCustomAlert(`Tema "${themeName}" berhasil diterapkan & tersimpan di Firebase!`);
+      } else {
+        showCustomAlert(`Tema "${themeName}" diterapkan lokal, tetapi gagal tersimpan ke Firebase.`);
+      }
     }
 
-    function resetDefaultWebsiteTheme() {
+    async function resetDefaultWebsiteTheme() {
       selectedDraftThemeId = "cyber-cyan";
       applyWebsiteTheme("cyber-cyan", true);
       renderWebsiteThemeGrid("cyber-cyan");
-      syncSettingsToCloud();
-      showCustomAlert("Tema website dikembalikan ke default (Cyber Neon Cyan).");
+      const syncResult = await syncSettingsToCloud();
+      notifySettingSyncResult(
+        "Tema website dikembalikan ke default (Cyber Neon Cyan) & tersimpan di Firebase.",
+        "Tema dikembalikan ke default secara lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function loadSavedWebsiteTheme() {
@@ -4589,6 +4829,7 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           appSettings = {
+            websiteUrl: parsed.websiteUrl || "https://rovcell.com",
             techSharePercent: Number.isFinite(Number(parsed.techSharePercent)) ? Math.min(100, Math.max(0, Math.round(Number(parsed.techSharePercent)))) : 40,
             waTemplate: parsed.waTemplate || DEFAULT_WA_TEMPLATE,
             shareFormat: parsed.shareFormat === "text" ? "text" : "image",
@@ -4612,30 +4853,71 @@
       if (typeof updateProfitShareLabels === "function") updateProfitShareLabels();
       if (typeof updateFinancialStats === "function") updateFinancialStats();
       if (typeof renderAdminTable === "function") renderAdminTable();
-      syncSettingsToCloud();
+      return syncSettingsToCloud();
     }
 
     // Sinkronisasi Pengaturan Toko ke Firestore
     async function syncSettingsToCloud() {
-      if (!window.db || !window.doc || !window.setDoc) return;
+      if (!window.db || !window.doc || !window.setDoc) {
+        console.warn("Firebase belum siap, pengaturan hanya tersimpan lokal.");
+        return { ok: false, reason: "firebase-not-ready" };
+      }
       try {
+        const payload = {
+          ...appSettings,
+          websiteUrl: normalizeWebsiteUrl(appSettings.websiteUrl || "https://rovcell.com"),
+          websiteTheme: activeWebsiteThemeId,
+          updatedAt: Date.now()
+        };
         await window.setDoc(
           window.doc(window.db, "settings", "appConfig"),
-          {
-            ...appSettings,
-            websiteTheme: activeWebsiteThemeId,
-            updatedAt: Date.now()
-          },
+          payload,
           { merge: true }
         );
+        return { ok: true };
       } catch (e) {
         console.warn("Gagal sinkron pengaturan ke cloud:", e);
+        return { ok: false, reason: e && e.message ? e.message : "unknown" };
       }
     }
+
+    function notifySettingSyncResult(successMsg, localOnlyMsg, syncResult) {
+      if (syncResult && syncResult.ok) {
+        showCustomAlert(successMsg);
+      } else {
+        showCustomAlert(localOnlyMsg);
+      }
+    }
+
+    async function syncAdminCredentialsToCloud() {
+      if (!window.db || !window.doc || !window.setDoc) {
+        return { ok: false, reason: "firebase-not-ready" };
+      }
+      try {
+        await window.setDoc(
+          window.doc(window.db, "settings", "adminCredentials"),
+          { username: currentAdminUsername, password: currentAdminPassword, updatedAt: Date.now() },
+          { merge: true }
+        );
+        return { ok: true };
+      } catch (e) {
+        console.warn("Gagal sinkron kredensial admin ke cloud:", e);
+        return { ok: false, reason: e && e.message ? e.message : "unknown" };
+      }
+    }
+
+    window.syncSettingsToCloud = syncSettingsToCloud;
+    window.pushInitialLocalSettingsToCloud = function () {
+      return syncSettingsToCloud();
+    };
+    window.pushInitialLocalAdminCredentialsToCloud = function () {
+      return syncAdminCredentialsToCloud();
+    };
 
     window.applyRemoteSettingsSync = function (remoteCfg) {
       if (!remoteCfg || typeof remoteCfg !== "object") return;
       appSettings = {
+        websiteUrl: remoteCfg.websiteUrl || appSettings.websiteUrl || "https://rovcell.com",
         techSharePercent: Number.isFinite(Number(remoteCfg.techSharePercent)) ? Math.min(100, Math.max(0, Math.round(Number(remoteCfg.techSharePercent)))) : (Number.isFinite(Number(appSettings.techSharePercent)) ? appSettings.techSharePercent : 40),
         waTemplate: remoteCfg.waTemplate || appSettings.waTemplate || DEFAULT_WA_TEMPLATE,
         shareFormat: remoteCfg.shareFormat === "text" ? "text" : (remoteCfg.shareFormat === "image" ? "image" : (appSettings.shareFormat || "image")),
@@ -4654,9 +4936,15 @@
       if (remoteCfg.websiteTheme && WEBSITE_THEMES.some((t) => t.id === remoteCfg.websiteTheme) && remoteCfg.websiteTheme !== activeWebsiteThemeId) {
         applyWebsiteTheme(remoteCfg.websiteTheme, true);
       }
+      if (typeof updateProfitShareLabels === "function") updateProfitShareLabels();
       if (typeof applyHomeSettings === "function") applyHomeSettings();
+      const websitePanel = document.getElementById("profPanel-website");
+      if (websitePanel && !websitePanel.classList.contains("hidden") && typeof populateWebsiteSettingsForm === "function") {
+        populateWebsiteSettingsForm();
+      }
       if (isAdminLoggedIn) {
         renderAdminTable();
+        if (typeof updateFinancialStats === "function") updateFinancialStats();
       }
     };
 
@@ -5881,12 +6169,9 @@
       const idx = serviceList.findIndex((s) => s.nota === nota);
       if (idx === -1) return;
       const item = serviceList[idx];
-      if (!canTechnicianModifyItem(item, "mengubah status service ini")) {
-        renderAdminTable();
-        return;
-      }
-      if (currentUserRole === "technician" && !getActiveTechnicianPermissions().canUpdateStatus) {
-        showCustomAlert("Akses ditolak: Anda tidak memiliki izin mengubah status pengerjaan.");
+      const statusAccess = canTechnicianQuickUpdateStatus(item);
+      if (!statusAccess.allowed) {
+        showCustomAlert(statusAccess.message);
         renderAdminTable();
         return;
       }
@@ -6233,6 +6518,8 @@
           const rowBg = idx % 2 === 0 ? "bg-neon-dark/60" : "bg-slate-900/40";
           const canEditItem = !isTech || (isSameDayServiceItem(item) && perms.canInputService);
           const canDelItem = !isTech || (isSameDayServiceItem(item) && perms.canDeleteService);
+          const quickStatusAccess = canTechnicianQuickUpdateStatus(item);
+          const canQuickStatus = quickStatusAccess.allowed;
 
           return `
             <tr class="${rowBg} border-b border-slate-800/80 hover:bg-cyan-500/5 transition">
@@ -6242,7 +6529,7 @@
               ${cols.issue ? `<td class="py-2 px-2 align-top text-slate-300">${escapeHtml(item.kerusakan)}</td>` : ""}
               ${cols.status ? `
                 <td class="py-2 px-2 align-top">
-                  <select onchange="quickUpdateServiceStatus('${escapeHtml(item.nota)}', this.value)" class="status-select-compact w-full bg-slate-900 border border-slate-700 rounded-lg px-1.5 text-white font-semibold">
+                  <select onchange="quickUpdateServiceStatus('${escapeHtml(item.nota)}', this.value)" ${canQuickStatus ? "" : `disabled title="${escapeHtml(quickStatusAccess.message)}"`} class="status-select-compact w-full bg-slate-900 border border-slate-700 rounded-lg px-1.5 text-white font-semibold ${canQuickStatus ? "" : "opacity-60 cursor-not-allowed"}">
                     ${["Menunggu Pengecekan", "Sedang Dikerjakan", "Menunggu Sparepart", "Selesai", "Diambil", "Dibatalkan (Belum Diambil)", "Dibatalkan (Sudah Diambil)"].map((st) => `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
                   </select>
                 </td>
@@ -6299,6 +6586,8 @@
 
         const canEditItem = !isTech || (isSameDayServiceItem(item) && perms.canInputService);
         const canDelItem = !isTech || (isSameDayServiceItem(item) && perms.canDeleteService);
+        const quickStatusAccess = canTechnicianQuickUpdateStatus(item);
+        const canQuickStatus = quickStatusAccess.allowed;
 
         return `
           <tr class="block mb-2">
@@ -6418,7 +6707,7 @@
                 ${cols.status ? `
                   <div class="flex items-center gap-2">
                     <span class="text-[9.5px] text-slate-400 font-medium shrink-0">Status:</span>
-                    <select onchange="quickUpdateServiceStatus('${escapeHtml(item.nota)}', this.value)" class="admin-card-status-compact flex-1 rounded-lg px-2 border font-bold focus:outline-none cursor-pointer ${activeStatusClass}">
+                    <select onchange="quickUpdateServiceStatus('${escapeHtml(item.nota)}', this.value)" ${canQuickStatus ? "" : `disabled title="${escapeHtml(quickStatusAccess.message)}"`} class="admin-card-status-compact flex-1 rounded-lg px-2 border font-bold focus:outline-none ${canQuickStatus ? "cursor-pointer" : "opacity-60 cursor-not-allowed"} ${activeStatusClass}">
                       ${["Menunggu Pengecekan", "Sedang Dikerjakan", "Menunggu Sparepart", "Selesai", "Diambil", "Dibatalkan (Belum Diambil)", "Dibatalkan (Sudah Diambil)"].map((st) => `<option value="${st}" class="bg-slate-950 text-white" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
                     </select>
                   </div>
@@ -6714,6 +7003,12 @@
               <div class="text-slate-400">Omzet: <strong class="text-slate-200">${formatRupiah(t.gross)}</strong></div>
               <div class="text-right text-slate-400">Laba: <strong class="text-emerald-400">${formatRupiah(t.net)}</strong></div>
             </div>
+            <div class="pt-1">
+              <button type="button" onclick="openTechnicianPayrollFromSummary('${escapeHtml(t.name)}')" class="w-full py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10.5px] font-bold transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-money-check-dollar"></i>
+                <span>Kelola Gajian</span>
+              </button>
+            </div>
           </div>
         `).join("");
       }
@@ -6761,6 +7056,10 @@
           <div><span class="block text-[10px] text-slate-400"><span class="js-kas-toko-label">Kas Toko (${getShopSharePercent()}%)</span></span><strong class="font-orbitron text-amber-300 text-xs sm:text-sm">${formatRupiah(totalShop)}</strong></div>
         `;
       }
+
+      if (typeof renderPayrollSection === "function") {
+        renderPayrollSection(filteredTx, techMap);
+      }
     }
 
     function copyFinanceWhatsAppRecap() {
@@ -6770,7 +7069,7 @@
         .map((t) => `• ${t.name} (${t.units} unit): *${formatRupiah(t.techShare)}*`)
         .join("\n");
 
-      const text = `*REKAP KEUANGAN ROVCELL SMARTPHONE*\nPeriode: *${s.period}*\nJumlah Unit: *${s.count} Unit*\n\n• Total Omzet: ${formatRupiah(s.gross)}\n• Total Modal: ${formatRupiah(s.modal)}\n• Laba Bersih: *${formatRupiah(s.net)}*\n• <span class="js-hak-teknisi-label">Hak Teknisi (${getTechSharePercent()}%)</span>: *${formatRupiah(s.tech)}*\n• <span class="js-kas-toko-label">Kas Toko (${getShopSharePercent()}%)</span>: *${formatRupiah(s.shop)}*\n\n*Rincian Komisi Teknisi:*\n${techLines}`;
+      const text = `*REKAP KEUANGAN ROVCELL SMARTPHONE*\nPeriode: *${s.period}*\nJumlah Unit: *${s.count} Unit*\n\n• Total Omzet: ${formatRupiah(s.gross)}\n• Total Modal: ${formatRupiah(s.modal)}\n• Laba Bersih: *${formatRupiah(s.net)}*\n• Hak Teknisi (${getTechSharePercent()}%): *${formatRupiah(s.tech)}*\n• Kas Toko (${getShopSharePercent()}%): *${formatRupiah(s.shop)}*\n\n*Rincian Komisi Teknisi:*\n${techLines}`;
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
@@ -9774,7 +10073,7 @@ ${cardHtml}
       }
     }
 
-    function saveHomeSettings() {
+    async function saveHomeSettings() {
       const getVal = (id, fb = "") => (document.getElementById(id)?.value ?? fb).trim();
       const getCheck = (id, fb = true) => document.getElementById(id)?.checked ?? fb;
 
@@ -9816,9 +10115,13 @@ ${cardHtml}
         faq3A: getVal("homeFaq3AInput")
       };
 
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       applyHomeSettings();
-      showCustomAlert("Pengaturan Halaman Utama berhasil disimpan!");
+      notifySettingSyncResult(
+        "Pengaturan Halaman Utama berhasil disimpan ke Firebase!",
+        "Pengaturan Halaman Utama disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function selectQuickStoreMode(mode) {
@@ -9864,7 +10167,7 @@ ${cardHtml}
       if (modal) modal.classList.add("hidden");
     }
 
-    function saveQuickStoreHours() {
+    async function saveQuickStoreHours() {
       const current = getHomeSettings();
       const mode = document.getElementById("quickStoreModeInput")?.value || "auto";
       const openTime = document.getElementById("quickStoreOpenTime")?.value || current.openTime || "10:00";
@@ -9878,22 +10181,30 @@ ${cardHtml}
         closeTime,
         reopenText
       };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       applyHomeSettings();
       if (typeof populateHomeSettingsForm === "function") {
         populateHomeSettingsForm();
       }
       closeQuickStoreHoursModal();
       const modeLabels = { auto: "Otomatis", open: "BUKA", break: "SEDANG ISTIRAHAT", holiday: "LIBUR", closed: "TUTUP" };
-      showCustomAlert(`Status toko diubah ke: ${modeLabels[mode] || mode}`);
+      notifySettingSyncResult(
+        `Status toko diubah ke: ${modeLabels[mode] || mode} (tersimpan di Firebase).`,
+        `Status toko diubah lokal ke: ${modeLabels[mode] || mode}, tetapi gagal tersimpan ke Firebase.`,
+        syncResult
+      );
     }
 
-    function resetHomeSettings() {
+    async function resetHomeSettings() {
       appSettings.home = { ...DEFAULT_HOME_SETTINGS };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       populateHomeSettingsForm();
       applyHomeSettings();
-      showCustomAlert("Pengaturan Halaman Utama dikembalikan ke default.");
+      notifySettingSyncResult(
+        "Pengaturan Halaman Utama dikembalikan ke default & tersimpan di Firebase.",
+        "Pengaturan Halaman Utama direset lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function closeAdminProfileModal() {
@@ -9945,7 +10256,7 @@ ${cardHtml}
       if (badgeEl) badgeEl.innerText = domain;
     }
 
-    function saveWebsiteSettings() {
+    async function saveWebsiteSettings() {
       const oldUrl = normalizeWebsiteUrl(appSettings.websiteUrl || "https://rovcell.com");
       const oldDomain = getWebsiteDomainOnly(oldUrl);
       const newUrl = normalizeWebsiteUrl(document.getElementById("websiteUrlInput")?.value || "https://rovcell.com");
@@ -9970,9 +10281,9 @@ ${cardHtml}
         }
       }
 
-      if (document.getElementById("websiteSyncShareCard")?.checked && appSettings.shareImg) {
-        appSettings.shareImg.footerText = replaceDomainInText(
-          appSettings.shareImg.footerText || `Lacak Online: ${oldUrl}  •  WA: 0889-0889-0176`
+      if (document.getElementById("websiteSyncShareCard")?.checked && appSettings.shareImageConfig) {
+        appSettings.shareImageConfig.footerText = replaceDomainInText(
+          appSettings.shareImageConfig.footerText || `Lacak Online: ${oldUrl}  •  WA: 0889-0889-0176`
         );
       }
 
@@ -9982,19 +10293,28 @@ ${cardHtml}
         );
       }
 
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       populateWebsiteSettingsForm();
-      if (typeof populateWaTemplateForm === "function") populateWaTemplateForm();
-      if (typeof populateShareCardForm === "function") populateShareCardForm();
-      if (typeof populatePrintSettingsForm === "function") populatePrintSettingsForm();
-      showCustomAlert(`Alamat website berhasil diubah ke ${newUrl}`);
+      const waTplEl = document.getElementById("waTemplateInput");
+      if (waTplEl) waTplEl.value = appSettings.waTemplate || DEFAULT_WA_TEMPLATE;
+      const shareTplEl = document.getElementById("shareTemplateInput");
+      if (shareTplEl) shareTplEl.value = appSettings.shareTemplate || DEFAULT_SHARE_TEMPLATE;
+      const shareFooterEl = document.getElementById("shareImgFooterText");
+      if (shareFooterEl && appSettings.shareImageConfig) shareFooterEl.value = appSettings.shareImageConfig.footerText || DEFAULT_SHARE_IMAGE_CONFIG.footerText;
+      const receiptTrackEl = document.getElementById("receiptTrackingLabel");
+      if (receiptTrackEl && appSettings.print) receiptTrackEl.value = appSettings.print.receiptTrackingLabel || DEFAULT_PRINT_SETTINGS.receiptTrackingLabel;
+      if (syncResult && syncResult.ok) {
+        showCustomAlert(`Alamat website berhasil diubah ke ${newUrl} & tersimpan di Firebase.`);
+      } else {
+        showCustomAlert(`Alamat website diubah lokal ke ${newUrl}, tetapi gagal tersimpan ke Firebase.`);
+      }
     }
 
-    function resetWebsiteSettings() {
+    async function resetWebsiteSettings() {
       const inp = document.getElementById("websiteUrlInput");
       if (inp) inp.value = "https://rovcell.com";
       updateWebsitePreview();
-      saveWebsiteSettings();
+      await saveWebsiteSettings();
     }
 
     function switchProfileModalTab(tab) {
@@ -10049,18 +10369,14 @@ ${cardHtml}
         localStorage.setItem("rovcell_remember_me", remember ? "true" : "false");
       } catch (e) {}
 
-      if (window.db && window.doc && window.setDoc) {
-        try {
-          await window.setDoc(
-            window.doc(window.db, "settings", "adminCredentials"),
-            { username: currentAdminUsername, password: currentAdminPassword, updatedAt: Date.now() },
-            { merge: true }
-          );
-        } catch (e) {}
-      }
-
+      const syncResult = await syncAdminCredentialsToCloud();
+      updateAdminHeaderButtonUI();
       closeAdminProfileModal();
-      showCustomAlert("Profil & pengaturan akun Admin berhasil diperbarui!");
+      notifySettingSyncResult(
+        "Profil & akun Admin berhasil diperbarui dan tersimpan di Firebase!",
+        "Profil Admin disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function insertWaVar(variable) {
@@ -10077,11 +10393,15 @@ ${cardHtml}
       document.getElementById("waTemplateInput").value = DEFAULT_WA_TEMPLATE;
     }
 
-    function saveWaTemplateSetting() {
+    async function saveWaTemplateSetting() {
       appSettings.waTemplate = document.getElementById("waTemplateInput")?.value || DEFAULT_WA_TEMPLATE;
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       closeAdminProfileModal();
-      showCustomAlert("Template WhatsApp berhasil disimpan!");
+      notifySettingSyncResult(
+        "Template WhatsApp berhasil disimpan ke Firebase!",
+        "Template WhatsApp disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function toggleShareImageEditorSection() {
@@ -10109,7 +10429,7 @@ ${cardHtml}
       document.getElementById("shareImgFooterText").value = DEFAULT_SHARE_IMAGE_CONFIG.footerText;
     }
 
-    function saveShareTemplateSetting() {
+    async function saveShareTemplateSetting() {
       appSettings.shareFormat = document.querySelector('input[name="shareFormatMode"]:checked')?.value || "image";
       appSettings.shareTemplate = document.getElementById("shareTemplateInput")?.value || DEFAULT_SHARE_TEMPLATE;
       appSettings.shareImageConfig = {
@@ -10127,12 +10447,16 @@ ${cardHtml}
         showWarranty: !!document.getElementById("shareImgShowWarranty")?.checked,
         showGrid: !!document.getElementById("shareImgShowGrid")?.checked
       };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       closeAdminProfileModal();
-      showCustomAlert("Pengaturan kartu bagikan berhasil disimpan!");
+      notifySettingSyncResult(
+        "Pengaturan kartu bagikan berhasil disimpan ke Firebase!",
+        "Pengaturan kartu bagikan disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
-    function savePrintSettings() {
+    async function savePrintSettings() {
       appSettings.print = {
         ...appSettings.print,
         shopName: document.getElementById("printShopName")?.value || DEFAULT_PRINT_SETTINGS.shopName,
@@ -10164,16 +10488,24 @@ ${cardHtml}
         receiptShowDate: !!document.getElementById("receiptShowDate")?.checked,
         receiptShowTrackingUrl: !!document.getElementById("receiptShowTrackingUrl")?.checked
       };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       closeAdminProfileModal();
-      showCustomAlert("Pengaturan cetak nota berhasil disimpan!");
+      notifySettingSyncResult(
+        "Pengaturan cetak nota berhasil disimpan ke Firebase!",
+        "Pengaturan cetak nota disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
-    function resetDefaultPrintSettings() {
+    async function resetDefaultPrintSettings() {
       appSettings.print = { ...DEFAULT_PRINT_SETTINGS };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       openAdminProfileModal("profile", "print");
-      showCustomAlert("Pengaturan cetak nota dikembalikan ke default.");
+      notifySettingSyncResult(
+        "Pengaturan cetak nota dikembalikan ke default & tersimpan di Firebase.",
+        "Pengaturan cetak nota direset lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function updatePrinterSettingsPreviewHint() {
@@ -10189,7 +10521,7 @@ ${cardHtml}
       }
     }
 
-    function savePrinterSettings() {
+    async function savePrinterSettings() {
       appSettings.print = {
         ...appSettings.print,
         paperWidth: document.getElementById("printPaperWidth")?.value || "A4",
@@ -10205,12 +10537,16 @@ ${cardHtml}
         autoDownloadPng: !!document.getElementById("printerAutoDownloadPng")?.checked,
         autoOpenThermer: !!document.getElementById("printerAutoOpenThermer")?.checked
       };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       closeAdminProfileModal();
-      showCustomAlert("Pengaturan printer berhasil disimpan!");
+      notifySettingSyncResult(
+        "Pengaturan printer berhasil disimpan ke Firebase!",
+        "Pengaturan printer disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
-    function resetDefaultPrinterSettings() {
+    async function resetDefaultPrinterSettings() {
       appSettings.print = {
         ...appSettings.print,
         paperWidth: "A4",
@@ -10226,9 +10562,13 @@ ${cardHtml}
         autoDownloadPng: false,
         autoOpenThermer: false
       };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       openAdminProfileModal("profile", "printer");
-      showCustomAlert("Pengaturan printer dikembalikan ke default.");
+      notifySettingSyncResult(
+        "Pengaturan printer dikembalikan ke default & tersimpan di Firebase.",
+        "Pengaturan printer direset lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     function previewPrintSettingsSample(mode) {
@@ -10241,28 +10581,36 @@ ${cardHtml}
       openThermalPreviewModal(sample.nota, mode);
     }
 
-    function saveTableSettings() {
+    async function saveTableSettings() {
       const viewMode = document.querySelector('input[name="dashboardViewMode"]:checked')?.value || "card";
       const columns = {};
       Object.keys(DEFAULT_TABLE_SETTINGS.columns).forEach((colKey) => {
         columns[colKey] = !!document.getElementById(`tblCol-${colKey}`)?.checked;
       });
       appSettings.table = { viewMode, columns };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       renderAdminTable();
       closeAdminProfileModal();
-      showCustomAlert("Pengaturan tampilan daftar service berhasil disimpan!");
+      notifySettingSyncResult(
+        "Pengaturan tampilan daftar service berhasil disimpan ke Firebase!",
+        "Pengaturan tabel disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
-    function resetDefaultTableSettings() {
+    async function resetDefaultTableSettings() {
       appSettings.table = {
         viewMode: DEFAULT_TABLE_SETTINGS.viewMode,
         columns: { ...DEFAULT_TABLE_SETTINGS.columns }
       };
-      saveAppSettingsToStorage();
+      const syncResult = await saveAppSettingsToStorage();
       renderAdminTable();
       openAdminProfileModal("table");
-      showCustomAlert("Tampilan tabel dikembalikan ke default.");
+      notifySettingSyncResult(
+        "Tampilan tabel dikembalikan ke default & tersimpan di Firebase.",
+        "Tampilan tabel direset lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
     }
 
     // Backup & Restore Database
@@ -10272,6 +10620,7 @@ ${cardHtml}
         exportedAt: new Date().toISOString(),
         services: serviceList,
         technicians: techniciansList,
+        payrolls: payrollRecords,
         settings: appSettings
       }, null, 2);
     }
@@ -10310,7 +10659,7 @@ ${cardHtml}
       reader.readAsText(file);
     }
 
-    function executeDatabaseRestore() {
+    async function executeDatabaseRestore() {
       const rawText = document.getElementById("restoreBackupJsonText")?.value.trim() || "";
       const mode = document.querySelector('input[name="restoreImportMode"]:checked')?.value || "merge";
 
@@ -10339,10 +10688,53 @@ ${cardHtml}
 
         saveServicesToStorage();
         serviceList.forEach((s) => syncSingleServiceToCloud(s));
+
+        if (!Array.isArray(parsed) && Array.isArray(parsed.technicians) && parsed.technicians.length > 0) {
+          techniciansList = ensureRomyTechnicianPresent(parsed.technicians);
+          saveTechniciansToStorage();
+          techniciansList.forEach((t) => syncTechnicianToCloud(t));
+        }
+
+        if (!Array.isArray(parsed) && Array.isArray(parsed.payrolls)) {
+          if (mode === "replace") {
+            payrollRecords = parsed.payrolls;
+          } else {
+            const pMap = new Map(payrollRecords.map((p) => [p.id, p]));
+            parsed.payrolls.forEach((p) => { if (p && p.id) pMap.set(p.id, p); });
+            payrollRecords = Array.from(pMap.values()).sort((a, b) => String(b.createdAt || b.date || "").localeCompare(String(a.createdAt || a.date || "")));
+          }
+          savePayrollsToStorage();
+          payrollRecords.forEach((p) => syncPayrollToCloud(p));
+        }
+
+        let settingsSyncRes = { ok: true };
+        if (!Array.isArray(parsed) && parsed.settings && typeof parsed.settings === "object") {
+          appSettings = {
+            websiteUrl: parsed.settings.websiteUrl || appSettings.websiteUrl || "https://rovcell.com",
+            techSharePercent: Number.isFinite(Number(parsed.settings.techSharePercent)) ? Math.min(100, Math.max(0, Math.round(Number(parsed.settings.techSharePercent)))) : appSettings.techSharePercent,
+            waTemplate: parsed.settings.waTemplate || appSettings.waTemplate || DEFAULT_WA_TEMPLATE,
+            shareFormat: parsed.settings.shareFormat === "text" ? "text" : "image",
+            shareTemplate: parsed.settings.shareTemplate || appSettings.shareTemplate || DEFAULT_SHARE_TEMPLATE,
+            shareImageConfig: { ...DEFAULT_SHARE_IMAGE_CONFIG, ...(appSettings.shareImageConfig || {}), ...(parsed.settings.shareImageConfig || {}) },
+            print: { ...DEFAULT_PRINT_SETTINGS, ...(appSettings.print || {}), ...(parsed.settings.print || {}) },
+            table: {
+              viewMode: (parsed.settings.table && parsed.settings.table.viewMode) || DEFAULT_TABLE_SETTINGS.viewMode,
+              columns: { ...DEFAULT_TABLE_SETTINGS.columns, ...((parsed.settings.table && parsed.settings.table.columns) || {}) }
+            },
+            home: { ...DEFAULT_HOME_SETTINGS, ...(appSettings.home || {}), ...(parsed.settings.home || {}) }
+          };
+          settingsSyncRes = await saveAppSettingsToStorage();
+          applyHomeSettings();
+        }
+
         renderAdminTable();
         updateFinancialStats();
         closeAdminProfileModal();
-        showCustomAlert(`Restore berhasil! Total ${serviceList.length} data service aktif.`);
+        notifySettingSyncResult(
+          `Restore berhasil! Total ${serviceList.length} data service & pengaturan tersinkron ke Firebase.`,
+          `Restore lokal selesai (${serviceList.length} service), tetapi pengaturan gagal tersimpan ke Firebase.`,
+          settingsSyncRes
+        );
       } catch (err) {
         showCustomAlert("Gagal membaca format JSON: " + err.message);
       }
@@ -10429,6 +10821,769 @@ ${cardHtml}
       window.addEventListener("scroll", updateScrollToTopPopupVisibility, { passive: true });
     }
 
+    // =====================================================
+    // MENU GAJIAN TEKNISI LENGKAP (FIREBASE + LOCALSTORAGE)
+    // =====================================================
+    const PAYROLL_STORAGE_KEY = "rovcell_payrolls_v1";
+    let payrollRecords = [];
+    let activeFinanceSubView = "summary";
+    let latestPayrollTechBreakdown = [];
+    let activeSlipPayrollId = null;
+
+    function loadSavedPayrolls() {
+      try {
+        const raw = localStorage.getItem(PAYROLL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) payrollRecords = parsed;
+        }
+      } catch (e) {
+        payrollRecords = [];
+      }
+    }
+
+    function savePayrollsToStorage() {
+      try {
+        localStorage.setItem(PAYROLL_STORAGE_KEY, JSON.stringify(payrollRecords));
+      } catch (e) {}
+    }
+
+    async function syncPayrollToCloud(record) {
+      if (!record || !record.id || !window.db || !window.setDoc || !window.doc) {
+        return { ok: false, reason: "offline" };
+      }
+      try {
+        await window.setDoc(window.doc(window.db, "payrolls", record.id), record, { merge: true });
+        return { ok: true };
+      } catch (e) {
+        console.warn("Gagal sync data gajian ke Firebase:", e);
+        return { ok: false, reason: String((e && e.message) || e) };
+      }
+    }
+
+    async function deletePayrollFromCloud(recordId) {
+      if (!recordId || !window.db || !window.deleteDoc || !window.doc) {
+        return { ok: false, reason: "offline" };
+      }
+      try {
+        await window.deleteDoc(window.doc(window.db, "payrolls", recordId));
+        return { ok: true };
+      } catch (e) {
+        console.warn("Gagal hapus data gajian di Firebase:", e);
+        return { ok: false, reason: String((e && e.message) || e) };
+      }
+    }
+
+    window.applyRemotePayrollsSync = function (remoteList) {
+      if (!Array.isArray(remoteList)) return;
+      payrollRecords = remoteList
+        .filter((r) => r && r.id)
+        .sort((a, b) => String(b.createdAt || b.date || "").localeCompare(String(a.createdAt || a.date || "")));
+      savePayrollsToStorage();
+      if (typeof updateFinancialStats === "function") updateFinancialStats();
+    };
+
+    function switchFinanceSubView(viewName) {
+      activeFinanceSubView = viewName === "payroll" ? "payroll" : "summary";
+      const sumPanel = document.getElementById("financeView-summary");
+      const payPanel = document.getElementById("financeView-payroll");
+      const sumBtn = document.getElementById("finViewBtn-summary");
+      const payBtn = document.getElementById("finViewBtn-payroll");
+
+      if (sumPanel) sumPanel.classList.toggle("hidden", activeFinanceSubView !== "summary");
+      if (payPanel) payPanel.classList.toggle("hidden", activeFinanceSubView !== "payroll");
+
+      const activeClass = "flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-orbitron font-bold border transition cursor-pointer inline-flex items-center justify-center gap-2 bg-neon-blue/15 text-neon-blue border-neon-blue/60 shadow-[0_0_12px_rgba(0,243,255,0.2)]";
+      const inactiveClass = "flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-orbitron font-bold border transition cursor-pointer inline-flex items-center justify-center gap-2 bg-neon-dark text-slate-300 border-slate-700/80 hover:border-cyan-500/50 hover:text-white";
+      if (sumBtn) sumBtn.className = activeFinanceSubView === "summary" ? activeClass : inactiveClass;
+      if (payBtn) payBtn.className = activeFinanceSubView === "payroll" ? activeClass : inactiveClass;
+
+      if (activeFinanceSubView === "payroll") {
+        updateFinancialStats();
+      }
+    }
+
+    function openTechnicianPayrollFromSummary(techName) {
+      switchFinanceSubView("payroll");
+      const techFilter = document.getElementById("payrollHistoryTechFilter");
+      if (techFilter) {
+        techFilter.value = techName || "all";
+      }
+      renderPayrollHistory();
+      document.getElementById("financeView-payroll")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function isRecordInActiveFinanceRange(recordDate) {
+      const startDate = document.getElementById("filterStartDateInput")?.value || "";
+      const endDate = document.getElementById("filterEndDateInput")?.value || "";
+      const d = String(recordDate || "").trim();
+      if (!d) return !startDate && !endDate;
+      if (startDate && d < startDate) return false;
+      if (endDate && d > endDate) return false;
+      return true;
+    }
+
+    function getActivePeriodDisplayText() {
+      const badge = document.getElementById("financeActivePeriodBadge")?.innerText || "Bulan Ini";
+      const startDate = document.getElementById("filterStartDateInput")?.value || "";
+      const endDate = document.getElementById("filterEndDateInput")?.value || "";
+      if (startDate && endDate) {
+        return `${badge} (${formatDateDDMMYYYY(startDate)} - ${formatDateDDMMYYYY(endDate)})`;
+      }
+      if (startDate) return `Mulai ${formatDateDDMMYYYY(startDate)}`;
+      if (endDate) return `s/d ${formatDateDDMMYYYY(endDate)}`;
+      return badge;
+    }
+
+    function getTechnicianPhoneByName(techName) {
+      const found = techniciansList.find((t) => String(t.name || "").trim().toLowerCase() === String(techName || "").trim().toLowerCase());
+      return found && found.phone ? String(found.phone).trim() : "";
+    }
+
+    function renderPayrollSection(filteredTx = [], techMap = {}) {
+      const isTechRole = isAdminLoggedIn && currentUserRole === "technician";
+      const loggedTechName = isTechRole && activeTechnicianSession ? String(activeTechnicianSession.name || activeTechnicianSession.username || "").trim().toLowerCase() : "";
+
+      const btnAdj = document.getElementById("btnOpenPayrollAdjust");
+      const btnPay = document.getElementById("btnOpenPayrollPay");
+      if (btnAdj) btnAdj.classList.toggle("hidden", isTechRole);
+      if (btnPay) btnPay.classList.toggle("hidden", isTechRole);
+
+      const periodLabelEl = document.getElementById("payrollPeriodLabel");
+      if (periodLabelEl) periodLabelEl.innerText = getActivePeriodDisplayText();
+
+      const periodPayrolls = payrollRecords.filter((r) => isRecordInActiveFinanceRange(r.date));
+
+      const mapByTech = {};
+      Object.values(techMap).forEach((t) => {
+        const key = t.name.toLowerCase();
+        mapByTech[key] = {
+          name: t.name,
+          phone: getTechnicianPhoneByName(t.name),
+          units: t.units || 0,
+          gross: t.gross || 0,
+          netProfit: t.net || 0,
+          commission: t.techShare || 0,
+          bonus: 0,
+          deduction: 0,
+          paid: 0
+        };
+      });
+
+      periodPayrolls.forEach((r) => {
+        const tName = String(r.technicianName || "Romy").trim();
+        const key = tName.toLowerCase();
+        if (!mapByTech[key]) {
+          mapByTech[key] = {
+            name: tName,
+            phone: getTechnicianPhoneByName(tName),
+            units: 0,
+            gross: 0,
+            netProfit: 0,
+            commission: 0,
+            bonus: 0,
+            deduction: 0,
+            paid: 0
+          };
+        }
+        const amt = Number(r.amount) || 0;
+        if (r.recordType === "bonus") mapByTech[key].bonus += amt;
+        else if (r.recordType === "deduction") mapByTech[key].deduction += amt;
+        else if (r.recordType === "payout" && r.status !== "draft") mapByTech[key].paid += amt;
+      });
+
+      let rows = Object.values(mapByTech);
+      if (isTechRole && loggedTechName) {
+        rows = rows.filter((r) => r.name.toLowerCase() === loggedTechName);
+      }
+
+      latestPayrollTechBreakdown = rows.map((r) => {
+        const takeHome = Math.max(0, r.commission + r.bonus - r.deduction);
+        const remaining = Math.max(0, takeHome - r.paid);
+        return { ...r, takeHome, remaining };
+      });
+
+      const totalComm = latestPayrollTechBreakdown.reduce((a, b) => a + b.commission, 0);
+      const totalUnits = latestPayrollTechBreakdown.reduce((a, b) => a + b.units, 0);
+      const totalBonus = latestPayrollTechBreakdown.reduce((a, b) => a + b.bonus, 0);
+      const totalDed = latestPayrollTechBreakdown.reduce((a, b) => a + b.deduction, 0);
+      const totalPaid = latestPayrollTechBreakdown.reduce((a, b) => a + b.paid, 0);
+      const totalRem = latestPayrollTechBreakdown.reduce((a, b) => a + b.remaining, 0);
+
+      const setTxt = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = v;
+      };
+      setTxt("payrollKpiCommission", formatRupiah(totalComm));
+      setTxt("payrollKpiUnitsSub", `${totalUnits} unit aktif`);
+      setTxt("payrollKpiBonus", formatRupiah(totalBonus));
+      setTxt("payrollKpiDeduction", formatRupiah(totalDed));
+      setTxt("payrollKpiRemaining", formatRupiah(totalRem));
+      setTxt("payrollKpiPaidSub", `Dibayar: ${formatRupiah(totalPaid)}`);
+      setTxt("finPayrollBadgeCount", String(latestPayrollTechBreakdown.filter((r) => r.remaining > 0).length));
+
+      const cardsEl = document.getElementById("payrollTechnicianCards");
+      if (cardsEl) {
+        if (latestPayrollTechBreakdown.length === 0) {
+          cardsEl.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400">Belum ada data teknisi pada periode ini.</div>`;
+        } else {
+          cardsEl.innerHTML = latestPayrollTechBreakdown.map((t) => {
+            let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-800 text-slate-300 border border-slate-700">Tidak Ada Tagihan</span>`;
+            if (t.takeHome > 0 && t.remaining <= 0) {
+              statusBadge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Lunas</span>`;
+            } else if (t.paid > 0 && t.remaining > 0) {
+              statusBadge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">Sebagian</span>`;
+            } else if (t.remaining > 0) {
+              statusBadge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">Belum Dibayar</span>`;
+            }
+
+            return `
+              <div class="p-4 rounded-2xl bg-neon-dark/90 border border-slate-800 hover:border-cyan-500/35 transition space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/20 border border-cyan-400/40 flex items-center justify-center font-orbitron font-extrabold text-sm text-cyan-300 shrink-0">
+                      ${escapeHtml(t.name.charAt(0).toUpperCase())}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-white truncate">${escapeHtml(t.name)}</div>
+                      <div class="text-[10.5px] text-slate-400">${t.units} unit &bull; Bagi hasil ${getTechSharePercent()}%</div>
+                    </div>
+                  </div>
+                  ${statusBadge}
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[10.5px]">
+                  <div class="bg-slate-950/70 rounded-xl px-2.5 py-2 border border-slate-800/80">
+                    <span class="block text-slate-400">Komisi</span>
+                    <strong class="text-cyan-300 font-bold">${formatRupiah(t.commission)}</strong>
+                  </div>
+                  <div class="bg-slate-950/70 rounded-xl px-2.5 py-2 border border-slate-800/80">
+                    <span class="block text-slate-400">Bonus (+)</span>
+                    <strong class="text-emerald-300 font-bold">${formatRupiah(t.bonus)}</strong>
+                  </div>
+                  <div class="bg-slate-950/70 rounded-xl px-2.5 py-2 border border-slate-800/80 col-span-2 sm:col-span-1">
+                    <span class="block text-slate-400">Kasbon (-)</span>
+                    <strong class="text-rose-300 font-bold">${formatRupiah(t.deduction)}</strong>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px]">
+                  <div>
+                    <span class="text-slate-400">Total Bersih:</span>
+                    <strong class="font-orbitron text-white ml-1">${formatRupiah(t.takeHome)}</strong>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-slate-400">Sisa:</span>
+                    <strong class="font-orbitron ml-1 ${t.remaining > 0 ? "text-amber-300" : "text-emerald-300"}">${formatRupiah(t.remaining)}</strong>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  ${!isTechRole ? `
+                    <button type="button" onclick="openPayrollPayModal('${escapeHtml(t.name)}')" class="flex-1 py-2 px-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10.5px] font-extrabold transition inline-flex items-center justify-center gap-1.5 cursor-pointer">
+                      <i class="fa-solid fa-wallet"></i>
+                      <span>Bayar / Buat Slip</span>
+                    </button>
+                    <button type="button" onclick="openPayrollAdjustModal('${escapeHtml(t.name)}')" class="py-2 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 text-amber-300 text-[10.5px] font-bold transition inline-flex items-center justify-center gap-1 cursor-pointer">
+                      <i class="fa-solid fa-scale-balanced"></i>
+                      <span>Bonus/Kasbon</span>
+                    </button>
+                  ` : ""}
+                  <button type="button" onclick="sendTechnicianPayrollSummaryWa('${escapeHtml(t.name)}')" class="py-2 px-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 text-cyan-300 text-[10.5px] font-bold transition inline-flex items-center justify-center gap-1 cursor-pointer" title="Kirim Ringkasan Gaji ke WA">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Kirim WA</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      populatePayrollTechFilterOptions();
+      renderPayrollHistory();
+    }
+
+    function populatePayrollTechFilterOptions() {
+      const names = Array.from(new Set([
+        ...techniciansList.map((t) => t.name),
+        ...payrollRecords.map((r) => r.technicianName).filter(Boolean)
+      ])).sort((a, b) => String(a).localeCompare(String(b)));
+
+      const histSel = document.getElementById("payrollHistoryTechFilter");
+      if (histSel) {
+        const cur = histSel.value || "all";
+        histSel.innerHTML = `<option value="all">Semua Teknisi</option>` + names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (names.includes(cur) || cur === "all") histSel.value = cur;
+      }
+
+      ["payrollPayTechSelect", "payrollAdjTechSelect"].forEach((selId) => {
+        const el = document.getElementById(selId);
+        if (!el) return;
+        const cur = el.value;
+        el.innerHTML = names.map((n) => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (names.includes(cur)) el.value = cur;
+      });
+    }
+
+    function renderPayrollHistory() {
+      const listEl = document.getElementById("payrollHistoryList");
+      if (!listEl) return;
+
+      const isTechRole = isAdminLoggedIn && currentUserRole === "technician";
+      const loggedTechName = isTechRole && activeTechnicianSession ? String(activeTechnicianSession.name || activeTechnicianSession.username || "").trim().toLowerCase() : "";
+      const techFilter = document.getElementById("payrollHistoryTechFilter")?.value || "all";
+      const typeFilter = document.getElementById("payrollHistoryTypeFilter")?.value || "all";
+
+      const items = payrollRecords.filter((r) => {
+        if (isTechRole && loggedTechName && String(r.technicianName || "").trim().toLowerCase() !== loggedTechName) return false;
+        if (techFilter !== "all" && String(r.technicianName || "") !== techFilter) return false;
+        if (typeFilter !== "all" && r.recordType !== typeFilter) return false;
+        return true;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Belum ada riwayat gajian, bonus, atau kasbon.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map((r) => {
+        let badge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Gaji Dibayar</span>`;
+        let amountClass = "text-emerald-300";
+        let sign = "";
+        if (r.recordType === "bonus") {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">Bonus</span>`;
+          amountClass = "text-cyan-300";
+          sign = "+";
+        } else if (r.recordType === "deduction") {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40">Kasbon / Potongan</span>`;
+          amountClass = "text-rose-300";
+          sign = "-";
+        } else if (r.status === "draft") {
+          badge = `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">Draft Gaji</span>`;
+          amountClass = "text-amber-300";
+        }
+
+        return `
+          <div class="p-3 rounded-xl bg-neon-dark/85 border border-slate-800/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[11px]">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-white">${escapeHtml(r.technicianName || "-")}</span>
+                ${badge}
+                <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(r.id)}</span>
+              </div>
+              <div class="text-[10px] text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span><i class="fa-regular fa-calendar mr-1 text-cyan-400"></i>${formatDateDDMMYYYY(r.date)}</span>
+                ${r.period ? `<span>&bull; Periode: <strong class="text-slate-200">${escapeHtml(r.period)}</strong></span>` : ""}
+                ${r.paymentMethod ? `<span>&bull; ${escapeHtml(r.paymentMethod)}</span>` : ""}
+              </div>
+              ${r.note ? `<div class="text-[10px] text-slate-300 italic">"${escapeHtml(r.note)}"</div>` : ""}
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <strong class="font-orbitron text-sm ${amountClass}">${sign}${formatRupiah(Number(r.amount) || 0)}</strong>
+              ${r.recordType === "payout" ? `
+                <button type="button" onclick="openPayrollSlipModal('${escapeHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-300 text-[10px] font-bold cursor-pointer transition inline-flex items-center gap-1">
+                  <i class="fa-solid fa-receipt"></i> Slip
+                </button>
+              ` : ""}
+              ${!isTechRole ? `
+                <button type="button" onclick="deletePayrollRecord('${escapeHtml(r.id)}')" class="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-300 cursor-pointer transition" title="Hapus">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              ` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openPayrollPayModal(defaultTechName = "") {
+      if (isAdminLoggedIn && currentUserRole === "technician") {
+        showCustomAlert("Akses ditolak: Hanya Admin yang dapat mencatat pembayaran gaji.");
+        return;
+      }
+      populatePayrollTechFilterOptions();
+      const sel = document.getElementById("payrollPayTechSelect");
+      if (sel && defaultTechName) sel.value = defaultTechName;
+
+      const dateEl = document.getElementById("payrollPayDateInput");
+      if (dateEl) dateEl.value = getTodayIsoDateStr();
+      const periodEl = document.getElementById("payrollPayPeriodInput");
+      if (periodEl) periodEl.value = getActivePeriodDisplayText();
+      const noteEl = document.getElementById("payrollPayNoteInput");
+      if (noteEl) noteEl.value = "";
+      const statusEl = document.getElementById("payrollPayStatusSelect");
+      if (statusEl) statusEl.value = "paid";
+
+      autofillPayrollPayFromTechnician();
+      document.getElementById("payrollPayModal")?.classList.remove("hidden");
+    }
+
+    function closePayrollPayModal() {
+      document.getElementById("payrollPayModal")?.classList.add("hidden");
+    }
+
+    function autofillPayrollPayFromTechnician() {
+      const techName = document.getElementById("payrollPayTechSelect")?.value || "";
+      const row = latestPayrollTechBreakdown.find((r) => r.name.toLowerCase() === techName.toLowerCase());
+      const unitsEl = document.getElementById("payrollPayUnitsInput");
+      const commEl = document.getElementById("payrollPayCommissionInput");
+      const bonusEl = document.getElementById("payrollPayBonusInput");
+      const dedEl = document.getElementById("payrollPayDeductionInput");
+
+      if (unitsEl) unitsEl.value = String(row && Number.isFinite(Number(row.units)) ? Number(row.units) : 0);
+      if (commEl) commEl.value = row && row.commission > 0 ? Math.round(row.commission).toLocaleString("id-ID") : "0";
+      if (bonusEl) bonusEl.value = row && row.bonus > 0 ? Math.round(row.bonus).toLocaleString("id-ID") : "0";
+      if (dedEl) dedEl.value = row && row.deduction > 0 ? Math.round(row.deduction).toLocaleString("id-ID") : "0";
+      recalculatePayrollPayTotal();
+    }
+
+    function handlePayrollCurrencyInput(el) {
+      const digits = el.value.replace(/[^0-9]/g, "");
+      el.value = digits ? parseInt(digits, 10).toLocaleString("id-ID") : "0";
+      recalculatePayrollPayTotal();
+    }
+
+    function recalculatePayrollPayTotal() {
+      const comm = parseCurrencyValue(document.getElementById("payrollPayCommissionInput")?.value);
+      const bonus = parseCurrencyValue(document.getElementById("payrollPayBonusInput")?.value);
+      const ded = parseCurrencyValue(document.getElementById("payrollPayDeductionInput")?.value);
+      const total = Math.max(0, comm + bonus - ded);
+      const prevEl = document.getElementById("payrollPayNetTotalPreview");
+      if (prevEl) prevEl.innerText = formatRupiah(total);
+    }
+
+    async function savePayrollPayout(openSlipAfter = true) {
+      const techName = document.getElementById("payrollPayTechSelect")?.value || "";
+      if (!techName) {
+        showCustomAlert("Pilih nama teknisi terlebih dahulu.");
+        return;
+      }
+      const dateVal = document.getElementById("payrollPayDateInput")?.value || getTodayIsoDateStr();
+      const periodVal = document.getElementById("payrollPayPeriodInput")?.value.trim() || getActivePeriodDisplayText();
+      const methodVal = document.getElementById("payrollPayMethodSelect")?.value || "Transfer Bank";
+      const statusVal = document.getElementById("payrollPayStatusSelect")?.value || "paid";
+      const unitsVal = parseInt(document.getElementById("payrollPayUnitsInput")?.value || "0", 10) || 0;
+      const commVal = parseCurrencyValue(document.getElementById("payrollPayCommissionInput")?.value);
+      const bonusVal = parseCurrencyValue(document.getElementById("payrollPayBonusInput")?.value);
+      const dedVal = parseCurrencyValue(document.getElementById("payrollPayDeductionInput")?.value);
+      const noteVal = document.getElementById("payrollPayNoteInput")?.value.trim() || "";
+      const totalVal = Math.max(0, commVal + bonusVal - dedVal);
+
+      if (totalVal <= 0) {
+        showCustomAlert("Total gaji bersih harus lebih dari Rp 0.");
+        return;
+      }
+
+      const startDate = document.getElementById("filterStartDateInput")?.value || "";
+      const endDate = document.getElementById("filterEndDateInput")?.value || "";
+      const relatedNotas = serviceList
+        .filter((s) => {
+          if (isCancelledStatus(s.status) || isCheckingStatus(s.status)) return false;
+          if (String(s.teknisi || "Romy").trim().toLowerCase() !== techName.toLowerCase()) return false;
+          const refDate = s.keluarDate || s.date || "";
+          if (startDate && refDate < startDate) return false;
+          if (endDate && refDate > endDate) return false;
+          return true;
+        })
+        .slice(0, 30)
+        .map((s) => s.nota);
+
+      const newRecord = {
+        id: `PAY-${Date.now()}`,
+        recordType: "payout",
+        technicianName: techName,
+        date: dateVal,
+        period: periodVal,
+        paymentMethod: methodVal,
+        status: statusVal,
+        unitsCount: unitsVal,
+        commissionAmount: commVal,
+        bonusAmount: bonusVal,
+        deductionAmount: dedVal,
+        amount: totalVal,
+        sharePercent: getTechSharePercent(),
+        relatedNotas,
+        note: noteVal,
+        createdAt: new Date().toISOString()
+      };
+
+      payrollRecords.unshift(newRecord);
+      savePayrollsToStorage();
+      const syncRes = await syncPayrollToCloud(newRecord);
+      closePayrollPayModal();
+      updateFinancialStats();
+
+      notifySettingSyncResult(
+        `Pembayaran gaji ${techName} (${formatRupiah(totalVal)}) berhasil disimpan & tersinkron ke Firebase!`,
+        `Pembayaran gaji ${techName} tersimpan lokal, tetapi gagal sinkron ke Firebase.`,
+        syncRes
+      );
+
+      if (openSlipAfter) {
+        openPayrollSlipModal(newRecord.id);
+      }
+    }
+
+    function openPayrollAdjustModal(defaultTechName = "") {
+      if (isAdminLoggedIn && currentUserRole === "technician") {
+        showCustomAlert("Akses ditolak: Hanya Admin yang dapat mencatat bonus atau kasbon.");
+        return;
+      }
+      populatePayrollTechFilterOptions();
+      const sel = document.getElementById("payrollAdjTechSelect");
+      if (sel && defaultTechName) sel.value = defaultTechName;
+      const dateEl = document.getElementById("payrollAdjDateInput");
+      if (dateEl) dateEl.value = getTodayIsoDateStr();
+      const amtEl = document.getElementById("payrollAdjAmountInput");
+      if (amtEl) amtEl.value = "";
+      const noteEl = document.getElementById("payrollAdjNoteInput");
+      if (noteEl) noteEl.value = "";
+      document.getElementById("payrollAdjustModal")?.classList.remove("hidden");
+    }
+
+    function closePayrollAdjustModal() {
+      document.getElementById("payrollAdjustModal")?.classList.add("hidden");
+    }
+
+    async function savePayrollAdjustment() {
+      const techName = document.getElementById("payrollAdjTechSelect")?.value || "";
+      const typeVal = document.getElementById("payrollAdjTypeSelect")?.value === "deduction" ? "deduction" : "bonus";
+      const dateVal = document.getElementById("payrollAdjDateInput")?.value || getTodayIsoDateStr();
+      const amountVal = parseCurrencyValue(document.getElementById("payrollAdjAmountInput")?.value);
+      const noteVal = document.getElementById("payrollAdjNoteInput")?.value.trim() || "";
+
+      if (!techName) {
+        showCustomAlert("Pilih nama teknisi terlebih dahulu.");
+        return;
+      }
+      if (amountVal <= 0) {
+        showCustomAlert("Masukkan nominal lebih dari Rp 0.");
+        return;
+      }
+
+      const newRecord = {
+        id: `ADJ-${Date.now()}`,
+        recordType: typeVal,
+        technicianName: techName,
+        date: dateVal,
+        period: getActivePeriodDisplayText(),
+        amount: amountVal,
+        note: noteVal,
+        status: "paid",
+        createdAt: new Date().toISOString()
+      };
+
+      payrollRecords.unshift(newRecord);
+      savePayrollsToStorage();
+      const syncRes = await syncPayrollToCloud(newRecord);
+      closePayrollAdjustModal();
+      updateFinancialStats();
+
+      const label = typeVal === "bonus" ? "Bonus" : "Kasbon / Potongan";
+      notifySettingSyncResult(
+        `${label} untuk ${techName} (${formatRupiah(amountVal)}) berhasil disimpan & tersinkron ke Firebase!`,
+        `${label} tersimpan lokal, tetapi gagal sinkron ke Firebase.`,
+        syncRes
+      );
+    }
+
+    async function deletePayrollRecord(recordId) {
+      if (isAdminLoggedIn && currentUserRole === "technician") return;
+      const target = payrollRecords.find((r) => r.id === recordId);
+      if (!target) return;
+      if (!confirm(`Hapus catatan ${target.technicianName} (${formatRupiah(target.amount)})?`)) return;
+
+      payrollRecords = payrollRecords.filter((r) => r.id !== recordId);
+      savePayrollsToStorage();
+      const syncRes = await deletePayrollFromCloud(recordId);
+      updateFinancialStats();
+      notifySettingSyncResult(
+        "Catatan gajian berhasil dihapus dari lokal & Firebase.",
+        "Catatan dihapus lokal, tetapi gagal dihapus dari Firebase.",
+        syncRes
+      );
+    }
+
+    function openPayrollSlipModal(recordId) {
+      const rec = payrollRecords.find((r) => r.id === recordId);
+      if (!rec) return;
+      activeSlipPayrollId = rec.id;
+
+      const storeName = (appSettings.home && appSettings.home.brandTitle) || "ROVCELL SMARTPHONE";
+      const notasHtml = Array.isArray(rec.relatedNotas) && rec.relatedNotas.length > 0
+        ? `<div class="pt-2 border-t border-slate-800 text-[10px] text-slate-400">Nota terkait: <span class="text-slate-200 font-mono">${rec.relatedNotas.map((n) => escapeHtml(n)).join(", ")}</span></div>`
+        : "";
+
+      const body = document.getElementById("payrollSlipBody");
+      if (body) {
+        body.innerHTML = `
+          <div class="text-center border-b border-slate-800 pb-3 space-y-0.5">
+            <div class="font-orbitron text-sm font-extrabold text-neon-blue">${escapeHtml(storeName)}</div>
+            <div class="text-[11px] font-bold text-white uppercase tracking-wider">Slip Gaji Teknisi</div>
+            <div class="text-[10px] text-slate-400 font-mono">${escapeHtml(rec.id)}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-y-1.5 text-[11px] py-2 border-b border-slate-800">
+            <span class="text-slate-400">Nama Teknisi</span><strong class="text-white text-right">${escapeHtml(rec.technicianName)}</strong>
+            <span class="text-slate-400">Periode</span><strong class="text-slate-200 text-right">${escapeHtml(rec.period || "-")}</strong>
+            <span class="text-slate-400">Tanggal Bayar</span><strong class="text-slate-200 text-right">${formatDateDDMMYYYY(rec.date)}</strong>
+            <span class="text-slate-400">Metode Bayar</span><strong class="text-slate-200 text-right">${escapeHtml(rec.paymentMethod || "-")}</strong>
+            <span class="text-slate-400">Unit Dikerjakan</span><strong class="text-cyan-300 text-right">${rec.unitsCount || 0} Unit</strong>
+          </div>
+          <div class="space-y-1.5 text-[11.5px] py-2">
+            <div class="flex justify-between"><span class="text-slate-300">Komisi Bagi Hasil (${rec.sharePercent || getTechSharePercent()}%)</span><strong class="text-cyan-300">${formatRupiah(rec.commissionAmount || 0)}</strong></div>
+            <div class="flex justify-between"><span class="text-slate-300">Bonus / Insentif (+)</span><strong class="text-emerald-300">${formatRupiah(rec.bonusAmount || 0)}</strong></div>
+            <div class="flex justify-between"><span class="text-slate-300">Kasbon / Potongan (-)</span><strong class="text-rose-300">-${formatRupiah(rec.deductionAmount || 0)}</strong></div>
+            <div class="flex justify-between pt-2 border-t border-slate-700 text-sm">
+              <strong class="text-white font-orbitron">Total Diterima</strong>
+              <strong class="text-emerald-400 font-orbitron">${formatRupiah(rec.amount || 0)}</strong>
+            </div>
+          </div>
+          ${rec.note ? `<div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-[10.5px] text-slate-300 italic">Catatan: ${escapeHtml(rec.note)}</div>` : ""}
+          ${notasHtml}
+        `;
+      }
+      document.getElementById("payrollSlipModal")?.classList.remove("hidden");
+    }
+
+    function closePayrollSlipModal() {
+      activeSlipPayrollId = null;
+      document.getElementById("payrollSlipModal")?.classList.add("hidden");
+    }
+
+    function buildPayrollSlipWaText(rec) {
+      const storeName = (appSettings.home && appSettings.home.brandTitle) || "ROVCELL SMARTPHONE";
+      return `*SLIP GAJI TEKNISI - ${storeName}*
+ID: ${rec.id}
+Teknisi: *${rec.technicianName}*
+Periode: *${rec.period || "-"}*
+Tanggal Bayar: ${formatDateDDMMYYYY(rec.date)}
+Metode: ${rec.paymentMethod || "-"}
+
+• Unit Dikerjakan: ${rec.unitsCount || 0} unit
+• Komisi (${rec.sharePercent || getTechSharePercent()}%): ${formatRupiah(rec.commissionAmount || 0)}
+• Bonus (+): ${formatRupiah(rec.bonusAmount || 0)}
+• Kasbon/Potongan (-): ${formatRupiah(rec.deductionAmount || 0)}
+
+*TOTAL DITERIMA: ${formatRupiah(rec.amount || 0)}*${rec.note ? `
+Catatan: ${rec.note}` : ""}`;
+    }
+
+    function copyActivePayrollSlipWa() {
+      const rec = payrollRecords.find((r) => r.id === activeSlipPayrollId);
+      if (!rec) return;
+      const text = buildPayrollSlipWaText(rec);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showCustomAlert("Slip gaji berhasil disalin untuk WhatsApp!"));
+      }
+    }
+
+    function sendActivePayrollSlipWa() {
+      const rec = payrollRecords.find((r) => r.id === activeSlipPayrollId);
+      if (!rec) return;
+      const text = buildPayrollSlipWaText(rec);
+      const rawPhone = getTechnicianPhoneByName(rec.technicianName).replace(/[^0-9]/g, "");
+      const waPhone = rawPhone.startsWith("0") ? "62" + rawPhone.slice(1) : rawPhone;
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function sendTechnicianPayrollSummaryWa(techName) {
+      const row = latestPayrollTechBreakdown.find((r) => r.name.toLowerCase() === techName.toLowerCase());
+      if (!row) return;
+      const storeName = (appSettings.home && appSettings.home.brandTitle) || "ROVCELL SMARTPHONE";
+      const text = `*REKAP GAJI TEKNISI - ${storeName}*
+Teknisi: *${row.name}*
+Periode: *${getActivePeriodDisplayText()}*
+
+• Unit Dikerjakan: ${row.units} unit
+• Komisi (${getTechSharePercent()}%): ${formatRupiah(row.commission)}
+• Bonus (+): ${formatRupiah(row.bonus)}
+• Kasbon/Potongan (-): ${formatRupiah(row.deduction)}
+• Total Bersih: *${formatRupiah(row.takeHome)}*
+• Sudah Dibayar: ${formatRupiah(row.paid)}
+• Sisa Belum Dibayar: *${formatRupiah(row.remaining)}*`;
+      const rawPhone = getTechnicianPhoneByName(row.name).replace(/[^0-9]/g, "");
+      const waPhone = rawPhone.startsWith("0") ? "62" + rawPhone.slice(1) : rawPhone;
+      const url = waPhone
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`
+        : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function printActivePayrollSlip() {
+      const rec = payrollRecords.find((r) => r.id === activeSlipPayrollId);
+      if (!rec) return;
+      const storeName = (appSettings.home && appSettings.home.brandTitle) || "ROVCELL SMARTPHONE";
+      const win = window.open("", "_blank", "width=460,height=640");
+      if (!win) {
+        showCustomAlert("Popup cetak diblokir browser. Izinkan popup untuk mencetak slip.");
+        return;
+      }
+      win.document.write(`<!DOCTYPE html><html><head><title>Slip Gaji ${escapeHtml(rec.technicianName)}</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:20px;color:#111;max-width:380px;margin:0 auto;}
+          .header{text-align:center;border-bottom:2px dashed #999;padding-bottom:10px;margin-bottom:12px;}
+          .row{display:flex;justify-content:space-between;margin:6px 0;font-size:13px;}
+          .total{border-top:2px solid #111;padding-top:8px;margin-top:10px;font-size:16px;font-weight:bold;}
+          .note{margin-top:12px;padding:8px;background:#f3f4f6;font-size:12px;border-radius:6px;}
+        </style></head><body>
+        <div class="header"><h2 style="margin:0">${escapeHtml(storeName)}</h2><div>Slip Gaji Teknisi</div><small>${escapeHtml(rec.id)}</small></div>
+        <div class="row"><span>Teknisi</span><strong>${escapeHtml(rec.technicianName)}</strong></div>
+        <div class="row"><span>Periode</span><span>${escapeHtml(rec.period || "-")}</span></div>
+        <div class="row"><span>Tanggal Bayar</span><span>${formatDateDDMMYYYY(rec.date)}</span></div>
+        <div class="row"><span>Metode</span><span>${escapeHtml(rec.paymentMethod || "-")}</span></div>
+        <div class="row"><span>Unit</span><span>${rec.unitsCount || 0} unit</span></div>
+        <hr style="border:none;border-top:1px dashed #aaa;margin:10px 0;">
+        <div class="row"><span>Komisi (${rec.sharePercent || getTechSharePercent()}%)</span><span>${formatRupiah(rec.commissionAmount || 0)}</span></div>
+        <div class="row"><span>Bonus (+)</span><span>${formatRupiah(rec.bonusAmount || 0)}</span></div>
+        <div class="row"><span>Kasbon/Potongan (-)</span><span>-${formatRupiah(rec.deductionAmount || 0)}</span></div>
+        <div class="row total"><span>TOTAL DITERIMA</span><span>${formatRupiah(rec.amount || 0)}</span></div>
+        ${rec.note ? `<div class="note">Catatan: ${escapeHtml(rec.note)}</div>` : ""}
+        <script>window.onload=function(){window.print();}<\/script>
+      </body></html>`);
+      win.document.close();
+    }
+
+    function exportPayrollHistoryCsv() {
+      if (payrollRecords.length === 0) {
+        showCustomAlert("Belum ada data gajian untuk diexport.");
+        return;
+      }
+      const headers = ["ID", "Jenis", "Teknisi", "Tanggal", "Periode", "Unit", "Komisi", "Bonus", "Potongan", "Total", "Metode", "Status", "Catatan"];
+      const csvRows = [headers.join(",")];
+      payrollRecords.forEach((r) => {
+        const vals = [
+          r.id,
+          r.recordType,
+          r.technicianName,
+          r.date,
+          r.period || "",
+          r.unitsCount || 0,
+          r.commissionAmount || 0,
+          r.bonusAmount || 0,
+          r.deductionAmount || 0,
+          r.amount || 0,
+          r.paymentMethod || "",
+          r.status || "paid",
+          String(r.note || "").replace(/"/g, '""')
+        ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+        csvRows.push(vals.join(","));
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Gajian-Teknisi-Rovcell-${getTodayIsoDateStr()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showCustomAlert("File CSV riwayat gajian berhasil diunduh!");
+    }
+
     // Inisialisasi Aplikasi saat DOM Siap
     function initApp() {
       if (isAppInitialized) return;
@@ -10440,6 +11595,7 @@ ${cardHtml}
       updateProfitShareLabels();
       loadSavedAdminCredentials();
       loadSavedTechnicians();
+      loadSavedPayrolls();
       loadSavedServices();
       checkAutoLoginSession();
       populateTechnicianDropdown();
@@ -10496,5 +11652,163 @@ ${cardHtml}
       });
     })();
   </script>
+  <!-- Modal Bayar Gaji Teknisi -->
+  <div id="payrollPayModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closePayrollPayModal()">
+    <div class="bg-neon-card p-4 sm:p-6 rounded-2xl border border-emerald-500/40 shadow-2xl max-w-md w-full space-y-3.5 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-orbitron font-bold text-white text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-wallet text-emerald-400"></i>
+          <span>Bayar Gaji Teknisi</span>
+        </h3>
+        <button type="button" onclick="closePayrollPayModal()" class="text-slate-400 hover:text-white cursor-pointer p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="min-w-0">
+          <label for="payrollPayTechSelect" class="block text-slate-300 font-semibold mb-1.5">Pilih Teknisi</label>
+          <div class="relative">
+            <select id="payrollPayTechSelect" onchange="autofillPayrollPayFromTechnician()" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue cursor-pointer"></select>
+            <i class="fa-solid fa-chevron-down text-[11px] text-cyan-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollPayDateInput" class="block text-slate-300 font-semibold mb-1.5">Tanggal Bayar</label>
+          <div class="relative">
+            <input type="date" id="payrollPayDateInput" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue">
+            <i class="fa-regular fa-calendar text-xs text-cyan-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollPayUnitsInput" class="block text-slate-300 font-semibold mb-1.5">Jumlah Unit</label>
+          <input type="number" id="payrollPayUnitsInput" min="0" inputmode="numeric" placeholder="0" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue">
+        </div>
+        <div class="min-w-0">
+          <label for="payrollPayPeriodInput" class="block text-slate-300 font-semibold mb-1.5">Periode Gajian</label>
+          <input type="text" id="payrollPayPeriodInput" placeholder="Cth: Desember 2026" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] focus:outline-none focus:border-neon-blue">
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="min-w-0">
+            <label for="payrollPayCommissionInput" class="block text-cyan-300 font-semibold mb-1.5 text-[10.5px] truncate">Komisi (Rp)</label>
+            <input type="text" inputmode="numeric" id="payrollPayCommissionInput" oninput="handlePayrollCurrencyInput(this)" class="rov-form-control bg-neon-dark border border-cyan-500/40 rounded-xl text-cyan-300 text-[13px] font-bold focus:outline-none focus:border-neon-blue" style="padding:10px;">
+          </div>
+          <div class="min-w-0">
+            <label for="payrollPayBonusInput" class="block text-emerald-300 font-semibold mb-1.5 text-[10.5px] truncate">Bonus (+)</label>
+            <input type="text" inputmode="numeric" id="payrollPayBonusInput" oninput="handlePayrollCurrencyInput(this)" class="rov-form-control bg-neon-dark border border-emerald-500/40 rounded-xl text-emerald-300 text-[13px] font-bold focus:outline-none focus:border-emerald-400" style="padding:10px;">
+          </div>
+          <div class="min-w-0">
+            <label for="payrollPayDeductionInput" class="block text-rose-300 font-semibold mb-1.5 text-[10.5px] truncate">Kasbon (-)</label>
+            <input type="text" inputmode="numeric" id="payrollPayDeductionInput" oninput="handlePayrollCurrencyInput(this)" class="rov-form-control bg-neon-dark border border-rose-500/40 rounded-xl text-rose-300 text-[13px] font-bold focus:outline-none focus:border-rose-400" style="padding:10px;">
+          </div>
+        </div>
+        <div class="px-3.5 py-3 rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-between gap-2">
+          <span class="font-bold text-slate-200 text-xs">Total Gaji Bersih:</span>
+          <strong id="payrollPayNetTotalPreview" class="font-orbitron text-base sm:text-lg font-extrabold text-emerald-400">Rp 0</strong>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollPayMethodSelect" class="block text-slate-300 font-semibold mb-1.5">Metode Bayar</label>
+          <div class="relative">
+            <select id="payrollPayMethodSelect" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue cursor-pointer">
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="Tunai / Cash">Tunai / Cash</option>
+              <option value="E-Wallet">E-Wallet</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+            <i class="fa-solid fa-chevron-down text-[11px] text-cyan-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollPayStatusSelect" class="block text-slate-300 font-semibold mb-1.5">Status</label>
+          <div class="relative">
+            <select id="payrollPayStatusSelect" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue cursor-pointer">
+              <option value="paid">Sudah Dibayar</option>
+              <option value="draft">Draft (Belum Dibayar)</option>
+            </select>
+            <i class="fa-solid fa-chevron-down text-[11px] text-cyan-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollPayNoteInput" class="block text-slate-300 font-semibold mb-1.5">Catatan (Opsional)</label>
+          <input type="text" id="payrollPayNoteInput" placeholder="Cth: Gaji mingguan / bonus target servis" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] focus:outline-none focus:border-neon-blue">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="savePayrollPayout(false)" class="min-h-[44px] py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold cursor-pointer transition">Simpan Saja</button>
+        <button type="button" onclick="savePayrollPayout(true)" class="min-h-[44px] py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition">Simpan &amp; Lihat Slip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bonus / Kasbon Cepat -->
+  <div id="payrollAdjustModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto" onclick="if(event.target===this) closePayrollAdjustModal()">
+    <div class="bg-neon-card p-4 sm:p-6 rounded-2xl border border-amber-500/40 shadow-2xl max-w-md w-full space-y-3.5 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-orbitron font-bold text-white text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-scale-balanced text-amber-400"></i>
+          <span>Catat Bonus / Kasbon</span>
+        </h3>
+        <button type="button" onclick="closePayrollAdjustModal()" class="text-slate-400 hover:text-white cursor-pointer p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="min-w-0">
+          <label for="payrollAdjTechSelect" class="block text-slate-300 font-semibold mb-1.5">Teknisi</label>
+          <div class="relative">
+            <select id="payrollAdjTechSelect" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue cursor-pointer"></select>
+            <i class="fa-solid fa-chevron-down text-[11px] text-amber-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollAdjTypeSelect" class="block text-slate-300 font-semibold mb-1.5">Jenis</label>
+          <div class="relative">
+            <select id="payrollAdjTypeSelect" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue cursor-pointer">
+              <option value="bonus">Bonus / Insentif (+)</option>
+              <option value="deduction">Kasbon / Potongan (-)</option>
+            </select>
+            <i class="fa-solid fa-chevron-down text-[11px] text-amber-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollAdjDateInput" class="block text-slate-300 font-semibold mb-1.5">Tanggal</label>
+          <div class="relative">
+            <input type="date" id="payrollAdjDateInput" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-semibold focus:outline-none focus:border-neon-blue">
+            <i class="fa-regular fa-calendar text-xs text-amber-300/80 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+        <div class="min-w-0">
+          <label for="payrollAdjAmountInput" class="block text-slate-300 font-semibold mb-1.5">Nominal (Rp)</label>
+          <input type="text" inputmode="numeric" id="payrollAdjAmountInput" oninput="this.value=this.value.replace(/[^0-9]/g,'')?parseInt(this.value.replace(/[^0-9]/g,''),10).toLocaleString('id-ID'):''" placeholder="Cth: 100.000" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] font-bold focus:outline-none focus:border-neon-blue">
+        </div>
+        <div class="min-w-0">
+          <label for="payrollAdjNoteInput" class="block text-slate-300 font-semibold mb-1.5">Keterangan</label>
+          <input type="text" id="payrollAdjNoteInput" placeholder="Cth: Kasbon makan / bonus lembur" class="rov-form-control bg-neon-dark border border-neon-border rounded-xl text-white text-[13px] focus:outline-none focus:border-neon-blue">
+        </div>
+      </div>
+      <button type="button" onclick="savePayrollAdjustment()" class="w-full min-h-[44px] py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer transition">Simpan Catatan</button>
+    </div>
+  </div>
+
+  <!-- Modal Preview Slip Gaji -->
+  <div id="payrollSlipModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closePayrollSlipModal()">
+    <div class="bg-neon-card p-5 sm:p-6 rounded-2xl border border-cyan-500/40 shadow-2xl max-w-md w-full space-y-4 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h3 class="font-orbitron font-bold text-white text-sm flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-neon-blue"></i>
+          <span>Preview Slip Gaji</span>
+        </h3>
+        <button type="button" onclick="closePayrollSlipModal()" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="payrollSlipBody" class="bg-neon-dark/90 border border-slate-800 rounded-xl p-4 space-y-2"></div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" onclick="printActivePayrollSlip()" class="py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-300 text-[11px] font-bold cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-print"></i> Cetak
+        </button>
+        <button type="button" onclick="copyActivePayrollSlipWa()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[11px] font-bold cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+          <i class="fa-regular fa-copy"></i> Salin
+        </button>
+        <button type="button" onclick="sendActivePayrollSlipWa()" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer transition inline-flex items-center justify-center gap-1.5">
+          <i class="fa-brands fa-whatsapp"></i> Kirim WA
+        </button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
