@@ -1696,9 +1696,9 @@
           </button>
 
           <!-- Tab Sekunder: Admin (Ringkas & Rapi) -->
-          <button type="button" id="mainNavBtn-admin" onclick="checkAdminAccess()" title="Admin Dashboard" class="shrink-0 py-2.5 px-3 text-[10.5px] sm:text-xs font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer">
-            <i id="mainNavAdminIcon" class="fa-solid fa-lock text-[10.5px] text-cyan-400"></i>
-            <span id="mainNavAdminLabel">Admin</span>
+          <button type="button" id="mainNavBtn-admin" onclick="checkAdminAccess()" title="Admin Dashboard" aria-label="Admin Dashboard" class="shrink-0 py-2.5 px-3.5 text-xs font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-300 hover:text-white cursor-pointer">
+            <i id="mainNavAdminIcon" class="fa-solid fa-user-shield text-sm text-cyan-400"></i>
+            <span id="mainNavAdminLabel" class="hidden">Admin</span>
           </button>
         </nav>
       </div>
@@ -6551,14 +6551,18 @@
       const labelEl = document.getElementById("mainNavAdminLabel");
       if (!iconEl || !labelEl) return;
 
+      const adminBtnEl = document.getElementById("mainNavBtn-admin");
       if (isAdminLoggedIn) {
-        iconEl.className = "fa-solid fa-gauge-high text-xs";
-        labelEl.innerText = currentUserRole === "technician" && activeTechnicianSession
+        const lbl = currentUserRole === "technician" && activeTechnicianSession
           ? `Teknisi (${activeTechnicianSession.name})`
           : "Admin Dashboard";
+        iconEl.className = "fa-solid fa-user-shield text-sm";
+        labelEl.innerText = lbl;
+        if (adminBtnEl) { adminBtnEl.title = lbl; adminBtnEl.setAttribute("aria-label", lbl); }
       } else {
-        iconEl.className = "fa-solid fa-lock text-xs";
+        iconEl.className = "fa-solid fa-user-shield text-sm text-cyan-400";
         labelEl.innerText = "Admin Dashboard";
+        if (adminBtnEl) { adminBtnEl.title = "Admin Dashboard"; adminBtnEl.setAttribute("aria-label", "Admin Dashboard"); }
       }
     }
 
@@ -6902,10 +6906,10 @@
       if (homeBtn && adminBtn) {
         if (tabName === "home") {
           homeBtn.className = "flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer";
-          adminBtn.className = "shrink-0 py-2.5 px-3 text-[10.5px] sm:text-xs font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer";
+          adminBtn.className = "shrink-0 py-2.5 px-3.5 text-xs font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-300 hover:text-white cursor-pointer";
         } else {
           homeBtn.className = "flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 cursor-pointer";
-          adminBtn.className = "shrink-0 py-2.5 px-3 text-[10.5px] sm:text-xs font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_18px_rgba(0,243,255,0.35)] cursor-pointer";
+          adminBtn.className = "shrink-0 py-2.5 px-3.5 text-xs font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_18px_rgba(0,243,255,0.35)] cursor-pointer";
         }
       }
 
