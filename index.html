@@ -880,12 +880,214 @@
       display: none !important;
     }
 
-    body.has-tiktok-dock #tab-admin {
+    /* Saat login admin/teknisi di luar tab Beranda: sembunyikan isi header,
+       sisakan hanya garis indikator terhubung Firebase (#firebaseSyncLineIndicator). */
+    body.has-tiktok-dock:not(.home-fullpage-lock) > header {
+      min-height: 3px;
+      border-bottom: none !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+
+    body.has-tiktok-dock:not(.home-fullpage-lock) > header > div:first-child {
+      display: none !important;
+    }
+
+    body.has-tiktok-dock:not(.home-fullpage-lock) #firebaseSyncLineIndicator {
+      position: relative !important;
+    }
+
+        body.has-tiktok-dock #tab-admin {
       padding-top: 0.25rem;
     }
 
     body.has-tiktok-dock #tab-admin > :not([hidden]) ~ :not([hidden]) {
       margin-top: 0.5rem;
+    }
+
+        /* =====================================================================
+       HALAMAN TAMBAH SERVICE BARU: 1 HALAMAN PENUH TANPA SCROLL
+       ===================================================================== */
+    html.admin-input-fullpage,
+    body.admin-input-fullpage {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden !important;
+      overflow-y: hidden !important;
+      overscroll-behavior: none;
+    }
+
+    body.admin-input-fullpage {
+      display: flex;
+      flex-direction: column;
+      min-height: 0 !important;
+    }
+
+    body.admin-input-fullpage > main {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      padding: clamp(0.35rem, 0.9vh, 0.65rem) 0.55rem clamp(0.25rem, 0.7vh, 0.45rem) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    body.admin-input-fullpage > footer {
+      flex: 0 0 auto !important;
+      padding-top: 0.42rem !important;
+      padding-bottom: calc(5.65rem + env(safe-area-inset-bottom)) !important;
+      font-size: 0.58rem !important;
+      line-height: 1.25 !important;
+      position: relative;
+      z-index: 20;
+    }
+
+    body.admin-input-fullpage #tab-admin {
+      padding-top: 0 !important;
+      width: 100%;
+      flex: 0 1 auto;
+      min-height: 0;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    body.admin-input-fullpage #adminSubTab-input {
+      flex: 0 1 auto;
+      min-height: 0;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+    }
+
+    body.admin-input-fullpage #adminSubTab-input > div {
+      flex: 0 1 auto;
+      min-height: 0;
+      max-height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: clamp(0.5rem, 1.2vh, 0.8rem) 0.65rem !important;
+      border-radius: 1rem !important;
+      gap: clamp(0.38rem, 0.95vh, 0.6rem) !important;
+    }
+
+    body.admin-input-fullpage #adminSubTab-input > div > div:first-child {
+      padding-bottom: clamp(0.28rem, 0.7vh, 0.45rem) !important;
+      flex: 0 0 auto;
+      justify-content: center;
+      position: relative;
+    }
+
+    body.admin-input-fullpage #formTitle {
+      font-size: clamp(0.8rem, 1.55vh, 0.94rem) !important;
+      text-align: center;
+    }
+
+    body.admin-input-fullpage #cancelEditBtn {
+      position: absolute;
+      right: 0;
+    }
+
+    body.admin-input-fullpage #serviceForm {
+      flex: 0 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: clamp(0.38rem, 1vh, 0.65rem) !important;
+    }
+
+    body.admin-input-fullpage #serviceForm > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.admin-input-fullpage #serviceForm .grid.gap-2\.5,
+    body.admin-input-fullpage #serviceForm .grid.gap-2,
+    body.admin-input-fullpage #serviceForm .gap-1\.5 {
+      gap: clamp(0.3rem, 0.75vh, 0.48rem) !important;
+    }
+
+    body.admin-input-fullpage #serviceForm > .grid {
+      gap: clamp(0.38rem, 0.95vh, 0.62rem) !important;
+    }
+
+    body.admin-input-fullpage #serviceForm > .grid > div {
+      padding: clamp(0.45rem, 1.05vh, 0.72rem) 0.6rem !important;
+      border-radius: 0.85rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm .space-y-2 > :not([hidden]) ~ :not([hidden]),
+    body.admin-input-fullpage #serviceForm .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: clamp(0.28rem, 0.72vh, 0.45rem) !important;
+    }
+
+    body.admin-input-fullpage #serviceForm .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.14rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm input[type="text"],
+    body.admin-input-fullpage #serviceForm input[type="tel"],
+    body.admin-input-fullpage #serviceForm select {
+      height: clamp(1.9rem, 3.55vh, 2.38rem) !important;
+      min-height: clamp(1.9rem, 3.55vh, 2.38rem) !important;
+      font-size: clamp(0.76rem, 1.45vh, 0.84rem) !important;
+      padding: 0.2rem 0.6rem !important;
+      border-radius: 0.55rem !important;
+      line-height: 1.2 !important;
+    }
+
+    body.admin-input-fullpage #serviceForm label {
+      font-size: clamp(0.62rem, 1.18vh, 0.68rem) !important;
+      line-height: 1.15 !important;
+    }
+
+    body.admin-input-fullpage #serviceForm .font-orbitron.uppercase {
+      font-size: clamp(0.62rem, 1.18vh, 0.68rem) !important;
+      padding-bottom: clamp(0.22rem, 0.55vh, 0.35rem) !important;
+    }
+
+    body.admin-input-fullpage #liveNetProfit {
+      font-size: clamp(0.74rem, 1.4vh, 0.82rem) !important;
+    }
+
+    body.admin-input-fullpage #inputLunas {
+      width: 1.05rem !important;
+      height: 1.05rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm label:has(#inputLunas) {
+      padding: clamp(0.35rem, 0.82vh, 0.52rem) 0.65rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm label:has(#inputLunas) > span {
+      font-size: clamp(0.68rem, 1.3vh, 0.76rem) !important;
+    }
+
+    body.admin-input-fullpage #statusOptions span,
+    body.admin-input-fullpage #garansiOptions span {
+      min-height: clamp(1.75rem, 3.2vh, 2.15rem) !important;
+      padding: 0.22rem 0.32rem !important;
+      font-size: clamp(0.62rem, 1.18vh, 0.68rem) !important;
+      line-height: 1.15 !important;
+      border-radius: 0.5rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm button[type="submit"],
+    body.admin-input-fullpage #serviceForm button[type="button"][onclick*="switchAdminSubTab"] {
+      min-height: clamp(2.25rem, 4.15vh, 2.75rem) !important;
+      padding: 0.45rem 0.75rem !important;
+      font-size: clamp(0.74rem, 1.4vh, 0.82rem) !important;
+      border-radius: 0.7rem !important;
     }
 
         body.home-popup-editing #tiktokAdminDock {
@@ -6878,9 +7080,13 @@
       const isHome = tabName === "home";
       const resultEl = document.getElementById("searchResultContainer");
       const isResultVisible = isHome && resultEl && !resultEl.classList.contains("hidden");
+      const curAdminSub = (typeof activeAdminSubTab !== "undefined" && activeAdminSubTab) ? activeAdminSubTab : "input";
+      const isAdminInputFull = tabName === "admin" && curAdminSub === "input" && Boolean(typeof isAdminLoggedIn !== "undefined" && isAdminLoggedIn);
       document.documentElement.classList.toggle("home-fullpage-lock", isHome);
       document.body.classList.toggle("home-fullpage-lock", isHome);
       document.body.classList.toggle("home-result-active", Boolean(isResultVisible));
+      document.documentElement.classList.toggle("admin-input-fullpage", isAdminInputFull);
+      document.body.classList.toggle("admin-input-fullpage", isAdminInputFull);
     }
 
     function switchTab(tabName, skipUnsavedCheck = false) {
@@ -7057,6 +7263,7 @@
         tabScrollPositions[`admin:${activeAdminSubTab}`] = window.scrollY || 0;
       }
       activeAdminSubTab = subTab;
+      if (typeof syncHomeFullpageLock === "function") syncHomeFullpageLock(activeMainTab);
       if (typeof syncTiktokAdminDock === "function") syncTiktokAdminDock();
       if (subTab === "finance" && currentUserRole === "technician" && !getActiveTechnicianPermissions().canViewFinance) {
         showCustomAlert("Akses ditolak: Anda tidak memiliki izin melihat laporan keuangan.");
