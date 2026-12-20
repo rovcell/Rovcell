@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="home-fullpage-lock">
 <head>
 
   <meta charset="UTF-8">
@@ -145,6 +145,804 @@
 
     footer {
       padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    /* =====================================================================
+       MODE FULL 1 HALAMAN TANPA GESER (KHUSUS BERANDA & HASIL CEK NOTA)
+       ===================================================================== */
+    html.home-fullpage-lock,
+    body.home-fullpage-lock {
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: hidden !important;
+      scrollbar-gutter: auto;
+      overscroll-behavior: none;
+    }
+
+    body.home-fullpage-lock {
+      display: flex;
+      flex-direction: column;
+      min-height: 0 !important;
+    }
+
+    body.home-fullpage-lock > header {
+      flex: 0 0 auto;
+    }
+
+    /* Header di Beranda disamakan 100% dengan header Daftar Service Pelanggan */
+
+    body.home-fullpage-lock header nav {
+      padding: 0.28rem !important;
+      gap: 0.38rem !important;
+      border-radius: 0.9rem !important;
+    }
+
+    body.home-fullpage-lock #mainNavBtn-home,
+    body.home-fullpage-lock #mainNavBtn-admin {
+      padding-top: clamp(0.42rem, 0.95vh, 0.58rem) !important;
+      padding-bottom: clamp(0.42rem, 0.95vh, 0.58rem) !important;
+      font-size: clamp(0.72rem, 1.5vw, 0.82rem) !important;
+      border-radius: 0.68rem !important;
+    }
+
+    /* Area Konten Utama Full 1 Halaman */
+    body.home-fullpage-lock > main {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      padding-top: clamp(0.45rem, 1.2vh, 0.85rem) !important;
+      padding-bottom: clamp(0.45rem, 1.2vh, 0.8rem) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+    }
+
+    body.home-fullpage-lock #tab-home {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      gap: clamp(0.72rem, 1.9vh, 1.15rem) !important;
+      width: 100%;
+      max-width: 32rem;
+      max-height: 100%;
+      min-height: 0;
+    }
+
+    body.home-fullpage-lock #tab-home > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    /* Form Beranda Rapi & Proporsional */
+    body.home-fullpage-lock #homeSearchHeader {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.45rem, 1.15vh, 0.7rem) !important;
+    }
+    body.home-fullpage-lock #homeSearchHeader.hidden {
+      display: none !important;
+    }
+
+    body.home-fullpage-lock #homeSearchHeader > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.home-fullpage-lock #storeHoursStatusBadge {
+      padding: clamp(0.48rem, 1.15vh, 0.72rem) 1rem !important;
+      gap: 0.22rem !important;
+    }
+
+    body.home-fullpage-lock #storeHoursStatusBadge > span:first-child {
+      font-size: clamp(1.05rem, 2.5vw, 1.28rem);
+      line-height: 1.1 !important;
+    }
+
+    body.home-fullpage-lock #storeHoursTimeLabel {
+      font-size: clamp(0.66rem, 1.4vw, 0.74rem) !important;
+    }
+
+    body.home-fullpage-lock #homeSearchHeader > p {
+      font-size: clamp(0.74rem, 1.5vw, 0.84rem) !important;
+      line-height: 1.4 !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard {
+      padding: clamp(1rem, 2.2vh, 1.35rem) clamp(1rem, 2.8vw, 1.35rem) !important;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(0.8rem, 1.85vh, 1.1rem) !important;
+    }
+    body.home-fullpage-lock #homeSearchCard.hidden {
+      display: none !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard .p-3\.5 {
+      padding: clamp(0.72rem, 1.55vh, 0.95rem) clamp(0.8rem, 2vw, 1rem) !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard .space-y-2 > :not([hidden]) ~ :not([hidden]) {
+      margin-top: clamp(0.35rem, 0.8vh, 0.5rem) !important;
+    }
+
+    body.home-fullpage-lock #searchNotaInput,
+    body.home-fullpage-lock #searchPhonePin {
+      height: clamp(2.65rem, 5.5vh, 3rem) !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard > button[onclick="searchService()"] {
+      height: clamp(2.75rem, 5.8vh, 3.1rem) !important;
+      font-size: clamp(0.8rem, 1.6vw, 0.9rem) !important;
+    }
+
+    body.home-fullpage-lock #recentSearchesContainer {
+      padding-top: 0.6rem !important;
+    }
+
+    body.home-fullpage-lock #recentSearchesContainer > div:last-child {
+      max-height: 2.2rem;
+      overflow: hidden;
+    }
+
+    /* Highlight Layanan Sejajar & Rapi */
+    body.home-fullpage-lock #homeServiceHighlights {
+      padding-top: 0 !important;
+      flex: 0 0 auto;
+    }
+
+    body.home-fullpage-lock #homeServiceHighlights td {
+      padding: clamp(0.45rem, 1vh, 0.62rem) 0.45rem !important;
+    }
+
+    body.home-fullpage-lock #homeServiceHighlights .w-6 {
+      width: clamp(1.55rem, 3.2vh, 1.85rem) !important;
+      height: clamp(1.55rem, 3.2vh, 1.85rem) !important;
+    }
+
+    /* Quick Actions WA & FAQ Sejajar & Rapi */
+    body.home-fullpage-lock #homeQuickActionsRow {
+      gap: 0.6rem !important;
+    }
+
+    body.home-fullpage-lock #homeQuickActionsRow a,
+    body.home-fullpage-lock #homeQuickActionsRow button {
+      padding: clamp(0.55rem, 1.25vh, 0.72rem) 0.85rem !important;
+    }
+
+    /* =====================================================================
+       HASIL CEK NOTA: PROPORSIONAL & SEJAJAR SESUAI REFERENSI LAYAR HP
+       ===================================================================== */
+    body.home-fullpage-lock.home-result-active > main {
+      justify-content: flex-start !important;
+      padding-top: clamp(0.42rem, 1vh, 0.72rem) !important;
+    }
+
+    body.home-fullpage-lock.home-result-active #tab-home {
+      height: 100%;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      justify-content: flex-start !important;
+      gap: 0.75rem !important;
+    }
+
+    body.home-fullpage-lock.home-result-active #searchResultContainer {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex !important;
+      flex-direction: column;
+    }
+
+    body.home-fullpage-lock #searchResultContainer > div {
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 28rem !important;
+      margin-left: auto;
+      margin-right: auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer > div > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-topbar {
+      flex: 0 0 auto;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-topbar button,
+    body.home-fullpage-lock #searchResultContainer .rov-res-topbar > div {
+      padding: 0.36rem 0.85rem !important;
+      font-size: 0.76rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer > div > .rov-res-outer {
+      flex: 0 0 auto;
+      margin-top: auto !important;
+      margin-bottom: auto !important;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 0.45rem !important;
+      border-radius: 1.5rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-inner {
+      flex: 0 0 auto;
+      min-height: 0;
+      padding: 0.9rem 0.95rem !important;
+      border-radius: 1.15rem !important;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-inner > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-header > div,
+    body.home-fullpage-lock #searchResultContainer .rov-res-header > span {
+      padding: 0.25rem 0.82rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-header .font-orbitron {
+      font-size: 0.95rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-header > span {
+      font-size: 0.75rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-stepper {
+      padding: 0.95rem 0.7rem !important;
+      border-radius: 0.95rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-stepper-icon {
+      width: 2.15rem !important;
+      height: 2.15rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-stepper-icon i {
+      font-size: 0.82rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-stepper-line {
+      top: 1.07rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-stepper-label {
+      font-size: 0.7rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-details {
+      flex: 0 0 auto;
+      min-height: 0;
+      display: block;
+      border-radius: 0.95rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-detail-row {
+      padding: 0.58rem 0.85rem !important;
+      font-size: 0.8rem !important;
+      line-height: 1.3 !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-detail-row strong {
+      font-size: 0.82rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-detail-val {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-cost {
+      border-radius: 0.95rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-cost-row {
+      padding: 0.64rem 0.85rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-cost-row > span {
+      font-size: 0.8rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-cost-amount {
+      font-size: 1.2rem !important;
+      line-height: 1.15 !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-actions {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem !important;
+      padding-top: 0 !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-actions > * {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-btn-qris {
+      padding-top: 0.58rem !important;
+      padding-bottom: 0.58rem !important;
+      font-size: 0.84rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-btn-row {
+      gap: 0.6rem !important;
+    }
+
+    body.home-fullpage-lock #searchResultContainer .rov-res-btn-sub {
+      padding-top: 0.64rem !important;
+      padding-bottom: 0.64rem !important;
+      font-size: 0.84rem !important;
+    }
+
+    /* Penyesuaian Posisi & Ukuran Kustom dari Pengaturan Admin */
+    :root {
+      --rov-home-offset-y: 0px;
+      --rov-home-scale: 1;
+      --rov-home-card-y: 0px;
+      --rov-home-highlights-y: 0px;
+      --rov-home-wa-y: 0px;
+      --rov-res-topbar-y: 0px;
+      --rov-res-card-y: 0px;
+      --rov-res-card-scale: 1;
+      --rov-res-card-width: 448px;
+      --rov-res-highlights-y: 0px;
+    }
+
+    body.home-fullpage-lock:not(.home-result-active) #tab-home {
+      transform: translateY(var(--rov-home-offset-y)) scale(var(--rov-home-scale));
+      transform-origin: top center;
+    }
+
+    body.home-fullpage-lock:not(.home-result-active) #homeSearchCard {
+      transform: translateY(var(--rov-home-card-y));
+    }
+
+    body.home-fullpage-lock:not(.home-result-active) #homeServiceHighlights {
+      transform: translateY(var(--rov-home-highlights-y));
+    }
+
+    body.home-fullpage-lock:not(.home-result-active) #homeQuickActionsRow {
+      transform: translateY(var(--rov-home-wa-y));
+    }
+
+    body.home-fullpage-lock.home-result-active #searchResultContainer > div {
+      max-width: var(--rov-res-card-width) !important;
+    }
+
+    body.home-fullpage-lock.home-result-active #searchResultContainer .rov-res-topbar {
+      transform: translateY(var(--rov-res-topbar-y));
+    }
+
+    body.home-fullpage-lock.home-result-active #searchResultContainer > div > .rov-res-outer {
+      transform: translateY(var(--rov-res-card-y)) scale(var(--rov-res-card-scale));
+      transform-origin: center center;
+    }
+
+    body.home-fullpage-lock.home-result-active #homeServiceHighlights {
+      transform: translateY(var(--rov-res-highlights-y));
+    }
+
+    /* Mode Pop-Up Edit Langsung Per Bagian di Halaman Utama & Hasil Cek Nota */
+    body.home-popup-editing .rov-live-edit-selected {
+      outline: 2px dashed #22d3ee !important;
+      outline-offset: 4px;
+      border-radius: 1rem;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.28) !important;
+      cursor: grab !important;
+      touch-action: none !important;
+    }
+
+    body.home-popup-editing .rov-live-edit-selected.rov-live-dragging {
+      cursor: grabbing !important;
+      outline-style: solid !important;
+    }
+
+    body.home-popup-editing .rov-live-edit-target {
+      transition: outline-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #homeLayoutPopupEditor {
+      bottom: calc(0.75rem + env(safe-area-inset-bottom));
+      max-width: 26rem;
+      width: calc(100% - 1.25rem);
+    }
+
+    /* =====================================================================
+       SENTUHAN VISUAL PWA PROFESIONAL (NATIVE APP-GRADE GLASS & DEPTH)
+       ===================================================================== */
+    body.home-fullpage-lock {
+      background-color: #02060e;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* App Bar Atas Glassmorphic */
+    body.home-fullpage-lock > header {
+      background: linear-gradient(180deg, rgba(4, 10, 20, 0.92) 0%, rgba(5, 13, 26, 0.78) 100%) !important;
+      backdrop-filter: blur(20px) saturate(155%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
+      border-bottom: 1px solid rgba(var(--theme-accent-rgb), 0.16) !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38), inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+
+    body.home-fullpage-lock #headerSocialLinksRow a {
+      border-radius: 9999px !important;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease !important;
+    }
+
+    body.home-fullpage-lock #headerSocialLinksRow a:active {
+      transform: scale(0.96);
+    }
+
+    /* Segmented Nav Control seperti Aplikasi Native */
+    body.home-fullpage-lock header nav {
+      background: rgba(2, 8, 18, 0.86) !important;
+      border: 1px solid rgba(var(--theme-accent-rgb), 0.24) !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+      border-radius: 1rem !important;
+    }
+
+    body.home-fullpage-lock #mainNavBtn-home,
+    body.home-fullpage-lock #mainNavBtn-admin {
+      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.18s ease !important;
+    }
+
+    body.home-fullpage-lock #mainNavBtn-home:active,
+    body.home-fullpage-lock #mainNavBtn-admin:active {
+      transform: scale(0.975);
+    }
+
+    /* Widget Status Toko (Glass Pill Card) */
+    body.home-fullpage-lock #storeHoursStatusBadge {
+      border-radius: 1.1rem !important;
+      border: 1px solid rgba(52, 211, 153, 0.24) !important;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, rgba(6, 78, 59, 0.08) 100%) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Kartu Pencarian Utama (Elevated PWA Card) */
+    body.home-fullpage-lock #homeSearchCard {
+      border-radius: 1.375rem !important;
+      background: linear-gradient(180deg, rgba(10, 22, 40, 0.88) 0%, rgba(6, 14, 27, 0.92) 100%) !important;
+      border: 1px solid rgba(var(--theme-accent-rgb), 0.26) !important;
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.52),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+      backdrop-filter: blur(18px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard > div:first-child {
+      border-radius: 1rem !important;
+      background: rgba(3, 9, 19, 0.72) !important;
+      border: 1px solid rgba(148, 163, 184, 0.14) !important;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    body.home-fullpage-lock #searchNotaInput,
+    body.home-fullpage-lock #searchPhonePin {
+      border-radius: 0.85rem !important;
+      background: rgba(2, 7, 16, 0.85) !important;
+      border-color: rgba(var(--theme-accent-rgb), 0.22) !important;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
+    }
+
+    body.home-fullpage-lock #searchNotaInput:focus,
+    body.home-fullpage-lock #searchPhonePin:focus {
+      border-color: rgba(var(--theme-accent-rgb), 0.85) !important;
+      background: rgba(4, 12, 26, 0.95) !important;
+      box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb), 0.18), 0 0 16px rgba(var(--theme-accent-rgb), 0.14) !important;
+    }
+
+    /* Tombol Utama Cek Nota Service (Tactile CTA) */
+    body.home-fullpage-lock #homeSearchCard > button[onclick="searchService()"] {
+      border-radius: 0.95rem !important;
+      border: 1px solid rgba(var(--theme-accent-rgb), 0.6) !important;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.42),
+        0 0 18px rgba(var(--theme-accent-rgb), 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      letter-spacing: 0.02em;
+      transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.18s ease !important;
+    }
+
+    body.home-fullpage-lock #homeSearchCard > button[onclick="searchService()"]:active {
+      transform: scale(0.98);
+      filter: brightness(1.08);
+    }
+
+    /* Strip Keunggulan Layanan (Clean Glass Bar) */
+    body.home-fullpage-lock #homeServiceHighlights .service-highlight-table {
+      border-radius: 1.05rem !important;
+      background: linear-gradient(180deg, rgba(10, 22, 40, 0.72) 0%, rgba(5, 13, 24, 0.82) 100%) !important;
+      border: 1px solid rgba(var(--theme-accent-rgb), 0.2) !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Tile Tombol Bawah (Tanya Estimasi WA & FAQ) */
+    body.home-fullpage-lock #homeQuickActionsRow a,
+    body.home-fullpage-lock #homeQuickActionsRow button {
+      border-radius: 1rem !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+      transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease !important;
+    }
+
+    body.home-fullpage-lock #homeQuickActionsRow a:active,
+    body.home-fullpage-lock #homeQuickActionsRow button:active {
+      transform: scale(0.97);
+    }
+
+    /* Footer Minimal Transparan */
+    body.home-fullpage-lock > footer {
+      background: rgba(3, 8, 16, 0.78) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(var(--theme-accent-rgb), 0.12) !important;
+      letter-spacing: 0.08em;
+    }
+
+        /* =====================================================================
+       DOCK BAWAH ALA TIKTOK (AKTIF SAAT ADMIN LOGIN)
+       ===================================================================== */
+    #tiktokAdminDock {
+      padding-top: 10px;
+      padding-bottom: calc(14px + env(safe-area-inset-bottom));
+      background: rgba(0, 0, 0, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    #tiktokAdminDock .tt-dock-btn {
+      position: relative;
+      min-height: 48px;
+      color: rgba(255, 255, 255, 0.62);
+      transition: transform 0.14s ease, color 0.18s ease;
+    }
+
+    #tiktokAdminDock .tt-dock-btn:active {
+      transform: scale(0.92);
+    }
+
+    #tiktokAdminDock .tt-dock-btn.tt-active {
+      color: #ffffff !important;
+    }
+
+    #tiktokAdminDock .tt-dock-btn.tt-active i {
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+    }
+
+    #tiktokAdminDock .tt-plus-btn {
+      position: relative;
+      width: 48px;
+      height: 33px;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        -3px 0 0 #25f4ee,
+        3px 0 0 #fe2c55;
+      transition: transform 0.14s ease, box-shadow 0.18s ease;
+    }
+
+    #tiktokAdminDock .tt-plus-btn:active {
+      transform: scale(0.92);
+    }
+
+    #tiktokAdminDock .tt-plus-btn.tt-active {
+      box-shadow:
+        -3.5px 0 0 #00f3ff,
+        3.5px 0 0 #ff2d78,
+        0 0 20px rgba(0, 243, 255, 0.55);
+    }
+
+    #tiktokAdminDock .tt-admin-avatar {
+      position: relative;
+      width: 22px;
+      height: 21px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.62);
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    #tiktokAdminDock .tt-dock-btn.tt-active .tt-admin-avatar {
+      border-color: #ffffff;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+    }
+
+    #tiktokAdminDock .tt-admin-dot {
+      position: absolute;
+      top: -2.5px;
+      right: -2.5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1.5px solid #000000;
+    }
+
+    #tiktokAdminDock .tt-dock-btn.tt-active .tt-admin-dot {
+      background: #ffffff;
+    }
+
+    #tiktokAdminCardPopup {
+      bottom: calc(5.15rem + env(safe-area-inset-bottom));
+      right: calc(0.75rem + env(safe-area-inset-right));
+      background: linear-gradient(180deg, rgba(8, 20, 38, 0.96) 0%, rgba(4, 11, 22, 0.98) 100%);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(var(--theme-accent-rgb), 0.35);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+        body.has-tiktok-dock > footer {
+      padding-bottom: calc(5.4rem + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.home-fullpage-lock.has-tiktok-dock > footer {
+      padding-top: 0.45rem !important;
+      padding-bottom: calc(5.65rem + env(safe-area-inset-bottom)) !important;
+    }
+
+    body.has-tiktok-dock #scrollToTopServicePopup {
+      bottom: calc(5.6rem + env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Sembunyikan nav atas, kartu Buku Service & sub-menu admin saat login (sudah ada di dock bawah).
+       Garis indikator #firebaseSyncLineIndicator tetap tampil! */
+    body.has-tiktok-dock header nav,
+    body.has-tiktok-dock #adminHeaderTopCard,
+    body.has-tiktok-dock #adminSubMenuBar {
+      display: none !important;
+    }
+
+    body.has-tiktok-dock #tab-admin {
+      padding-top: 0.25rem;
+    }
+
+    body.has-tiktok-dock #tab-admin > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 0.5rem;
+    }
+
+        body.home-popup-editing #tiktokAdminDock {
+      display: none !important;
+    }
+
+        /* Footer Ringkas di Halaman Utama */
+    body.home-fullpage-lock > footer {
+      flex: 0 0 auto;
+      padding: 0.38rem 0.75rem calc(0.38rem + env(safe-area-inset-bottom)) !important;
+      font-size: 0.64rem !important;
+      line-height: 1.2 !important;
+    }
+
+    /* Penyesuaian Tambahan untuk Layar Pendek (HP kecil / Laptop pendek) */
+    @media (max-height: 700px) {
+      body.home-fullpage-lock > header > div {
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.32rem !important;
+        gap: 0.25rem !important;
+      }
+      body.home-fullpage-lock #headerBrandTitle {
+        font-size: 1.48rem;
+      }
+      body.home-fullpage-lock #headerSocialLinksRow a {
+        padding-top: 0.16rem !important;
+        padding-bottom: 0.16rem !important;
+      }
+      body.home-fullpage-lock #mainNavBtn-home,
+      body.home-fullpage-lock #mainNavBtn-admin {
+        padding-top: 0.32rem !important;
+        padding-bottom: 0.32rem !important;
+      }
+      body.home-fullpage-lock #tab-home {
+        gap: 0.48rem !important;
+      }
+      body.home-fullpage-lock #homeSearchHeader > p {
+        display: none !important;
+      }
+      body.home-fullpage-lock #storeHoursStatusBadge {
+        padding: 0.3rem 0.75rem !important;
+      }
+      body.home-fullpage-lock #homeSearchCard {
+        padding: 0.68rem 0.8rem !important;
+        gap: 0.55rem !important;
+      }
+      body.home-fullpage-lock #homeSearchCard .p-3\.5 {
+        padding: 0.52rem 0.66rem !important;
+      }
+      body.home-fullpage-lock #searchNotaInput,
+      body.home-fullpage-lock #searchPhonePin {
+        height: 2.35rem !important;
+      }
+      body.home-fullpage-lock #homeSearchCard > button[onclick="searchService()"] {
+        height: 2.45rem !important;
+      }
+      body.home-fullpage-lock #searchResultContainer .rov-res-inner {
+        padding: 0.55rem 0.68rem !important;
+        gap: 0.36rem !important;
+      }
+      body.home-fullpage-lock #searchResultContainer .rov-res-stepper {
+        padding: 0.48rem 0.45rem !important;
+      }
+      body.home-fullpage-lock #searchResultContainer .rov-res-detail-row {
+        padding: 0.32rem 0.62rem !important;
+        font-size: 0.7rem !important;
+      }
+      body.home-fullpage-lock #searchResultContainer .rov-res-cost-row {
+        padding: 0.34rem 0.62rem !important;
+      }
+      body.home-fullpage-lock #homeServiceHighlights td {
+        padding: 0.28rem 0.28rem !important;
+      }
+      body.home-fullpage-lock #homeServiceHighlights .w-6 {
+        display: none !important;
+      }
+      body.home-fullpage-lock.home-result-active #homeServiceHighlights {
+        display: none !important;
+      }
+      body.home-fullpage-lock > footer {
+        padding: 0.24rem 0.5rem calc(0.24rem + env(safe-area-inset-bottom)) !important;
+        font-size: 0.58rem !important;
+      }
+    }
+
+    @media (max-height: 600px) {
+      body.home-fullpage-lock #headerSocialLinksRow {
+        display: none !important;
+      }
+      body.home-fullpage-lock #homeServiceHighlights {
+        display: none !important;
+      }
     }
 
     @media (min-width: 640px) {
@@ -813,7 +1611,7 @@
   </script>
 </head>
 
-<body class="circuit-bg min-h-screen flex flex-col relative">
+<body class="circuit-bg min-h-screen flex flex-col relative home-fullpage-lock">
 
   <!-- Background Hitam Beranimasi Khusus Halaman Cek Status Service -->
   <div id="homeAnimatedBg" aria-hidden="true">
@@ -1166,7 +1964,7 @@
     <!-- SECTION: ADMIN DASHBOARD -->
     <section id="tab-admin" class="hidden space-y-3.5 sm:space-y-4">
       <!-- Header Admin Compact Minimalist Card -->
-      <div class="relative overflow-hidden bg-[#060f1d]/92 p-3 sm:px-4 sm:py-3.5 rounded-2xl border border-slate-700/75 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md space-y-2.5">
+      <div id="adminHeaderTopCard" class="relative overflow-hidden bg-[#060f1d]/92 p-3 sm:px-4 sm:py-3.5 rounded-2xl border border-slate-700/75 shadow-[0_10px_28px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md space-y-2.5">
         <div class="flex items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="w-1 h-7 rounded-full bg-gradient-to-b from-cyan-400 to-sky-500/40 shrink-0"></span>
@@ -1199,7 +1997,7 @@
       </div>
 
       <!-- Navigasi 3 Sub-Menu Admin (Model Dark-Glass Berlabel + Indikator Aktif) -->
-      <div class="grid grid-cols-3 gap-1.5 bg-neon-dark/90 p-1.5 rounded-2xl border border-neon-border shadow-[0_6px_22px_rgba(0,0,0,0.45)] backdrop-blur-md">
+      <div id="adminSubMenuBar" class="grid grid-cols-3 gap-1.5 bg-neon-dark/90 p-1.5 rounded-2xl border border-neon-border shadow-[0_6px_22px_rgba(0,0,0,0.45)] backdrop-blur-md">
         <button type="button" id="subTabBtn-input" onclick="switchAdminSubTab('input')" title="Tambah Service Baru" aria-label="Tambah Service Baru" class="group relative py-2 px-1.5 sm:px-3 rounded-xl font-orbitron text-[10px] sm:text-xs font-bold transition-all duration-200 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 bg-neon-blue/15 text-neon-blue border border-neon-blue/60 shadow-[0_0_14px_rgba(var(--theme-accent-rgb),0.2)] cursor-pointer">
           <i class="fa-solid fa-plus-circle text-sm sm:text-base transition-transform duration-200 group-hover:scale-110 shrink-0"></i>
           <span class="truncate">Tambah Service</span>
@@ -2940,9 +3738,31 @@
         </div>
 
         <!-- Panel 8: Pengaturan Halaman Utama (Header, Jam Operasional, WA Estimasi, FAQ) -->
-        <div id="profPanel-home" class="hidden space-y-3.5">
+        <div id="profPanel-home" class="hidden space-y-3">
+          <!-- Sub-Tab Pengaturan Halaman Utama -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button type="button" id="homeSubTabBtn-header" onclick="switchHomeSettingsSubTab('header')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-neon-blue text-neon-dark shadow-[0_0_12px_rgba(0,243,255,0.3)] cursor-pointer transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-heading text-[10px]"></i><span>Header</span>
+            </button>
+            <button type="button" id="homeSubTabBtn-hours" onclick="switchHomeSettingsSubTab('hours')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-clock text-[10px] text-cyan-400"></i><span>Jam Toko</span>
+            </button>
+            <button type="button" id="homeSubTabBtn-wa" onclick="switchHomeSettingsSubTab('wa')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer transition inline-flex items-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-[10px] text-emerald-400"></i><span>WA Estimasi</span>
+            </button>
+            <button type="button" id="homeSubTabBtn-faq" onclick="switchHomeSettingsSubTab('faq')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-question text-[10px] text-cyan-400"></i><span>FAQ</span>
+            </button>
+            <button type="button" id="homeSubTabBtn-layout" onclick="switchHomeSettingsSubTab('layout')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-up-down-left-right text-[10px] text-cyan-400"></i><span>Posisi &amp; Ukuran</span>
+            </button>
+            <button type="button" id="homeSubTabBtn-dock" onclick="switchHomeSettingsSubTab('dock')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer transition inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-grip text-[10px] text-cyan-400"></i><span>Dock Admin</span>
+            </button>
+          </div>
+
           <!-- 0. Pengaturan Header Toko -->
-          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
+          <div id="homeSubTab-header" class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-heading"></i> Header Toko
@@ -3040,7 +3860,7 @@
           </div>
 
           <!-- 1. Jam Operasional & Status Toko -->
-          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
+          <div id="homeSubTab-hours" class="hidden bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-clock"></i> Jam Operasional &amp; Status Toko
@@ -3109,7 +3929,7 @@
           </div>
 
           <!-- 2. Tombol Konsultasi & Cek Estimasi via WhatsApp -->
-          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
+          <div id="homeSubTab-wa" class="hidden bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
               <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-brands fa-whatsapp"></i> Tombol Konsultasi Estimasi WA
@@ -3141,7 +3961,7 @@
           </div>
 
           <!-- 3. FAQ & Ketentuan Garansi Singkat -->
-          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
+          <div id="homeSubTab-faq" class="hidden bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-shield-halved"></i> FAQ &amp; Ketentuan Garansi
@@ -3173,6 +3993,157 @@
                 <input type="text" id="homeFaq3QInput" placeholder="Judul pertanyaan 3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                 <textarea id="homeFaq3AInput" rows="2" placeholder="Jawaban 3 (kosongkan pertanyaan untuk menyembunyikan)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue"></textarea>
               </div>
+            </div>
+          </div>
+
+          <!-- 5. Posisi & Ukuran Tampilan (Beranda & Hasil Cek Nota) -->
+          <div id="homeSubTab-layout" class="hidden bg-neon-dark/80 p-3.5 rounded-xl border border-cyan-500/35 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-up-down-left-right text-neon-blue"></i>
+                <span>5. Posisi &amp; Ukuran Tampilan</span>
+              </div>
+              <button type="button" onclick="resetHomeLayoutSliders()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[10px] font-semibold cursor-pointer transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Reset Posisi
+              </button>
+            </div>
+            <p class="text-[10.5px] text-slate-400 leading-relaxed">
+              Geser slider untuk mengatur posisi atas/bawah dan ukuran tampilan <strong>Halaman Utama</strong> maupun <strong>Hasil Cek Nota</strong> secara langsung, lalu klik <em>Simpan Pengaturan Beranda</em>.
+            </p>
+
+            <!-- Tombol Buka Mode Pop-Up Edit Langsung Per Bagian -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="openHomeLayoutPopupEditor('home')" class="w-full py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
+                <i class="fa-solid fa-sliders text-neon-blue"></i>
+                <span>Edit Langsung Halaman Utama</span>
+              </button>
+              <button type="button" onclick="openHomeLayoutPopupEditor('result')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
+                <i class="fa-solid fa-receipt text-emerald-400"></i>
+                <span>Edit Langsung Hasil Cek Nota</span>
+              </button>
+            </div>
+            <p class="text-[10px] text-slate-400 leading-snug">
+              Klik tombol di atas untuk membuka <strong>pop-up edit per bagian</strong> langsung di halaman asli (bisa geser langsung atau pakai slider).
+            </p>
+
+            <!-- Sub-bagian A: Halaman Utama -->
+            <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2.5">
+              <div class="text-[10.5px] font-bold text-cyan-300">Halaman Utama (Form Cek Status)</div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutHomeOffsetYInput" class="text-slate-300">Posisi Seluruh Isi</label>
+                    <span id="layoutHomeOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutHomeOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutHomeScaleInput" class="text-slate-300">Ukuran / Skala Isi</label>
+                    <span id="layoutHomeScaleLabel" class="font-mono text-cyan-300">100%</span>
+                  </div>
+                  <input type="range" id="layoutHomeScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutHomeCardOffsetYInput" class="text-slate-300">Posisi Form Cari Nota</label>
+                    <span id="layoutHomeCardOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutHomeCardOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutHomeHighlightsOffsetYInput" class="text-slate-300">Posisi Keunggulan</label>
+                    <span id="layoutHomeHighlightsOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutHomeHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                </div>
+                <div class="space-y-1 sm:col-span-2">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutHomeWaOffsetYInput" class="text-slate-300">Posisi Tombol WA &amp; FAQ</label>
+                    <span id="layoutHomeWaOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutHomeWaOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-bagian B: Hasil Cek Nota -->
+            <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2.5">
+              <div class="text-[10.5px] font-bold text-emerald-300">Hasil Cek Nota</div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutResTopbarOffsetYInput" class="text-slate-300">Posisi Cek Nota &amp; Live</label>
+                    <span id="layoutResTopbarOffsetYLabel" class="font-mono text-emerald-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutResTopbarOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutResCardOffsetYInput" class="text-slate-300">Posisi Kartu Nota</label>
+                    <span id="layoutResCardOffsetYLabel" class="font-mono text-emerald-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutResCardOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutResCardScaleInput" class="text-slate-300">Ukuran Kartu Nota</label>
+                    <span id="layoutResCardScaleLabel" class="font-mono text-emerald-300">100%</span>
+                  </div>
+                  <input type="range" id="layoutResCardScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutResCardWidthInput" class="text-slate-300">Lebar Maks. Kartu Nota</label>
+                    <span id="layoutResCardWidthLabel" class="font-mono text-emerald-300">448px</span>
+                  </div>
+                  <input type="range" id="layoutResCardWidthInput" min="320" max="560" step="4" value="448" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                </div>
+                <div class="space-y-1 sm:col-span-2">
+                  <div class="flex justify-between text-[10.5px]">
+                    <label for="layoutResHighlightsOffsetYInput" class="text-slate-300">Posisi Keunggulan (Saat Hasil Nota Tampil)</label>
+                    <span id="layoutResHighlightsOffsetYLabel" class="font-mono text-emerald-300">0px</span>
+                  </div>
+                  <input type="range" id="layoutResHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Pengaturan Tombol Cepat Dock Admin -->
+          <div id="homeSubTab-dock" class="hidden bg-neon-dark/80 p-3.5 rounded-xl border border-cyan-500/35 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
+                <i class="fa-solid fa-grip text-neon-blue"></i>
+                <span>6. Tombol Cepat Dock Admin</span>
+              </div>
+              <button type="button" onclick="resetDockSlotsSettings()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[10px] font-semibold cursor-pointer transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i>Reset Dock
+              </button>
+            </div>
+            <p class="text-[10.5px] text-slate-400 leading-relaxed">
+              Pilih menu dan ubah label pendek untuk masing-masing dari <strong>5 tombol cepat di dock bawah</strong> saat admin/teknisi login, lalu klik <em>Simpan Pengaturan Beranda</em>.
+            </p>
+            <div id="dockSlotsSettingsList" class="space-y-2"></div>
+
+            <!-- Pengaturan Isi Menu Pop-Up Kartu Admin (Dock ke-5) -->
+            <div class="pt-2.5 border-t border-slate-800/90 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-id-card-clip text-emerald-400"></i>
+                  <span>Isi Pop-Up Kartu Admin (Dock ke-5)</span>
+                </div>
+                <button type="button" onclick="resetAdminCardItemsSettings()" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[9.5px] font-semibold cursor-pointer transition">
+                  Reset Isi
+                </button>
+              </div>
+              <p class="text-[10px] text-slate-400 leading-snug">
+                Atur tombol menu, label, dan tampil/sembunyikan isi yang muncul saat <strong>Dock ke-5 (Kartu Admin)</strong> diklik.
+              </p>
+              <div id="adminCardItemsSettingsList" class="space-y-1.5"></div>
             </div>
           </div>
 
@@ -3301,9 +4272,100 @@
     <div>&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</div>
   </footer>
 
+  <!-- Dock Bawah Ala TikTok (Muncul Otomatis Saat Login Admin) -->
+  <nav id="tiktokAdminDock" aria-label="Menu Cepat Admin" class="hidden fixed bottom-0 inset-x-0 z-40 px-1">
+    <div class="max-w-lg mx-auto grid grid-cols-5 items-center">
+      <!-- 1. Beranda -->
+      <button type="button" id="ttDockBtn-home" onclick="tiktokDockGo('home')" class="tt-dock-btn flex flex-col items-center justify-center gap-[3px] cursor-pointer">
+        <i class="fa-solid fa-house text-[21px] leading-none"></i>
+        <span class="text-[10px] font-semibold tracking-tight leading-none">Beranda</span>
+      </button>
+
+      <!-- 2. Daftar Service Pelanggan -->
+      <button type="button" id="ttDockBtn-list" onclick="tiktokDockGo('list')" class="tt-dock-btn flex flex-col items-center justify-center gap-[3px] cursor-pointer">
+        <i class="fa-solid fa-rectangle-list text-[21px] leading-none"></i>
+        <span class="text-[10px] font-semibold tracking-tight leading-none">Service</span>
+      </button>
+
+      <!-- 3. Tambah Service (Tombol + Tengah Ala TikTok) -->
+      <button type="button" id="ttDockBtn-input" onclick="tiktokDockGo('input')" title="Tambah Service Baru" aria-label="Tambah Service Baru" class="flex flex-col items-center justify-center min-h-[48px] cursor-pointer">
+        <span id="ttDockPlusPill" class="tt-plus-btn">
+          <i class="fa-solid fa-plus text-[17px] font-black leading-none"></i>
+        </span>
+      </button>
+
+      <!-- 4. Keuangan -->
+      <button type="button" id="ttDockBtn-finance" onclick="tiktokDockGo('finance')" class="tt-dock-btn flex flex-col items-center justify-center gap-[3px] cursor-pointer">
+        <i class="fa-solid fa-wallet text-[21px] leading-none"></i>
+        <span class="text-[10px] font-semibold tracking-tight leading-none">Keuangan</span>
+      </button>
+
+      <!-- 5. Kartu Admin -->
+      <button type="button" id="ttDockBtn-settings" onclick="tiktokDockGo('settings')" class="tt-dock-btn flex flex-col items-center justify-center gap-[3px] cursor-pointer">
+        <span class="tt-admin-avatar">
+          <i class="fa-solid fa-user-shield text-[11px] leading-none"></i>
+          <span class="tt-admin-dot"></span>
+        </span>
+        <span id="ttDockAdminLabel" class="text-[10px] font-semibold tracking-tight leading-none">Admin</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Pop-Up Kartu Admin (Dibuka dari Ikon Admin di Dock Bawah) -->
+  <div id="tiktokAdminCardPopup" class="hidden fixed z-50 w-[min(calc(100vw-1.5rem),22rem)] rounded-3xl p-4 sm:p-5 space-y-3.5">
+    <div class="flex items-center gap-3.5 pb-3.5 border-b border-slate-800/90">
+      <div class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/25 via-sky-500/20 to-emerald-500/25 border border-cyan-400/50 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-user-shield text-neon-blue text-2xl"></i>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#050d1a]"></span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div id="ttCardUserName" class="text-base font-orbitron font-bold text-white truncate">Admin Rovcell</div>
+        <div class="flex items-center gap-2 mt-1">
+          <span id="ttCardUserRole" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/35 text-[10.5px] font-bold text-cyan-300 uppercase tracking-wider">Administrator</span>
+          <span class="text-xs text-emerald-400 font-semibold">Online</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="tiktokAdminCardMenuList" class="space-y-2"></div>
+  </div>
+
+  <!-- Pop-Up Edit Posisi & Ukuran Langsung Per Bagian (Halaman Utama & Hasil Cek Nota) -->
+  <div id="homeLayoutPopupEditor" class="hidden fixed left-1/2 -translate-x-1/2 z-[60] rounded-2xl bg-[#04101d]/95 border border-cyan-400/65 shadow-[0_14px_40px_rgba(0,0,0,0.78)] backdrop-blur-xl p-3 space-y-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <div id="homeLayoutPopupDragHandle" title="Geser pop-up ini" class="flex items-center gap-2 min-w-0 flex-1 py-0.5 cursor-grab active:cursor-grabbing select-none touch-none">
+        <i class="fa-solid fa-grip-vertical text-slate-400 text-[11px] shrink-0"></i>
+        <i class="fa-solid fa-up-down-left-right text-neon-blue text-xs shrink-0"></i>
+        <span class="text-xs font-orbitron font-bold text-white truncate">Edit Tata Letak</span>
+      </div>
+      <div class="inline-flex p-0.5 rounded-lg bg-slate-900 border border-slate-700/80 gap-0.5 shrink-0">
+        <button type="button" id="popupLayoutMode-home" onclick="switchHomeLayoutPopupMode('home')" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-400 text-[#04101d] cursor-pointer transition">Beranda</button>
+        <button type="button" id="popupLayoutMode-result" onclick="switchHomeLayoutPopupMode('result')" class="px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer transition">Hasil Nota</button>
+      </div>
+    </div>
+
+    <!-- Pilih Bagian Yang Diedit -->
+    <div id="popupLayoutSectionChips" class="flex flex-wrap gap-1.5"></div>
+
+    <!-- Kontrol Slider Dinamis Untuk Bagian Terpilih -->
+    <div id="popupLayoutControls" class="p-2.5 rounded-xl bg-slate-900/85 border border-slate-800 space-y-2"></div>
+
+    <div class="flex items-center justify-between gap-2 pt-0.5">
+      <button type="button" onclick="resetCurrentPopupSection()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[10.5px] font-semibold cursor-pointer transition">
+        <i class="fa-solid fa-rotate-left mr-1"></i>Reset Bagian
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="closeHomeLayoutPopupEditor(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10.5px] font-semibold cursor-pointer transition">Tutup</button>
+        <button type="button" onclick="saveHomeLayoutFromPopup()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10.5px] font-extrabold cursor-pointer transition flex items-center gap-1">
+          <i class="fa-solid fa-floppy-disk"></i><span>Simpan</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Popup Tombol Ke Atas Cepat di Halaman Daftar Service Pelanggan (Tengah Bawah & Dapat Digeser) -->
   <div id="scrollToTopServicePopup" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden opacity-0 translate-y-4 pointer-events-none transition-opacity duration-300 ease-out touch-none select-none">
-    <button type="button" id="scrollToTopServiceBtn" aria-label="Kembali ke atas daftar service (geser untuk memindahkan posisi)" title="Klik untuk ke atas / Geser untuk memindahkan posisi" class="group flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark font-orbitron font-extrabold text-[11px] sm:text-xs shadow-[0_10px_28px_rgba(0,243,255,0.45)] hover:scale-105 active:scale-95 transition-transform duration-150 cursor-grab active:cursor-grabbing border border-white/35">
+    <button type="button" id="scrollToTopServiceBtn" aria-label="Kembali ke atas daftar service (geser untuk memindahkan posisi)" title="Klik untuk ke atas / Geser untuk memindahkan posisi" class="group flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-black/95 backdrop-blur-md text-white font-orbitron font-bold text-[11px] sm:text-xs shadow-[0_6px_18px_rgba(0,0,0,0.55)] hover:bg-neutral-900 hover:scale-105 active:scale-95 transition-all duration-150 cursor-grab active:cursor-grabbing border border-white/15">
       <i class="fa-solid fa-arrow-up text-xs sm:text-sm transition-transform duration-200 group-hover:-translate-y-0.5 pointer-events-none"></i>
       <span class="pointer-events-none">Ke Atas</span>
     </button>
@@ -4512,7 +5574,30 @@
       faq2Q: "Berapa lama batas waktu pengambilan unit?",
       faq2A: "Harap mengambil unit maksimal 30 hari setelah status dinyatakan selesai atau dibatalkan. Unit yang tidak diambil lebih dari 30 hari di luar tanggung jawab kami.",
       faq3Q: "Metode pembayaran apa saja yang tersedia?",
-      faq3A: "Pembayaran bisa dilakukan secara tunai di toko maupun non-tunai melalui QRIS (tersedia langsung di halaman hasil cek nota)."
+      faq3A: "Pembayaran bisa dilakukan secara tunai di toko maupun non-tunai melalui QRIS (tersedia langsung di halaman hasil cek nota).",
+      layoutHomeOffsetY: 0,
+      layoutHomeScale: 100,
+      layoutHomeCardOffsetY: 0,
+      layoutHomeHighlightsOffsetY: 0,
+      layoutHomeWaOffsetY: 0,
+      layoutResTopbarOffsetY: 0,
+      layoutResCardOffsetY: 0,
+      layoutResCardScale: 100,
+      layoutResCardWidth: 448,
+      layoutResHighlightsOffsetY: 0,
+      dockSlots: [
+        { action: "home", label: "Beranda" },
+        { action: "list", label: "Service" },
+        { action: "input", label: "Tambah" },
+        { action: "finance", label: "Keuangan" },
+        { action: "adminCard", label: "Admin" }
+      ],
+      adminCardItems: [
+        { action: "accountSettings", label: "Pengaturan Akun & Aplikasi", enabled: true },
+        { action: "homeSettings", label: "Pengaturan Halaman Utama", enabled: true },
+        { action: "layoutEditor", label: "Edit Tata Letak Langsung", enabled: true },
+        { action: "logout", label: "Keluar / Logout", enabled: true }
+      ]
     };
 
     let appSettings = {
@@ -5721,18 +6806,21 @@
       if (!toastContainer) {
         toastContainer = document.createElement("div");
         toastContainer.id = "rovcellToastContainer";
-        toastContainer.className = "fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none";
+        toastContainer.className = "fixed right-3 z-[100] flex flex-col items-end gap-2 max-w-sm w-[calc(100%-1.5rem)] pointer-events-none";
         document.body.appendChild(toastContainer);
       }
+      const headerEl = document.querySelector("body > header");
+      const topPx = headerEl ? Math.max(12, Math.round(headerEl.getBoundingClientRect().bottom + 10)) : 16;
+      toastContainer.style.top = `${topPx}px`;
 
       const toast = document.createElement("div");
       const isError = /salah|gagal|tidak|wajib|minimal|kosong|tidak valid|ditolak/i.test(message);
-      const borderClass = isError ? "border-rose-500/60 bg-rose-950/95 text-rose-100" : "border-cyan-400/60 bg-slate-950/95 text-white";
+      const borderClass = isError ? "border-rose-400/45 bg-rose-950/15 text-rose-100" : "border-cyan-400/45 bg-slate-950/15 text-white";
       const iconHtml = isError
         ? `<i class="fa-solid fa-circle-exclamation text-rose-400 text-base shrink-0"></i>`
         : `<i class="fa-solid fa-circle-check text-neon-blue text-base shrink-0"></i>`;
 
-      toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${borderClass}`;
+      toast.className = `pointer-events-none px-3.5 py-2 rounded-full border backdrop-blur-sm flex items-center gap-2 text-[11.5px] font-semibold transition-all duration-300 transform translate-y-2 opacity-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)] ${borderClass}`;
       toast.innerHTML = `${iconHtml}<span class="leading-snug flex-1">${escapeHtml(message)}</span>`;
       toastContainer.appendChild(toast);
 
@@ -5747,6 +6835,15 @@
     }
 
     // Navigasi Utama: Home / Login / Admin
+    function syncHomeFullpageLock(tabName = activeMainTab) {
+      const isHome = tabName === "home";
+      const resultEl = document.getElementById("searchResultContainer");
+      const isResultVisible = isHome && resultEl && !resultEl.classList.contains("hidden");
+      document.documentElement.classList.toggle("home-fullpage-lock", isHome);
+      document.body.classList.toggle("home-fullpage-lock", isHome);
+      document.body.classList.toggle("home-result-active", Boolean(isResultVisible));
+    }
+
     function switchTab(tabName, skipUnsavedCheck = false) {
       if (!skipUnsavedCheck && tabName !== "admin" && activeMainTab === "admin" && hasUnsavedServiceEditChanges()) {
         openUnsavedEditConfirmModal(() => switchTab(tabName, true));
@@ -5781,6 +6878,8 @@
       if (bgEl) {
         bgEl.style.opacity = tabName === "home" ? "1" : "0.25";
       }
+      syncHomeFullpageLock(tabName);
+      if (typeof syncTiktokAdminDock === "function") syncTiktokAdminDock();
 
       if (tabName === "admin") {
         applyTechnicianRoleUI();
@@ -5896,6 +6995,7 @@
 
     function handleLogout() {
       isAdminLoggedIn = false;
+      if (typeof syncTiktokAdminDock === "function") syncTiktokAdminDock();
       currentUserRole = "admin";
       activeTechnicianSession = null;
       try {
@@ -5918,6 +7018,7 @@
         tabScrollPositions[`admin:${activeAdminSubTab}`] = window.scrollY || 0;
       }
       activeAdminSubTab = subTab;
+      if (typeof syncTiktokAdminDock === "function") syncTiktokAdminDock();
       if (subTab === "finance" && currentUserRole === "technician" && !getActiveTechnicianPermissions().canViewFinance) {
         showCustomAlert("Akses ditolak: Anda tidak memiliki izin melihat laporan keuangan.");
         return;
@@ -7113,6 +8214,7 @@
       document.getElementById("homeSearchHeader")?.classList.remove("hidden");
       document.getElementById("homeSearchCard")?.classList.remove("hidden");
       if (typeof applyHomeSettings === "function") applyHomeSettings();
+      if (typeof syncHomeFullpageLock === "function") syncHomeFullpageLock("home");
     }
 
     function returnToSearchForm() {
@@ -7120,6 +8222,7 @@
       document.getElementById("homeSearchHeader")?.classList.remove("hidden");
       document.getElementById("homeSearchCard")?.classList.remove("hidden");
       if (typeof applyHomeSettings === "function") applyHomeSettings();
+      if (typeof syncHomeFullpageLock === "function") syncHomeFullpageLock("home");
       const notaEl = document.getElementById("searchNotaInput");
       if (notaEl) notaEl.focus();
     }
@@ -8687,18 +9790,18 @@
       const stepperHtml = isCancelled
         ? `<div class="p-3 rounded-2xl bg-rose-950/70 border border-rose-500/40 text-rose-300 text-xs font-bold text-center"><i class="fa-solid fa-ban mr-1.5"></i>${escapeHtml(item.status)}</div>`
         : `
-          <div class="rounded-2xl bg-[#040914]/90 border border-slate-800/90 px-3 py-4 relative">
+          <div class="rov-res-stepper rounded-2xl bg-[#040914]/90 border border-slate-800/90 px-3 py-4 relative">
             <div class="relative flex items-start justify-between">
               <!-- Garis Dasar & Garis Aktif -->
-              <div class="absolute top-4 left-[12.5%] right-[12.5%] h-[2.5px] bg-slate-700/80 rounded-full z-0"></div>
-              <div class="absolute top-4 left-[12.5%] h-[2.5px] bg-neon-blue rounded-full shadow-[0_0_8px_rgba(0,243,255,0.7)] transition-all duration-500 z-0" style="width: calc(${progressPercent}% * 0.75);"></div>
+              <div class="rov-res-stepper-line absolute top-4 left-[12.5%] right-[12.5%] h-[2.5px] bg-slate-700/80 rounded-full z-0"></div>
+              <div class="rov-res-stepper-line absolute top-4 left-[12.5%] h-[2.5px] bg-neon-blue rounded-full shadow-[0_0_8px_rgba(0,243,255,0.7)] transition-all duration-500 z-0" style="width: calc(${progressPercent}% * 0.75);"></div>
 
               ${steps.map((st, idx) => {
                 const done = idx <= activeStepIdx;
                 const current = idx === activeStepIdx;
                 return `
                   <div class="relative z-10 flex flex-col items-center text-center w-1/4 gap-1.5">
-                    <div class="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-all ${
+                    <div class="rov-res-stepper-icon relative w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-all ${
                       current
                         ? "bg-neon-blue text-neon-dark border-white/70 ring-4 ring-neon-blue/25 shadow-[0_0_16px_rgba(0,243,255,0.75)]"
                         : done
@@ -8708,7 +9811,7 @@
                       ${current ? '<span class="step-active-halo"></span>' : ""}
                       <i class="fa-solid ${st.icon} text-xs ${current ? st.anim : ""}"></i>
                     </div>
-                    <span class="text-[10.5px] sm:text-[11px] tracking-tight ${current ? "font-bold text-white" : done ? "font-semibold text-slate-200" : "font-medium text-slate-500"}">${st.label}</span>
+                    <span class="rov-res-stepper-label text-[10.5px] sm:text-[11px] tracking-tight ${current ? "font-bold text-white" : done ? "font-semibold text-slate-200" : "font-medium text-slate-500"}">${st.label}</span>
                   </div>
                 `;
               }).join("")}
@@ -8734,11 +9837,11 @@
 
       return `
           <!-- Bingkai Ganda Luar Neon -->
-          <div class="p-2 rounded-[26px] border border-cyan-500/35 bg-[#040c18]/75 shadow-[0_0_28px_rgba(0,243,255,0.12)]">
+          <div class="rov-res-outer p-2 rounded-[26px] border border-cyan-500/35 bg-[#040c18]/75 shadow-[0_0_28px_rgba(0,243,255,0.12)]">
             <!-- Kartu Utama Dalam -->
-            <div class="rounded-[20px] bg-gradient-to-b from-[#0a192f] via-[#081528] to-[#061120] border border-cyan-400/35 p-3.5 sm:p-4 space-y-3 shadow-inner">
+            <div class="rov-res-inner rounded-[20px] bg-gradient-to-b from-[#0a192f] via-[#081528] to-[#061120] border border-cyan-400/35 p-3.5 sm:p-4 space-y-3 shadow-inner">
               <!-- Baris Header Nota & Status Pill -->
-              <div class="flex items-center justify-between gap-2">
+              <div class="rov-res-header flex items-center justify-between gap-2">
                 <div class="px-3.5 py-1 rounded-full bg-[#040b16] border border-cyan-400/55 shadow-[0_0_12px_rgba(0,243,255,0.2)]">
                   <span class="font-orbitron font-extrabold text-sm sm:text-base text-neon-blue tracking-wider">${escapeHtml(item.nota)}</span>
                 </div>
@@ -8751,9 +9854,9 @@
               ${stepperHtml}
 
               <!-- Kotak Detail Pelanggan, Unit, Kerusakan, Keterangan & Garansi -->
-              <div class="rounded-2xl bg-[#040914]/90 border border-slate-800/90 overflow-hidden divide-y divide-slate-800/80 text-xs">
+              <div class="rov-res-details rounded-2xl bg-[#040914]/90 border border-slate-800/90 overflow-hidden divide-y divide-slate-800/80 text-xs">
                 <!-- Nama & Tanggal -->
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="rov-res-detail-row px-3.5 py-2.5 flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
                     <i class="fa-regular fa-user text-neon-blue text-xs shrink-0"></i>
                     <strong class="text-white text-xs sm:text-[13px] font-bold truncate">${escapeHtml(item.nama)}</strong>
@@ -8766,24 +9869,24 @@
 
                 <!-- Grid 2 Kolom: Unit HP & Kerusakan -->
                 <div class="grid grid-cols-2 divide-x divide-slate-800/80">
-                  <div class="px-3.5 py-2.5 space-y-0.5">
+                  <div class="rov-res-detail-row px-3.5 py-2.5 space-y-0.5">
                     <span class="block text-[10.5px] text-slate-400">Unit HP</span>
-                    <strong class="block text-white text-xs sm:text-[13px] font-bold leading-snug">${escapeHtml(item.merk)}</strong>
+                    <strong class="rov-res-detail-val block text-white text-xs sm:text-[13px] font-bold leading-snug">${escapeHtml(item.merk)}</strong>
                   </div>
-                  <div class="px-3.5 py-2.5 space-y-0.5">
+                  <div class="rov-res-detail-row px-3.5 py-2.5 space-y-0.5">
                     <span class="block text-[10.5px] text-slate-400">Kerusakan</span>
-                    <strong class="block text-white text-xs sm:text-[13px] font-bold leading-snug">${escapeHtml(item.kerusakan)}</strong>
+                    <strong class="rov-res-detail-val block text-white text-xs sm:text-[13px] font-bold leading-snug">${escapeHtml(item.kerusakan)}</strong>
                   </div>
                 </div>
 
                 <!-- Baris Keterangan -->
-                <div class="px-3.5 py-2.5 text-xs">
+                <div class="rov-res-detail-row rov-res-detail-val px-3.5 py-2.5 text-xs">
                   <span class="text-slate-400">Ket: </span>
                   <strong class="text-slate-100 font-semibold">${escapeHtml(item.keterangan || "-")}</strong>
                 </div>
 
                 <!-- Baris Garansi & Masa Berlaku -->
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                <div class="rov-res-detail-row px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5">
                     <i class="fa-solid fa-shield-halved text-neon-blue text-xs"></i>
                     <span class="text-slate-400">Garansi:</span>
@@ -8794,21 +9897,21 @@
               </div>
 
               <!-- Kotak Total Biaya & Status Pembayaran -->
-              <div class="rounded-2xl bg-[#040914]/90 border border-slate-800/90 overflow-hidden divide-y divide-slate-800/80">
-                <div class="px-3.5 py-3 flex items-center justify-between gap-2">
+              <div class="rov-res-cost rounded-2xl bg-[#040914]/90 border border-slate-800/90 overflow-hidden divide-y divide-slate-800/80">
+                <div class="rov-res-cost-row px-3.5 py-3 flex items-center justify-between gap-2">
                   <span class="text-xs text-slate-300 font-medium">Total Biaya</span>
-                  <strong class="font-orbitron text-lg sm:text-xl font-extrabold text-neon-blue tracking-wide">${biayaDisplay}</strong>
+                  <strong class="rov-res-cost-amount font-orbitron text-lg sm:text-xl font-extrabold text-neon-blue tracking-wide">${biayaDisplay}</strong>
                 </div>
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="rov-res-cost-row px-3.5 py-2.5 flex items-center justify-between gap-2">
                   <span class="text-xs text-slate-300 font-medium">Status Pembayaran</span>
                   ${paymentBadgeHtml}
                 </div>
               </div>
 
               <!-- Tombol QRIS Panjang Penuh + Nominal Bayar (Di Atas WA & Bagikan) -->
-              <div class="space-y-2.5 pt-0.5">
+              <div class="rov-res-actions space-y-2.5 pt-0.5">
                 ${canPayQris ? `
-                  <button type="button" onclick="openQrisPaymentModal('${escapeHtml(item.nota)}')" class="w-full py-2 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#04101d] font-extrabold text-xs sm:text-[13px] flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer text-center">
+                  <button type="button" onclick="openQrisPaymentModal('${escapeHtml(item.nota)}')" class="rov-res-btn-qris w-full py-2 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#04101d] font-extrabold text-xs sm:text-[13px] flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer text-center">
                     <i class="fa-solid fa-qrcode text-sm text-[#04101d]"></i>
                     <span>Bayar QRIS</span>
                     <span class="font-orbitron font-extrabold text-xs px-2 py-0.5 rounded-md bg-[#04101d]/15 text-[#04101d] tracking-wide leading-tight">${biayaDisplay}</span>
@@ -8816,12 +9919,12 @@
                 ` : ""}
 
                 <!-- Baris Tombol Bawah: Chat Admin & Bagikan -->
-                <div class="grid grid-cols-2 gap-2.5">
-                  <button type="button" onclick="chatAdminAboutNota('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                <div class="rov-res-btn-row grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="chatAdminAboutNota('${escapeHtml(item.nota)}')" class="rov-res-btn-sub w-full py-2.5 px-3 rounded-xl bg-[#10b981] hover:bg-[#059669] text-white font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
                     <span>Chat Admin</span>
                   </button>
-                  <button type="button" onclick="openShareStatusModal('${escapeHtml(item.nota)}')" class="w-full py-2.5 px-3 rounded-xl bg-[#081326] hover:bg-[#0e1f3d] border border-cyan-500/35 text-slate-100 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <button type="button" onclick="openShareStatusModal('${escapeHtml(item.nota)}')" class="rov-res-btn-sub w-full py-2.5 px-3 rounded-xl bg-[#081326] hover:bg-[#0e1f3d] border border-cyan-500/35 text-slate-100 font-bold text-xs sm:text-[13px] flex items-center justify-center gap-1.5 transition cursor-pointer">
                     <i class="fa-solid fa-share-nodes text-neon-blue text-xs"></i>
                     <span>Bagikan</span>
                   </button>
@@ -8842,12 +9945,13 @@
       document.getElementById("homeWaConsultSection")?.classList.add("hidden");
       document.getElementById("homeFaqSection")?.classList.add("hidden");
       container.classList.remove("hidden");
+      if (typeof syncHomeFullpageLock === "function") syncHomeFullpageLock("home");
 
       const cardHtml = buildCustomerSearchResultCardHtml(item);
       container.innerHTML = `
         <div class="max-w-md mx-auto w-full space-y-3">
           <!-- Bar Atas: Tombol Cek Nota Lain & Indikator Live Update -->
-          <div class="flex items-center justify-between gap-2">
+          <div class="rov-res-topbar flex items-center justify-between gap-2">
             <button type="button" onclick="returnToSearchForm()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#071526]/90 hover:bg-[#0b2038] border border-cyan-500/40 text-cyan-100 text-xs font-semibold transition cursor-pointer shadow-sm">
               <i class="fa-solid fa-arrow-left text-neon-blue text-[11px]"></i>
               <span>Cek Nota Lain</span>
@@ -9947,8 +11051,487 @@ ${cardHtml}
           </details>
         `).join("");
       }
+      if (typeof applyHomeLayoutCssVars === "function") applyHomeLayoutCssVars(h);
+      if (typeof renderTiktokAdminDockButtons === "function") renderTiktokAdminDockButtons(h.dockSlots);
+      if (typeof renderTiktokAdminCardMenu === "function") renderTiktokAdminCardMenu(h.adminCardItems);
     }
 
+
+    function applyHomeLayoutCssVars(cfg) {
+      const h = cfg || getHomeSettings();
+      const root = document.documentElement.style;
+      const clamp = (v, min, max, fb) => {
+        const n = parseInt(v, 10);
+        return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb;
+      };
+      root.setProperty("--rov-home-offset-y", `${clamp(h.layoutHomeOffsetY, -120, 120, 0)}px`);
+      root.setProperty("--rov-home-scale", String(clamp(h.layoutHomeScale, 75, 120, 100) / 100));
+      root.setProperty("--rov-home-card-y", `${clamp(h.layoutHomeCardOffsetY, -80, 80, 0)}px`);
+      root.setProperty("--rov-home-highlights-y", `${clamp(h.layoutHomeHighlightsOffsetY, -80, 80, 0)}px`);
+      root.setProperty("--rov-home-wa-y", `${clamp(h.layoutHomeWaOffsetY, -80, 80, 0)}px`);
+      root.setProperty("--rov-res-topbar-y", `${clamp(h.layoutResTopbarOffsetY, -80, 80, 0)}px`);
+      root.setProperty("--rov-res-card-y", `${clamp(h.layoutResCardOffsetY, -120, 120, 0)}px`);
+      root.setProperty("--rov-res-card-scale", String(clamp(h.layoutResCardScale, 75, 120, 100) / 100));
+      root.setProperty("--rov-res-card-width", `${clamp(h.layoutResCardWidth, 320, 560, 448)}px`);
+      root.setProperty("--rov-res-highlights-y", `${clamp(h.layoutResHighlightsOffsetY, -80, 80, 0)}px`);
+    }
+
+    function readHomeLayoutFormValues() {
+      const getInt = (id, fb) => {
+        const n = parseInt(document.getElementById(id)?.value, 10);
+        return Number.isFinite(n) ? n : fb;
+      };
+      return {
+        layoutHomeOffsetY: getInt("layoutHomeOffsetYInput", 0),
+        layoutHomeScale: getInt("layoutHomeScaleInput", 100),
+        layoutHomeCardOffsetY: getInt("layoutHomeCardOffsetYInput", 0),
+        layoutHomeHighlightsOffsetY: getInt("layoutHomeHighlightsOffsetYInput", 0),
+        layoutHomeWaOffsetY: getInt("layoutHomeWaOffsetYInput", 0),
+        layoutResTopbarOffsetY: getInt("layoutResTopbarOffsetYInput", 0),
+        layoutResCardOffsetY: getInt("layoutResCardOffsetYInput", 0),
+        layoutResCardScale: getInt("layoutResCardScaleInput", 100),
+        layoutResCardWidth: getInt("layoutResCardWidthInput", 448),
+        layoutResHighlightsOffsetY: getInt("layoutResHighlightsOffsetYInput", 0)
+      };
+    }
+
+    function updateHomeLayoutLabels(cfg) {
+      const setTxt = (id, txt) => { const el = document.getElementById(id); if (el) el.innerText = txt; };
+      const px = (n) => `${n > 0 ? "+" : ""}${n}px`;
+      setTxt("layoutHomeOffsetYLabel", px(cfg.layoutHomeOffsetY));
+      setTxt("layoutHomeScaleLabel", `${cfg.layoutHomeScale}%`);
+      setTxt("layoutHomeCardOffsetYLabel", px(cfg.layoutHomeCardOffsetY));
+      setTxt("layoutHomeHighlightsOffsetYLabel", px(cfg.layoutHomeHighlightsOffsetY));
+      setTxt("layoutHomeWaOffsetYLabel", px(cfg.layoutHomeWaOffsetY));
+      setTxt("layoutResTopbarOffsetYLabel", px(cfg.layoutResTopbarOffsetY));
+      setTxt("layoutResCardOffsetYLabel", px(cfg.layoutResCardOffsetY));
+      setTxt("layoutResCardScaleLabel", `${cfg.layoutResCardScale}%`);
+      setTxt("layoutResCardWidthLabel", `${cfg.layoutResCardWidth}px`);
+      setTxt("layoutResHighlightsOffsetYLabel", px(cfg.layoutResHighlightsOffsetY));
+    }
+
+    const HOME_LAYOUT_SECTIONS = {
+      home: [
+        {
+          id: "homeAll",
+          label: "Seluruh Isi",
+          selector: "#tab-home",
+          controls: [
+            { key: "layoutHomeOffsetY", inputId: "layoutHomeOffsetYInput", label: "Posisi Atas / Bawah", min: -120, max: 120, step: 2, unit: "px", signed: true },
+            { key: "layoutHomeScale", inputId: "layoutHomeScaleInput", label: "Ukuran / Skala", min: 75, max: 120, step: 1, unit: "%", signed: false }
+          ]
+        },
+        {
+          id: "homeCard",
+          label: "Form Cari Nota",
+          selector: "#homeSearchCard",
+          controls: [
+            { key: "layoutHomeCardOffsetY", inputId: "layoutHomeCardOffsetYInput", label: "Posisi Atas / Bawah", min: -80, max: 80, step: 2, unit: "px", signed: true }
+          ]
+        },
+        {
+          id: "homeHighlights",
+          label: "Keunggulan",
+          selector: "#homeServiceHighlights",
+          controls: [
+            { key: "layoutHomeHighlightsOffsetY", inputId: "layoutHomeHighlightsOffsetYInput", label: "Posisi Atas / Bawah", min: -80, max: 80, step: 2, unit: "px", signed: true }
+          ]
+        },
+        {
+          id: "homeWa",
+          label: "Tombol WA & FAQ",
+          selector: "#homeQuickActionsRow",
+          controls: [
+            { key: "layoutHomeWaOffsetY", inputId: "layoutHomeWaOffsetYInput", label: "Posisi Atas / Bawah", min: -80, max: 80, step: 2, unit: "px", signed: true }
+          ]
+        }
+      ],
+      result: [
+        {
+          id: "resTopbar",
+          label: "Cek Nota & Live",
+          selector: "#searchResultContainer .rov-res-topbar",
+          controls: [
+            { key: "layoutResTopbarOffsetY", inputId: "layoutResTopbarOffsetYInput", label: "Posisi Atas / Bawah", min: -80, max: 80, step: 2, unit: "px", signed: true }
+          ]
+        },
+        {
+          id: "resCard",
+          label: "Kartu Nota",
+          selector: "#searchResultContainer > div > .rov-res-outer",
+          controls: [
+            { key: "layoutResCardOffsetY", inputId: "layoutResCardOffsetYInput", label: "Posisi Atas / Bawah", min: -120, max: 120, step: 2, unit: "px", signed: true },
+            { key: "layoutResCardScale", inputId: "layoutResCardScaleInput", label: "Ukuran / Skala", min: 75, max: 120, step: 1, unit: "%", signed: false },
+            { key: "layoutResCardWidth", inputId: "layoutResCardWidthInput", label: "Lebar Maksimal", min: 320, max: 560, step: 4, unit: "px", signed: false }
+          ]
+        },
+        {
+          id: "resHighlights",
+          label: "Keunggulan",
+          selector: "#homeServiceHighlights",
+          controls: [
+            { key: "layoutResHighlightsOffsetY", inputId: "layoutResHighlightsOffsetYInput", label: "Posisi Atas / Bawah", min: -80, max: 80, step: 2, unit: "px", signed: true }
+          ]
+        }
+      ]
+    };
+
+    let isPopupLayoutEditing = false;
+    let popupLayoutMode = "home";
+    let popupLayoutSectionId = "homeAll";
+    let popupLayoutSnapshot = null;
+    let popupLayoutUsedSample = false;
+
+    function getSampleResultItemForPopup() {
+      if (typeof serviceList !== "undefined" && Array.isArray(serviceList) && serviceList.length > 0) {
+        return serviceList[0];
+      }
+      return {
+        nota: "ROV-0078",
+        nama: "Contoh Pelanggan",
+        hp: "081234567890",
+        merk: "Realme C35",
+        kerusakan: "Baterai",
+        keterangan: "Jasa Ganti Baterai",
+        garansi: "Tidak ada",
+        biaya: 50000,
+        status: "Diambil",
+        isPaid: true,
+        date: "2026-12-11",
+        keluarDate: "2026-12-11"
+      };
+    }
+
+    function clearPopupSectionHighlights() {
+      document.querySelectorAll(".rov-live-edit-selected, .rov-live-edit-target, .rov-live-dragging").forEach((el) => {
+        el.classList.remove("rov-live-edit-selected", "rov-live-edit-target", "rov-live-dragging");
+      });
+    }
+
+    function highlightPopupSelectedSection() {
+      clearPopupSectionHighlights();
+      if (!isPopupLayoutEditing) return;
+      const list = HOME_LAYOUT_SECTIONS[popupLayoutMode] || [];
+      const active = list.find((s) => s.id === popupLayoutSectionId) || list[0];
+      if (!active) return;
+      const el = document.querySelector(active.selector);
+      if (el) {
+        el.classList.add("rov-live-edit-target", "rov-live-edit-selected");
+        bindDirectDragOnSelectedPopupEl(el, active);
+      }
+    }
+
+    function bindDirectDragOnSelectedPopupEl(el, section) {
+      if (!el || el.dataset.rovPopupDragBound === section.id) return;
+      if (el._rovPopupCleanup) el._rovPopupCleanup();
+
+      const offsetControl = section.controls.find((c) => c.key.includes("OffsetY"));
+      if (!offsetControl) return;
+
+      let pid = null, startY = 0, baseVal = 0;
+      const onDown = (ev) => {
+        if (!isPopupLayoutEditing || popupLayoutSectionId !== section.id) return;
+        if (ev.target.closest("#homeLayoutPopupEditor")) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        pid = ev.pointerId;
+        startY = ev.clientY;
+        baseVal = parseInt(document.getElementById(offsetControl.inputId)?.value, 10) || 0;
+        el.classList.add("rov-live-dragging");
+        try { el.setPointerCapture(pid); } catch (e) {}
+      };
+      const onMove = (ev) => {
+        if (pid !== ev.pointerId) return;
+        ev.preventDefault();
+        const nextVal = Math.min(offsetControl.max, Math.max(offsetControl.min, Math.round(baseVal + (ev.clientY - startY))));
+        const slider = document.getElementById(offsetControl.inputId);
+        if (slider) slider.value = nextVal;
+        const popSlider = document.getElementById(`popSlider-${offsetControl.key}`);
+        if (popSlider) popSlider.value = nextVal;
+        const popLbl = document.getElementById(`popLabel-${offsetControl.key}`);
+        if (popLbl) popLbl.innerText = `${offsetControl.signed && nextVal > 0 ? "+" : ""}${nextVal}${offsetControl.unit}`;
+        previewHomeLayoutSettings();
+      };
+      const onUp = (ev) => {
+        if (pid !== ev.pointerId) return;
+        pid = null;
+        el.classList.remove("rov-live-dragging");
+        try { el.releasePointerCapture(ev.pointerId); } catch (e) {}
+      };
+      el.addEventListener("pointerdown", onDown);
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerup", onUp);
+      el.addEventListener("pointercancel", onUp);
+      el.dataset.rovPopupDragBound = section.id;
+      el._rovPopupCleanup = () => {
+        el.removeEventListener("pointerdown", onDown);
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerup", onUp);
+        el.removeEventListener("pointercancel", onUp);
+        delete el.dataset.rovPopupDragBound;
+      };
+    }
+
+    function renderPopupLayoutEditorControls() {
+      const chipsEl = document.getElementById("popupLayoutSectionChips");
+      const ctrlEl = document.getElementById("popupLayoutControls");
+      const btnHome = document.getElementById("popupLayoutMode-home");
+      const btnRes = document.getElementById("popupLayoutMode-result");
+      if (btnHome) btnHome.className = popupLayoutMode === "home"
+        ? "px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-400 text-[#04101d] cursor-pointer transition"
+        : "px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer transition";
+      if (btnRes) btnRes.className = popupLayoutMode === "result"
+        ? "px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-400 text-[#04101d] cursor-pointer transition"
+        : "px-2 py-0.5 rounded-md text-[10px] font-semibold text-slate-300 hover:text-white cursor-pointer transition";
+
+      const list = HOME_LAYOUT_SECTIONS[popupLayoutMode] || [];
+      if (!list.some((s) => s.id === popupLayoutSectionId)) popupLayoutSectionId = list[0].id;
+      const active = list.find((s) => s.id === popupLayoutSectionId) || list[0];
+
+      if (chipsEl) {
+        chipsEl.innerHTML = list.map((sec) => {
+          const isAct = sec.id === active.id;
+          return `<button type="button" onclick="selectPopupLayoutSection('${sec.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition border ${
+            isAct
+              ? "bg-cyan-400/20 border-cyan-400 text-cyan-200"
+              : "bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500"
+          }">${sec.label}</button>`;
+        }).join("");
+      }
+
+      if (ctrlEl) {
+        const vals = readHomeLayoutFormValues();
+        ctrlEl.innerHTML = active.controls.map((c) => {
+          const val = vals[c.key] ?? 0;
+          const lbl = `${c.signed && val > 0 ? "+" : ""}${val}${c.unit}`;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between text-[10.5px]">
+                <span class="text-slate-300">${c.label}</span>
+                <span id="popLabel-${c.key}" class="font-mono text-cyan-300 font-bold">${lbl}</span>
+              </div>
+              <input type="range" id="popSlider-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}" value="${val}"
+                oninput="onPopupLayoutSliderChange('${c.key}','${c.inputId}','${c.unit}',${c.signed ? "true" : "false"},this.value)"
+                class="w-full accent-cyan-400 cursor-pointer">
+            </div>
+          `;
+        }).join("");
+      }
+
+      highlightPopupSelectedSection();
+    }
+
+    function onPopupLayoutSliderChange(key, inputId, unit, signed, rawVal) {
+      const v = parseInt(rawVal, 10) || 0;
+      const hiddenSlider = document.getElementById(inputId);
+      if (hiddenSlider) hiddenSlider.value = v;
+      const lbl = document.getElementById(`popLabel-${key}`);
+      if (lbl) lbl.innerText = `${signed && v > 0 ? "+" : ""}${v}${unit}`;
+      previewHomeLayoutSettings();
+    }
+
+    function selectPopupLayoutSection(sectionId) {
+      popupLayoutSectionId = sectionId;
+      renderPopupLayoutEditorControls();
+    }
+
+    function switchHomeLayoutPopupMode(mode) {
+      popupLayoutMode = mode === "result" ? "result" : "home";
+      popupLayoutSectionId = HOME_LAYOUT_SECTIONS[popupLayoutMode][0].id;
+      if (typeof switchTab === "function") switchTab("home", true);
+
+      const resEl = document.getElementById("searchResultContainer");
+      if (popupLayoutMode === "result") {
+        if (resEl && resEl.classList.contains("hidden")) {
+          popupLayoutUsedSample = true;
+          renderCustomerSearchResult(getSampleResultItemForPopup());
+        }
+      } else {
+        if (resEl && !resEl.classList.contains("hidden")) {
+          popupLayoutUsedSample = false;
+          resEl.classList.add("hidden");
+          document.getElementById("homeSearchHeader")?.classList.remove("hidden");
+          document.getElementById("homeSearchCard")?.classList.remove("hidden");
+          document.getElementById("homeQuickActionsRow")?.classList.remove("hidden");
+          document.getElementById("homeWaConsultSection")?.classList.remove("hidden");
+          document.getElementById("homeFaqSection")?.classList.remove("hidden");
+          if (typeof syncHomeFullpageLock === "function") syncHomeFullpageLock("home");
+        }
+      }
+      renderPopupLayoutEditorControls();
+    }
+
+    let popupPanelDragBound = false;
+    let popupPanelOffsetX = 0;
+    let popupPanelOffsetY = 0;
+
+    function resetHomeLayoutPopupPosition() {
+      popupPanelOffsetX = 0;
+      popupPanelOffsetY = 0;
+      const panel = document.getElementById("homeLayoutPopupEditor");
+      if (panel) {
+        panel.style.left = "50%";
+        panel.style.top = "";
+        panel.style.bottom = "";
+        panel.style.transform = "translateX(-50%)";
+      }
+    }
+
+    function bindHomeLayoutPopupPanelDrag() {
+      if (popupPanelDragBound) return;
+      const panel = document.getElementById("homeLayoutPopupEditor");
+      const handle = document.getElementById("homeLayoutPopupDragHandle");
+      if (!panel || !handle) return;
+      popupPanelDragBound = true;
+
+      let pid = null, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+      handle.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === "mouse") return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        pid = ev.pointerId;
+        const rect = panel.getBoundingClientRect();
+        startX = ev.clientX;
+        startY = ev.clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+        panel.style.left = `${rect.left}px`;
+        panel.style.top = `${rect.top}px`;
+        panel.style.bottom = "auto";
+        panel.style.transform = "none";
+        try { handle.setPointerCapture(pid); } catch (e) {}
+      });
+
+      handle.addEventListener("pointermove", (ev) => {
+        if (pid !== ev.pointerId) return;
+        ev.preventDefault();
+        const rect = panel.getBoundingClientRect();
+        const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+        const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+        const nextX = Math.min(maxX, Math.max(8, startLeft + (ev.clientX - startX)));
+        const nextY = Math.min(maxY, Math.max(8, startTop + (ev.clientY - startY)));
+        popupPanelOffsetX = nextX;
+        popupPanelOffsetY = nextY;
+        panel.style.left = `${nextX}px`;
+        panel.style.top = `${nextY}px`;
+      });
+
+      const endDrag = (ev) => {
+        if (pid !== ev.pointerId) return;
+        pid = null;
+        try { handle.releasePointerCapture(ev.pointerId); } catch (e) {}
+      };
+      handle.addEventListener("pointerup", endDrag);
+      handle.addEventListener("pointercancel", endDrag);
+    }
+
+    function openHomeLayoutPopupEditor(mode = "home") {
+      popupLayoutSnapshot = { ...readHomeLayoutFormValues() };
+      isPopupLayoutEditing = true;
+      document.body.classList.add("home-popup-editing");
+      if (typeof closeAdminProfileModal === "function") closeAdminProfileModal();
+      const panel = document.getElementById("homeLayoutPopupEditor");
+      if (panel) panel.classList.remove("hidden");
+      resetHomeLayoutPopupPosition();
+      bindHomeLayoutPopupPanelDrag();
+      switchHomeLayoutPopupMode(mode);
+    }
+
+    function closeHomeLayoutPopupEditor(revert = false) {
+      if (revert && popupLayoutSnapshot) {
+        populateHomeLayoutSliders(popupLayoutSnapshot);
+        applyHomeLayoutCssVars(popupLayoutSnapshot);
+      }
+      isPopupLayoutEditing = false;
+      document.body.classList.remove("home-popup-editing");
+      clearPopupSectionHighlights();
+      document.getElementById("homeLayoutPopupEditor")?.classList.add("hidden");
+      if (popupLayoutUsedSample) {
+        popupLayoutUsedSample = false;
+        returnToSearchForm();
+      }
+    }
+
+    function resetCurrentPopupSection() {
+      const list = HOME_LAYOUT_SECTIONS[popupLayoutMode] || [];
+      const active = list.find((s) => s.id === popupLayoutSectionId);
+      if (!active) return;
+      active.controls.forEach((c) => {
+        const defVal = DEFAULT_HOME_SETTINGS[c.key];
+        const el = document.getElementById(c.inputId);
+        if (el) el.value = defVal;
+      });
+      previewHomeLayoutSettings();
+      renderPopupLayoutEditorControls();
+    }
+
+    async function saveHomeLayoutFromPopup() {
+      const layoutVals = readHomeLayoutFormValues();
+      appSettings.home = { ...getHomeSettings(), ...layoutVals };
+      popupLayoutSnapshot = { ...layoutVals };
+      const syncResult = await saveAppSettingsToStorage();
+      applyHomeSettings();
+      closeHomeLayoutPopupEditor(false);
+      notifySettingSyncResult(
+        "Posisi & ukuran tampilan berhasil disimpan!",
+        "Posisi & ukuran disimpan lokal, tetapi gagal tersimpan ke Firebase.",
+        syncResult
+      );
+    }
+
+    function previewHomeLayoutSettings() {
+      const cfg = readHomeLayoutFormValues();
+      updateHomeLayoutLabels(cfg);
+      applyHomeLayoutCssVars(cfg);
+    }
+
+    function populateHomeLayoutSliders(h) {
+      const cfg = {
+        layoutHomeOffsetY: parseInt(h.layoutHomeOffsetY, 10) || 0,
+        layoutHomeScale: parseInt(h.layoutHomeScale, 10) || 100,
+        layoutHomeCardOffsetY: parseInt(h.layoutHomeCardOffsetY, 10) || 0,
+        layoutHomeHighlightsOffsetY: parseInt(h.layoutHomeHighlightsOffsetY, 10) || 0,
+        layoutHomeWaOffsetY: parseInt(h.layoutHomeWaOffsetY, 10) || 0,
+        layoutResTopbarOffsetY: parseInt(h.layoutResTopbarOffsetY, 10) || 0,
+        layoutResCardOffsetY: parseInt(h.layoutResCardOffsetY, 10) || 0,
+        layoutResCardScale: parseInt(h.layoutResCardScale, 10) || 100,
+        layoutResCardWidth: parseInt(h.layoutResCardWidth, 10) || 448,
+        layoutResHighlightsOffsetY: parseInt(h.layoutResHighlightsOffsetY, 10) || 0
+      };
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal("layoutHomeOffsetYInput", cfg.layoutHomeOffsetY);
+      setVal("layoutHomeScaleInput", cfg.layoutHomeScale);
+      setVal("layoutHomeCardOffsetYInput", cfg.layoutHomeCardOffsetY);
+      setVal("layoutHomeHighlightsOffsetYInput", cfg.layoutHomeHighlightsOffsetY);
+      setVal("layoutHomeWaOffsetYInput", cfg.layoutHomeWaOffsetY);
+      setVal("layoutResTopbarOffsetYInput", cfg.layoutResTopbarOffsetY);
+      setVal("layoutResCardOffsetYInput", cfg.layoutResCardOffsetY);
+      setVal("layoutResCardScaleInput", cfg.layoutResCardScale);
+      setVal("layoutResCardWidthInput", cfg.layoutResCardWidth);
+      setVal("layoutResHighlightsOffsetYInput", cfg.layoutResHighlightsOffsetY);
+      updateHomeLayoutLabels(cfg);
+    }
+
+    function resetHomeLayoutSliders() {
+      populateHomeLayoutSliders(DEFAULT_HOME_SETTINGS);
+      applyHomeLayoutCssVars(DEFAULT_HOME_SETTINGS);
+    }
+
+    function switchHomeSettingsSubTab(subKey) {
+      const keys = ["header", "hours", "wa", "faq", "layout", "dock"];
+      const target = keys.includes(subKey) ? subKey : "header";
+      keys.forEach((k) => {
+        const panel = document.getElementById(`homeSubTab-${k}`);
+        const btn = document.getElementById(`homeSubTabBtn-${k}`);
+        if (panel) panel.classList.toggle("hidden", k !== target);
+        if (btn) {
+          btn.className = k === target
+            ? "shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-neon-blue text-neon-dark shadow-[0_0_12px_rgba(0,243,255,0.3)] cursor-pointer transition inline-flex items-center gap-1.5"
+            : "shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700/80 text-slate-300 hover:text-white cursor-pointer transition inline-flex items-center gap-1.5";
+        }
+      });
+    }
 
     function openHomeFaqModal() {
       applyHomeSettings();
@@ -9967,6 +11550,9 @@ ${cardHtml}
       setVal("homeHeaderTitleInput", h.headerTitle || DEFAULT_HOME_SETTINGS.headerTitle);
       setVal("homeHeaderSubtitleInput", h.headerSubtitle || DEFAULT_HOME_SETTINGS.headerSubtitle);
       setVal("homeHeaderAddressInput", h.headerAddress || DEFAULT_HOME_SETTINGS.headerAddress);
+      if (typeof populateHomeLayoutSliders === "function") populateHomeLayoutSliders(h);
+      if (typeof renderDockSlotsSettingsForm === "function") renderDockSlotsSettingsForm(h);
+      if (typeof renderAdminCardItemsSettingsForm === "function") renderAdminCardItemsSettingsForm(h);
       const tFs = parseInt(h.headerTitleFontSize, 10) || 44;
       const sFs = parseInt(h.headerSubtitleFontSize, 10) || 15;
       const aFs = parseInt(h.headerAddressFontSize, 10) || 14;
@@ -10112,7 +11698,10 @@ ${cardHtml}
         faq2Q: getVal("homeFaq2QInput"),
         faq2A: getVal("homeFaq2AInput"),
         faq3Q: getVal("homeFaq3QInput"),
-        faq3A: getVal("homeFaq3AInput")
+        faq3A: getVal("homeFaq3AInput"),
+        ...(typeof readHomeLayoutFormValues === "function" ? readHomeLayoutFormValues() : {}),
+        dockSlots: (typeof readDockSlotsFromForm === "function" ? readDockSlotsFromForm() : DEFAULT_HOME_SETTINGS.dockSlots),
+        adminCardItems: (typeof readAdminCardItemsFromForm === "function" ? readAdminCardItemsFromForm() : DEFAULT_HOME_SETTINGS.adminCardItems)
       };
 
       const syncResult = await saveAppSettingsToStorage();
@@ -11584,6 +13173,347 @@ Periode: *${getActivePeriodDisplayText()}*
       showCustomAlert("File CSV riwayat gajian berhasil diunduh!");
     }
 
+    // =====================================================================
+    // DOCK BAWAH ALA TIKTOK (BERANDA, SERVICE, + TAMBAH, KEUANGAN, PENGATURAN)
+    // =====================================================================
+    const DOCK_ACTION_CATALOG = [
+      { key: "home", name: "Beranda (Cek Status)", icon: "fa-solid fa-house", defaultLabel: "Beranda" },
+      { key: "list", name: "Daftar Service", icon: "fa-solid fa-rectangle-list", defaultLabel: "Service" },
+      { key: "input", name: "Tambah Service", icon: "fa-solid fa-plus", defaultLabel: "Tambah" },
+      { key: "finance", name: "Keuangan & Teknisi", icon: "fa-solid fa-wallet", defaultLabel: "Keuangan" },
+      { key: "adminCard", name: "Kartu Admin (Profil & Logout)", icon: "fa-solid fa-user-shield", defaultLabel: "Admin" },
+      { key: "accountSettings", name: "Pengaturan Akun", icon: "fa-solid fa-gear", defaultLabel: "Akun" },
+      { key: "homeSettings", name: "Pengaturan Beranda", icon: "fa-solid fa-house-laptop", defaultLabel: "Beranda Set" },
+      { key: "layoutEditor", name: "Edit Tata Letak", icon: "fa-solid fa-up-down-left-right", defaultLabel: "Tata Letak" },
+      { key: "storeHours", name: "Status Buka / Tutup", icon: "fa-solid fa-clock", defaultLabel: "Jam Toko" },
+      { key: "faqModal", name: "FAQ & Garansi", icon: "fa-solid fa-circle-question", defaultLabel: "FAQ" }
+    ];
+
+    function getNormalizedDockSlots(cfg) {
+      const defaults = DEFAULT_HOME_SETTINGS.dockSlots;
+      const raw = (cfg && Array.isArray(cfg.dockSlots)) ? cfg.dockSlots : defaults;
+      return defaults.map((def, idx) => {
+        const entry = raw[idx] || {};
+        const validAction = DOCK_ACTION_CATALOG.some((a) => a.key === entry.action) ? entry.action : def.action;
+        const meta = DOCK_ACTION_CATALOG.find((a) => a.key === validAction);
+        const label = String(entry.label ?? "").trim().slice(0, 12) || meta.defaultLabel || def.label;
+        return { action: validAction, label };
+      });
+    }
+
+    const ADMIN_CARD_ITEM_CATALOG = [
+      { key: "accountSettings", name: "Pengaturan Akun & Aplikasi", icon: "fa-solid fa-gear", color: "text-cyan-400", defaultLabel: "Pengaturan Akun & Aplikasi" },
+      { key: "homeSettings", name: "Pengaturan Halaman Utama", icon: "fa-solid fa-house-laptop", color: "text-sky-400", defaultLabel: "Pengaturan Halaman Utama" },
+      { key: "layoutEditor", name: "Edit Tata Letak Langsung", icon: "fa-solid fa-up-down-left-right", color: "text-emerald-400", defaultLabel: "Edit Tata Letak Langsung" },
+      { key: "storeHours", name: "Status Buka / Tutup Toko", icon: "fa-solid fa-clock", color: "text-amber-400", defaultLabel: "Status Buka / Tutup" },
+      { key: "faqModal", name: "FAQ & Garansi", icon: "fa-solid fa-circle-question", color: "text-cyan-300", defaultLabel: "FAQ & Garansi" },
+      { key: "home", name: "Beranda (Cek Status)", icon: "fa-solid fa-house", color: "text-cyan-400", defaultLabel: "Beranda" },
+      { key: "list", name: "Daftar Service", icon: "fa-solid fa-rectangle-list", color: "text-sky-300", defaultLabel: "Daftar Service" },
+      { key: "input", name: "Tambah Service", icon: "fa-solid fa-plus-circle", color: "text-emerald-400", defaultLabel: "Tambah Service" },
+      { key: "finance", name: "Keuangan & Teknisi", icon: "fa-solid fa-wallet", color: "text-amber-300", defaultLabel: "Keuangan" },
+      { key: "logout", name: "Keluar / Logout", icon: "fa-solid fa-right-from-bracket", color: "text-rose-400", defaultLabel: "Keluar / Logout", danger: true }
+    ];
+
+    function getNormalizedAdminCardItems(cfg) {
+      const defaults = DEFAULT_HOME_SETTINGS.adminCardItems;
+      const raw = (cfg && Array.isArray(cfg.adminCardItems)) ? cfg.adminCardItems : defaults;
+      return defaults.map((def, idx) => {
+        const entry = raw[idx] || {};
+        const action = ADMIN_CARD_ITEM_CATALOG.some((a) => a.key === entry.action) ? entry.action : def.action;
+        const meta = ADMIN_CARD_ITEM_CATALOG.find((a) => a.key === action);
+        const label = String(entry.label ?? "").trim().slice(0, 32) || meta.defaultLabel || def.label;
+        const enabled = typeof entry.enabled === "boolean" ? entry.enabled : def.enabled !== false;
+        return { action, label, enabled };
+      });
+    }
+
+    function renderAdminCardItemsSettingsForm(cfg) {
+      const host = document.getElementById("adminCardItemsSettingsList");
+      if (!host) return;
+      const items = getNormalizedAdminCardItems(cfg || getHomeSettings());
+      host.innerHTML = items.map((item, idx) => {
+        const opts = ADMIN_CARD_ITEM_CATALOG.map((a) =>
+          `<option value="${a.key}" ${a.key === item.action ? "selected" : ""}>${a.name}</option>`
+        ).join("");
+        return `
+          <div class="p-2 rounded-xl bg-slate-900/75 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold font-mono text-slate-300">Menu ${idx + 1}</span>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-[10px] text-slate-300">
+                <input type="checkbox" id="adminCardItemEnabled-${idx}" ${item.enabled ? "checked" : ""} onchange="renderTiktokAdminCardMenu(readAdminCardItemsFromForm())" class="accent-emerald-400 cursor-pointer">
+                <span>Tampil</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <select id="adminCardItemAction-${idx}" onchange="onAdminCardItemActionChange(${idx})" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white text-[10.5px] focus:outline-none focus:border-neon-blue cursor-pointer">
+                ${opts}
+              </select>
+              <input type="text" id="adminCardItemLabel-${idx}" maxlength="32" value="${escapeHtml(item.label)}" oninput="renderTiktokAdminCardMenu(readAdminCardItemsFromForm())" placeholder="Label tombol" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-white text-[10.5px] focus:outline-none focus:border-neon-blue">
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function readAdminCardItemsFromForm() {
+      const defaults = DEFAULT_HOME_SETTINGS.adminCardItems;
+      return defaults.map((def, idx) => {
+        const actEl = document.getElementById(`adminCardItemAction-${idx}`);
+        const lblEl = document.getElementById(`adminCardItemLabel-${idx}`);
+        const enEl = document.getElementById(`adminCardItemEnabled-${idx}`);
+        if (!actEl) {
+          return getNormalizedAdminCardItems(getHomeSettings())[idx] || def;
+        }
+        const action = ADMIN_CARD_ITEM_CATALOG.some((a) => a.key === actEl.value) ? actEl.value : def.action;
+        const meta = ADMIN_CARD_ITEM_CATALOG.find((a) => a.key === action);
+        const label = (lblEl?.value ?? "").trim().slice(0, 32) || meta.defaultLabel || def.label;
+        const enabled = enEl ? enEl.checked : true;
+        return { action, label, enabled };
+      });
+    }
+
+    function onAdminCardItemActionChange(idx) {
+      const actEl = document.getElementById(`adminCardItemAction-${idx}`);
+      const lblEl = document.getElementById(`adminCardItemLabel-${idx}`);
+      if (actEl && lblEl) {
+        const meta = ADMIN_CARD_ITEM_CATALOG.find((a) => a.key === actEl.value);
+        if (meta) lblEl.value = meta.defaultLabel;
+      }
+      renderTiktokAdminCardMenu(readAdminCardItemsFromForm());
+    }
+
+    function resetAdminCardItemsSettings() {
+      const defaults = DEFAULT_HOME_SETTINGS.adminCardItems.map((s) => ({ ...s }));
+      appSettings.home = { ...getHomeSettings(), adminCardItems: defaults };
+      renderAdminCardItemsSettingsForm(appSettings.home);
+      renderTiktokAdminCardMenu(defaults);
+    }
+
+    function runAdminCardMenuAction(action) {
+      closeTiktokAdminCardPopup();
+      if (action === "logout") {
+        if (typeof handleLogout === "function") handleLogout();
+      } else {
+        tiktokDockGo(action);
+      }
+    }
+
+    function renderTiktokAdminCardMenu(customItems) {
+      const listEl = document.getElementById("tiktokAdminCardMenuList");
+      if (!listEl) return;
+      const items = getNormalizedAdminCardItems(customItems ? { adminCardItems: customItems } : getHomeSettings()).filter((it) => it.enabled);
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="text-center text-[10.5px] text-slate-400 py-2">Semua menu disembunyikan.</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map((item) => {
+        const meta = ADMIN_CARD_ITEM_CATALOG.find((a) => a.key === item.action) || ADMIN_CARD_ITEM_CATALOG[0];
+        const cls = meta.danger
+          ? "w-full px-3.5 py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/35 text-rose-300 text-[13px] font-bold flex items-center gap-3 cursor-pointer transition active:scale-[0.98]"
+          : "w-full px-3.5 py-3 rounded-2xl bg-slate-900/75 hover:bg-slate-800/90 border border-slate-800 hover:border-cyan-500/35 text-slate-100 text-[13px] font-semibold flex items-center gap-3 cursor-pointer transition active:scale-[0.98]";
+        return `
+          <button type="button" onclick="runAdminCardMenuAction('${item.action}')" class="${cls}">
+            <i class="${meta.icon} ${meta.color} text-base w-5 text-center shrink-0"></i>
+            <span class="truncate">${escapeHtml(item.label)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDockSlotsSettingsForm(cfg) {
+      const host = document.getElementById("dockSlotsSettingsList");
+      if (!host) return;
+      const slots = getNormalizedDockSlots(cfg || getHomeSettings());
+      host.innerHTML = slots.map((slot, idx) => {
+        const isCenter = idx === 2;
+        const opts = DOCK_ACTION_CATALOG.map((a) =>
+          `<option value="${a.key}" ${a.key === slot.action ? "selected" : ""}>${a.name}</option>`
+        ).join("");
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-900/75 border ${isCenter ? "border-cyan-400/45" : "border-slate-800"} grid grid-cols-1 sm:grid-cols-[auto_1fr_130px] gap-2 items-center">
+            <span class="px-2 py-0.5 rounded-md ${isCenter ? "bg-cyan-500/20 text-cyan-200 border border-cyan-400/40" : "bg-slate-800 text-slate-300"} text-[10px] font-bold font-mono text-center whitespace-nowrap">
+              ${isCenter ? "Slot 3 (+)" : `Slot ${idx + 1}`}
+            </span>
+            <select id="dockSlotAction-${idx}" onchange="onDockSlotSettingChange(${idx})" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue cursor-pointer">
+              ${opts}
+            </select>
+            <input type="text" id="dockSlotLabel-${idx}" maxlength="12" value="${escapeHtml(slot.label)}" oninput="renderTiktokAdminDockButtons()" placeholder="Label pendek" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue ${isCenter ? "opacity-60" : ""}" ${isCenter ? 'title="Tombol tengah menampilkan ikon utama"' : ""}>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function readDockSlotsFromForm() {
+      const defaults = DEFAULT_HOME_SETTINGS.dockSlots;
+      return defaults.map((def, idx) => {
+        const actEl = document.getElementById(`dockSlotAction-${idx}`);
+        const lblEl = document.getElementById(`dockSlotLabel-${idx}`);
+        if (!actEl) {
+          const saved = getNormalizedDockSlots(getHomeSettings())[idx];
+          return saved || def;
+        }
+        const action = DOCK_ACTION_CATALOG.some((a) => a.key === actEl.value) ? actEl.value : def.action;
+        const meta = DOCK_ACTION_CATALOG.find((a) => a.key === action);
+        const label = (lblEl?.value ?? "").trim().slice(0, 12) || meta.defaultLabel || def.label;
+        return { action, label };
+      });
+    }
+
+    function onDockSlotSettingChange(idx) {
+      const actEl = document.getElementById(`dockSlotAction-${idx}`);
+      const lblEl = document.getElementById(`dockSlotLabel-${idx}`);
+      if (actEl && lblEl) {
+        const meta = DOCK_ACTION_CATALOG.find((a) => a.key === actEl.value);
+        if (meta) lblEl.value = meta.defaultLabel;
+      }
+      renderTiktokAdminDockButtons(readDockSlotsFromForm());
+    }
+
+    function resetDockSlotsSettings() {
+      const defaults = DEFAULT_HOME_SETTINGS.dockSlots.map((s) => ({ ...s }));
+      appSettings.home = { ...getHomeSettings(), dockSlots: defaults };
+      renderDockSlotsSettingsForm(appSettings.home);
+      renderTiktokAdminDockButtons(defaults);
+    }
+
+    function renderTiktokAdminDockButtons(customSlots) {
+      const dock = document.getElementById("tiktokAdminDock");
+      if (!dock) return;
+      const grid = dock.querySelector(".grid");
+      if (!grid) return;
+      const slots = getNormalizedDockSlots(customSlots ? { dockSlots: customSlots } : getHomeSettings());
+      const isTech = typeof currentUserRole !== "undefined" && currentUserRole === "technician";
+
+      grid.innerHTML = slots.map((slot, idx) => {
+        const meta = DOCK_ACTION_CATALOG.find((a) => a.key === slot.action) || DOCK_ACTION_CATALOG[0];
+        if (idx === 2) {
+          return `
+            <button type="button" id="ttDockBtn-slot-${idx}" data-tt-action="${slot.action}" onclick="tiktokDockGo('${slot.action}')" title="${escapeHtml(meta.name)}" aria-label="${escapeHtml(meta.name)}" class="flex flex-col items-center justify-center min-h-[48px] cursor-pointer">
+              <span id="ttDockPlusPill" class="tt-plus-btn">
+                <i class="${meta.icon} text-[17px] font-black leading-none"></i>
+              </span>
+            </button>
+          `;
+        }
+        if (slot.action === "adminCard") {
+          const lbl = (slot.label && slot.label !== "Admin") ? slot.label : (isTech ? "Teknisi" : "Admin");
+          return `
+            <button type="button" id="ttDockBtn-settings" data-tt-action="adminCard" onclick="tiktokDockGo('adminCard')" title="Kartu Admin" class="tt-dock-btn flex flex-col items-center justify-center gap-[3px] cursor-pointer">
+              <span class="tt-admin-avatar">
+                <i class="fa-solid fa-user-shield text-[11px] leading-none"></i>
+                <span class="tt-admin-dot"></span>
+              </span>
+              <span id="ttDockAdminLabel" class="text-[10px] font-semibold tracking-tight leading-none truncate max-w-full px-0.5">${escapeHtml(lbl)}</span>
+            </button>
+          `;
+        }
+        return `
+          <button type="button" id="ttDockBtn-slot-${idx}" data-tt-action="${slot.action}" onclick="tiktokDockGo('${slot.action}')" title="${escapeHtml(meta.name)}" class="tt-dock-btn flex flex-col items-center justify-center gap-[3px] cursor-pointer">
+            <i class="${meta.icon} text-[21px] leading-none"></i>
+            <span class="text-[10px] font-semibold tracking-tight leading-none truncate max-w-full px-0.5">${escapeHtml(slot.label)}</span>
+          </button>
+        `;
+      }).join("");
+      syncTiktokAdminDockActiveStates();
+    }
+
+    function syncTiktokAdminDockActiveStates() {
+      const dock = document.getElementById("tiktokAdminDock");
+      if (!dock) return;
+      const curSub = (typeof activeAdminSubTab !== "undefined" && activeAdminSubTab) ? activeAdminSubTab : "input";
+      const activeKey = activeMainTab === "home" ? "home" : (activeMainTab === "admin" ? curSub : "");
+      dock.querySelectorAll("[data-tt-action]").forEach((btn) => {
+        const act = btn.getAttribute("data-tt-action");
+        const isPlus = btn.id === "ttDockBtn-slot-2";
+        if (isPlus) {
+          const pill = btn.querySelector(".tt-plus-btn");
+          if (pill) pill.classList.toggle("tt-active", act === activeKey);
+        } else if (act === "adminCard") {
+          const popupOpen = !document.getElementById("tiktokAdminCardPopup")?.classList.contains("hidden");
+          btn.classList.toggle("tt-active", popupOpen);
+        } else {
+          btn.classList.toggle("tt-active", act === activeKey);
+        }
+      });
+    }
+
+    function syncTiktokAdminDock() {
+      const dock = document.getElementById("tiktokAdminDock");
+      const loggedIn = Boolean(typeof isAdminLoggedIn !== "undefined" && isAdminLoggedIn);
+      if (dock) dock.classList.toggle("hidden", !loggedIn);
+      document.body.classList.toggle("has-tiktok-dock", loggedIn);
+      if (!loggedIn) { closeTiktokAdminCardPopup(); return; }
+      updateTiktokAdminCardIdentity();
+
+      renderTiktokAdminDockButtons();
+    }
+
+    function closeTiktokAdminCardPopup() {
+      document.getElementById("tiktokAdminCardPopup")?.classList.add("hidden");
+      document.getElementById("ttDockBtn-settings")?.classList.remove("tt-active");
+    }
+
+    function updateTiktokAdminCardIdentity() {
+      const nameEl = document.getElementById("ttCardUserName");
+      const roleEl = document.getElementById("ttCardUserRole");
+      const lblEl = document.getElementById("ttDockAdminLabel");
+      const isTech = typeof currentUserRole !== "undefined" && currentUserRole === "technician";
+      const techName = (typeof activeTechnicianSession !== "undefined" && activeTechnicianSession && activeTechnicianSession.name)
+        ? activeTechnicianSession.name
+        : "Teknisi";
+      const displayName = isTech ? techName : (currentAdminUsername ? `Admin (${currentAdminUsername})` : "Admin Rovcell");
+      if (nameEl) nameEl.innerText = displayName;
+      if (roleEl) roleEl.innerText = isTech ? "Teknisi" : "Administrator";
+      if (lblEl) lblEl.innerText = isTech ? "Teknisi" : "Admin";
+    }
+
+    function toggleTiktokAdminCardPopup() {
+      const popup = document.getElementById("tiktokAdminCardPopup");
+      if (!popup) return;
+      const willOpen = popup.classList.contains("hidden");
+      updateTiktokAdminCardIdentity();
+      renderTiktokAdminCardMenu();
+      popup.classList.toggle("hidden", !willOpen);
+      document.getElementById("ttDockBtn-settings")?.classList.toggle("tt-active", willOpen);
+    }
+
+    document.addEventListener("click", (ev) => {
+      const popup = document.getElementById("tiktokAdminCardPopup");
+      if (!popup || popup.classList.contains("hidden")) return;
+      if (ev.target.closest("#tiktokAdminCardPopup") || ev.target.closest("#ttDockBtn-settings")) return;
+      closeTiktokAdminCardPopup();
+    });
+
+    function tiktokDockGo(target) {
+      if (!isAdminLoggedIn) {
+        closeTiktokAdminCardPopup();
+        if (typeof switchTab === "function") switchTab("login");
+        return;
+      }
+      if (target === "settings" || target === "adminCard") {
+        toggleTiktokAdminCardPopup();
+        return;
+      }
+      closeTiktokAdminCardPopup();
+      if (target === "home") {
+        if (typeof switchTab === "function") switchTab("home");
+      } else if (target === "list" || target === "input" || target === "finance") {
+        if (activeMainTab !== "admin" && typeof switchTab === "function") switchTab("admin");
+        if (typeof switchAdminSubTab === "function") switchAdminSubTab(target);
+      } else if (target === "accountSettings") {
+        if (typeof openAdminProfileModal === "function") openAdminProfileModal("profile", "account");
+      } else if (target === "homeSettings") {
+        if (typeof openAdminProfileModal === "function") openAdminProfileModal("profile", "home");
+      } else if (target === "layoutEditor") {
+        if (typeof openHomeLayoutPopupEditor === "function") openHomeLayoutPopupEditor("home");
+      } else if (target === "storeHours") {
+        if (typeof openQuickStoreHoursModal === "function") openQuickStoreHoursModal();
+      } else if (target === "faqModal") {
+        if (typeof openHomeFaqModal === "function") openHomeFaqModal();
+      }
+      syncTiktokAdminDockActiveStates();
+    }
+
     // Inisialisasi Aplikasi saat DOM Siap
     function initApp() {
       if (isAppInitialized) return;
@@ -11604,6 +13534,8 @@ Periode: *${getActivePeriodDisplayText()}*
       startLiveClock();
       initScrollToTopDraggable();
       applyFinancePreset("month");
+      syncHomeFullpageLock(activeMainTab);
+      if (typeof syncTiktokAdminDock === "function") syncTiktokAdminDock();
     }
 
     if (document.readyState === "loading") {
