@@ -975,20 +975,20 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      padding: clamp(0.5rem, 1.2vh, 0.8rem) 0.65rem !important;
+      padding: clamp(0.38rem, 0.9vh, 0.62rem) 0.6rem !important;
       border-radius: 1rem !important;
-      gap: clamp(0.38rem, 0.95vh, 0.6rem) !important;
+      gap: clamp(0.26rem, 0.65vh, 0.44rem) !important;
     }
 
     body.admin-input-fullpage #adminSubTab-input > div > div:first-child {
-      padding-bottom: clamp(0.28rem, 0.7vh, 0.45rem) !important;
+      padding-bottom: clamp(0.2rem, 0.48vh, 0.32rem) !important;
       flex: 0 0 auto;
       justify-content: center;
       position: relative;
     }
 
     body.admin-input-fullpage #formTitle {
-      font-size: clamp(0.8rem, 1.55vh, 0.94rem) !important;
+      font-size: clamp(0.76rem, 1.45vh, 0.88rem) !important;
       text-align: center;
     }
 
@@ -1003,91 +1003,117 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: clamp(0.38rem, 1vh, 0.65rem) !important;
+      gap: clamp(0.26rem, 0.68vh, 0.46rem) !important;
     }
 
     body.admin-input-fullpage #serviceForm > * {
       margin-top: 0 !important;
       margin-bottom: 0 !important;
+      flex-shrink: 0;
     }
 
     body.admin-input-fullpage #serviceForm .grid.gap-2\.5,
     body.admin-input-fullpage #serviceForm .grid.gap-2,
     body.admin-input-fullpage #serviceForm .gap-1\.5 {
-      gap: clamp(0.3rem, 0.75vh, 0.48rem) !important;
+      gap: clamp(0.24rem, 0.58vh, 0.38rem) !important;
     }
 
     body.admin-input-fullpage #serviceForm > .grid {
-      gap: clamp(0.38rem, 0.95vh, 0.62rem) !important;
+      gap: clamp(0.26rem, 0.65vh, 0.44rem) !important;
     }
 
     body.admin-input-fullpage #serviceForm > .grid > div {
-      padding: clamp(0.45rem, 1.05vh, 0.72rem) 0.6rem !important;
-      border-radius: 0.85rem !important;
+      padding: clamp(0.36rem, 0.82vh, 0.56rem) 0.55rem !important;
+      border-radius: 0.8rem !important;
     }
 
     body.admin-input-fullpage #serviceForm .space-y-2 > :not([hidden]) ~ :not([hidden]),
     body.admin-input-fullpage #serviceForm .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) {
-      margin-top: clamp(0.28rem, 0.72vh, 0.45rem) !important;
+      margin-top: clamp(0.2rem, 0.5vh, 0.32rem) !important;
     }
 
     body.admin-input-fullpage #serviceForm .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) {
-      margin-top: 0.14rem !important;
+      margin-top: 0.16rem !important;
+    }
+
+    /* Ruang lebih lega khusus kartu Data Pelanggan & Perangkat */
+    body.admin-input-fullpage #serviceForm > .grid:first-of-type > div:first-child {
+      padding: clamp(0.5rem, 1.15vh, 0.72rem) 0.65rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm > .grid:first-of-type > div:first-child > .grid {
+      row-gap: clamp(0.42rem, 0.98vh, 0.62rem) !important;
+      column-gap: 0.5rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm > .grid:first-of-type > div:first-child > .flex:first-child {
+      margin-bottom: clamp(0.32rem, 0.72vh, 0.48rem) !important;
+      padding-bottom: clamp(0.24rem, 0.52vh, 0.34rem) !important;
     }
 
     body.admin-input-fullpage #serviceForm input[type="text"],
     body.admin-input-fullpage #serviceForm input[type="tel"],
     body.admin-input-fullpage #serviceForm select {
-      height: clamp(1.9rem, 3.55vh, 2.38rem) !important;
-      min-height: clamp(1.9rem, 3.55vh, 2.38rem) !important;
-      font-size: clamp(0.76rem, 1.45vh, 0.84rem) !important;
-      padding: 0.2rem 0.6rem !important;
-      border-radius: 0.55rem !important;
+      height: clamp(1.92rem, 3.45vh, 2.24rem) !important;
+      min-height: clamp(1.92rem, 3.45vh, 2.24rem) !important;
+      font-size: clamp(0.74rem, 1.35vh, 0.8rem) !important;
+      padding: 0.18rem 0.56rem !important;
+      border-radius: 0.52rem !important;
       line-height: 1.2 !important;
     }
 
+    /* Kolom modal & biaya tetap ringkas agar seluruh form + tombol Simpan muat 1 layar */
+    body.admin-input-fullpage #serviceForm > .grid:first-of-type > div:last-child input[type="text"] {
+      height: clamp(1.75rem, 3.12vh, 2.02rem) !important;
+      min-height: clamp(1.75rem, 3.12vh, 2.02rem) !important;
+    }
+
     body.admin-input-fullpage #serviceForm label {
-      font-size: clamp(0.62rem, 1.18vh, 0.68rem) !important;
-      line-height: 1.15 !important;
+      font-size: clamp(0.6rem, 1.1vh, 0.65rem) !important;
+      line-height: 1.12 !important;
     }
 
     body.admin-input-fullpage #serviceForm .font-orbitron.uppercase {
-      font-size: clamp(0.62rem, 1.18vh, 0.68rem) !important;
-      padding-bottom: clamp(0.22rem, 0.55vh, 0.35rem) !important;
+      font-size: clamp(0.6rem, 1.1vh, 0.65rem) !important;
+      padding-bottom: clamp(0.18rem, 0.42vh, 0.28rem) !important;
     }
 
     body.admin-input-fullpage #liveNetProfit {
-      font-size: clamp(0.74rem, 1.4vh, 0.82rem) !important;
+      font-size: clamp(0.7rem, 1.3vh, 0.78rem) !important;
     }
 
     body.admin-input-fullpage #inputLunas {
-      width: 1.05rem !important;
-      height: 1.05rem !important;
+      width: 0.98rem !important;
+      height: 0.98rem !important;
     }
 
     body.admin-input-fullpage #serviceForm label:has(#inputLunas) {
-      padding: clamp(0.35rem, 0.82vh, 0.52rem) 0.65rem !important;
+      padding: clamp(0.28rem, 0.6vh, 0.4rem) 0.58rem !important;
     }
 
     body.admin-input-fullpage #serviceForm label:has(#inputLunas) > span {
-      font-size: clamp(0.68rem, 1.3vh, 0.76rem) !important;
+      font-size: clamp(0.66rem, 1.22vh, 0.73rem) !important;
     }
 
     body.admin-input-fullpage #statusOptions span,
     body.admin-input-fullpage #garansiOptions span {
-      min-height: clamp(1.75rem, 3.2vh, 2.15rem) !important;
-      padding: 0.22rem 0.32rem !important;
-      font-size: clamp(0.62rem, 1.18vh, 0.68rem) !important;
-      line-height: 1.15 !important;
-      border-radius: 0.5rem !important;
+      min-height: clamp(1.56rem, 2.82vh, 1.88rem) !important;
+      padding: 0.18rem 0.28rem !important;
+      font-size: clamp(0.6rem, 1.1vh, 0.65rem) !important;
+      line-height: 1.12 !important;
+      border-radius: 0.48rem !important;
+    }
+
+    body.admin-input-fullpage #serviceForm > div:last-child {
+      padding-top: 0.12rem !important;
     }
 
     body.admin-input-fullpage #serviceForm button[type="submit"],
     body.admin-input-fullpage #serviceForm button[type="button"][onclick*="switchAdminSubTab"] {
-      min-height: clamp(2.25rem, 4.15vh, 2.75rem) !important;
-      padding: 0.45rem 0.75rem !important;
-      font-size: clamp(0.74rem, 1.4vh, 0.82rem) !important;
-      border-radius: 0.7rem !important;
+      min-height: clamp(2.1rem, 3.65vh, 2.42rem) !important;
+      padding: 0.36rem 0.7rem !important;
+      font-size: clamp(0.72rem, 1.32vh, 0.78rem) !important;
+      border-radius: 0.65rem !important;
     }
 
         body.home-popup-editing #tiktokAdminDock {
