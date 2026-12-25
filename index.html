@@ -7951,8 +7951,247 @@
       }
     };
 
+    // =========================================================================
+    // NOTIFIKASI STATUS SERVICE PELANGGAN (Browser Push / Lokal + Toast + Suara)
+    // =========================================================================
+    const NOTIF_SUB_STORAGE_KEY = "rovcell_notif_subscriptions";
+    window.__rovHasInitialServiceSync = false;
+
+    function getCustomerNotifSubscriptions() {
+      try {
+        const raw = localStorage.getItem(NOTIF_SUB_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCustomerNotifSubscriptions(subs) {
+      try {
+        localStorage.setItem(NOTIF_SUB_STORAGE_KEY, JSON.stringify(subs || {}));
+      } catch (e) {}
+    }
+
+    function isCustomerNotifSubscribed(nota) {
+      if (!nota) return false;
+      const subs = getCustomerNotifSubscriptions();
+      return Boolean(subs[nota] && subs[nota].enabled);
+    }
+
+    function buildCustomerNotifButtonHtml(nota) {
+      const active = isCustomerNotifSubscribed(nota);
+      const safeNota = String(nota || "").replace(/'/g, "\\'");
+      if (active) {
+        return `
+          <button type="button" id="customerNotifToggleBtn" onclick="toggleCustomerStatusNotification('${safeNota}')" title="Matikan notifikasi perubahan status untuk nota ini" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[11px] font-semibold transition cursor-pointer shadow-sm">
+            <i class="fa-solid fa-bell text-cyan-300 text-[10px]"></i>
+            <span>Notif Aktif</span>
+          </button>`;
+      }
+      return `
+        <button type="button" id="customerNotifToggleBtn" onclick="toggleCustomerStatusNotification('${safeNota}')" title="Aktifkan notifikasi saat status service berubah" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-cyan-950/70 border border-slate-600/60 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-200 text-[11px] font-semibold transition cursor-pointer shadow-sm">
+          <i class="fa-regular fa-bell text-cyan-300 text-[10px]"></i>
+          <span>Notif Status</span>
+        </button>`;
+    }
+
+    function playStatusNotifChime() {
+      try {
+        if (typeof appSettings === "object" && appSettings.system && appSettings.system.pianoSoundEnabled === false) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [587.33, 880.0]; // D5 -> A5
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function showBrowserStatusNotification(title, body, nota) {
+      try {
+        if (!("Notification" in window) || Notification.permission !== "granted") return;
+        const options = {
+          body,
+          icon: "https://rovcell.com/icon-192.png",
+          badge: "https://rovcell.com/icon-192.png",
+          tag: nota ? `rovcell-status-${nota}` : "rovcell-status",
+          renotify: true,
+          data: { nota: nota || "", url: "./" }
+        };
+        if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+          navigator.serviceWorker.ready
+            .then((reg) => {
+              if (reg && typeof reg.showNotification === "function") {
+                return reg.showNotification(title, options);
+              }
+              new Notification(title, options);
+            })
+            .catch(() => {
+              try { new Notification(title, options); } catch (e) {}
+            });
+        } else {
+          const notif = new Notification(title, options);
+          notif.onclick = () => {
+            try { window.focus(); } catch (e) {}
+            if (nota) {
+              const target = serviceList.find((s) => s.nota === nota);
+              if (target && typeof renderCustomerSearchResult === "function") {
+                activeCustomerResultNota = target.nota;
+                renderCustomerSearchResult(target);
+              }
+            }
+            notif.close();
+          };
+        }
+      } catch (e) {}
+    }
+
+    window.toggleCustomerStatusNotification = async function (nota) {
+      const targetNota = String(nota || activeCustomerResultNota || "").trim();
+      if (!targetNota) return;
+      const item = serviceList.find((s) => s.nota === targetNota);
+      const subs = getCustomerNotifSubscriptions();
+
+      if (subs[targetNota] && subs[targetNota].enabled) {
+        delete subs[targetNota];
+        saveCustomerNotifSubscriptions(subs);
+        refreshActiveSearchResultIfOpen();
+        showCustomAlert(`Notifikasi untuk nota ${targetNota} dimatikan.`, "info");
+        return;
+      }
+
+      let perm = "unsupported";
+      if ("Notification" in window) {
+        perm = Notification.permission;
+        if (perm === "default") {
+          try {
+            perm = await Notification.requestPermission();
+          } catch (e) {
+            perm = Notification.permission || "denied";
+          }
+        }
+      }
+
+      subs[targetNota] = {
+        enabled: true,
+        status: item ? String(item.status || "") : "",
+        isPaid: item ? Boolean(item.isPaid) : false,
+        merk: item ? String(item.merk || "") : "",
+        updatedAt: Date.now()
+      };
+      saveCustomerNotifSubscriptions(subs);
+      refreshActiveSearchResultIfOpen();
+
+      if (perm === "granted") {
+        showCustomAlert(`Notifikasi status aktif untuk nota ${targetNota}.`, "success");
+        showBrowserStatusNotification(
+          `Notifikasi Aktif • ${targetNota}`,
+          item
+            ? `Kami akan memberi tahu jika status ${item.merk || "HP Anda"} (${item.status}) berubah.`
+            : "Anda akan menerima pemberitahuan saat status service berubah.",
+          targetNota
+        );
+      } else if (perm === "denied") {
+        showCustomAlert(`Izin notifikasi browser ditolak. Notifikasi dalam halaman tetap aktif untuk nota ${targetNota}.`, "warning");
+      } else {
+        showCustomAlert(`Notifikasi dalam halaman aktif untuk nota ${targetNota} selama tab ini dibuka.`, "info");
+      }
+    };
+
+    function checkCustomerStatusChangesAndNotify(remoteList) {
+      const subs = getCustomerNotifSubscriptions();
+      let subsChanged = false;
+
+      if (!window.__rovHasInitialServiceSync) {
+        // Sinkronisasi awal: simpan baseline status tanpa memicu notifikasi palsu
+        Object.keys(subs).forEach((nota) => {
+          const found = remoteList.find((s) => s.nota === nota);
+          if (found && subs[nota] && subs[nota].status !== String(found.status || "")) {
+            subs[nota].status = String(found.status || "");
+            subs[nota].isPaid = Boolean(found.isPaid);
+            subsChanged = true;
+          }
+        });
+        if (subsChanged) saveCustomerNotifSubscriptions(subs);
+        window.__rovHasInitialServiceSync = true;
+        return;
+      }
+
+      const prevMap = {};
+      if (Array.isArray(serviceList)) {
+        serviceList.forEach((s) => {
+          if (s && s.nota) prevMap[s.nota] = s;
+        });
+      }
+
+      remoteList.forEach((item) => {
+        if (!item || !item.nota) return;
+        const nota = item.nota;
+        const sub = subs[nota];
+        const isWatched = Boolean(sub && sub.enabled);
+        const isOpenNow = Boolean(activeCustomerResultNota && activeCustomerResultNota === nota);
+        if (!isWatched && !isOpenNow) return;
+
+        const prevItem = prevMap[nota];
+        const oldStatus = isWatched && sub.status ? String(sub.status) : (prevItem ? String(prevItem.status || "") : "");
+        const newStatus = String(item.status || "");
+
+        if (oldStatus && newStatus && oldStatus !== newStatus) {
+          const unitLabel = item.merk ? ` (${item.merk})` : "";
+          const title = `Status Service Berubah • ${nota}`;
+          const body = `Status${unitLabel}: ${oldStatus} → ${newStatus}`;
+
+          if (typeof showCustomAlert === "function") {
+            showCustomAlert(`${title}: ${newStatus}`, "success");
+          }
+          playStatusNotifChime();
+          try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+          if (isWatched) {
+            showBrowserStatusNotification(title, body, nota);
+          }
+        }
+
+        if (isWatched && (sub.status !== newStatus || Boolean(sub.isPaid) !== Boolean(item.isPaid))) {
+          sub.status = newStatus;
+          sub.isPaid = Boolean(item.isPaid);
+          sub.merk = String(item.merk || sub.merk || "");
+          sub.updatedAt = Date.now();
+          subsChanged = true;
+        }
+      });
+
+      if (subsChanged) saveCustomerNotifSubscriptions(subs);
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("message", (event) => {
+        const data = event && event.data;
+        if (data && data.type === "ROVCELL_OPEN_NOTA" && data.nota) {
+          const found = serviceList.find((s) => s.nota === data.nota);
+          if (found && typeof renderCustomerSearchResult === "function") {
+            activeCustomerResultNota = found.nota;
+            renderCustomerSearchResult(found);
+          }
+        }
+      });
+    }
+
     window.applyRemoteServicesSync = function (remoteList) {
       if (!Array.isArray(remoteList) || remoteList.length === 0) return;
+      checkCustomerStatusChangesAndNotify(remoteList);
       serviceList = remoteList;
       saveServicesToStorage();
       if (isAdminLoggedIn) {
@@ -11380,12 +11619,15 @@
               <span>Cek Nota Lain</span>
             </button>
 
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-              </span>
-              <span>Live Update</span>
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
+              ${buildCustomerNotifButtonHtml(item.nota)}
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
+                <span>Live Update</span>
+              </div>
             </div>
           </div>
 
