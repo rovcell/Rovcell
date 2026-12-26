@@ -2631,7 +2631,7 @@
   <header class="border-b border-neon-border bg-neon-dark/85 backdrop-blur-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 pt-1.5 pb-2.5 sm:pt-2 sm:pb-3 flex flex-col items-center justify-center text-center gap-2">
       <div class="flex flex-col items-center justify-center text-center space-y-1.5 w-full">
-        <a href="index.html" class="cursor-pointer flex flex-col items-center justify-center text-center mx-auto group no-underline">
+        <a href="index.html?view=home" class="cursor-pointer flex flex-col items-center justify-center text-center mx-auto group no-underline">
           <h1 id="headerBrandTitle" class="font-orbitron font-extrabold text-4xl sm:text-5xl md:text-[54px] tracking-widest text-white text-center drop-shadow-[0_0_14px_rgba(0,243,255,0.5)] group-hover:text-neon-blue transition duration-200 leading-none">ROVCELL</h1>
           <p id="headerBrandSubtitle" class="text-sm sm:text-base md:text-xl font-extrabold text-neon-blue tracking-[0.24em] uppercase text-center mt-0.5">Smartphone Service Center</p>
           <p class="text-sm sm:text-base md:text-lg font-medium text-slate-200 mt-1 flex items-center justify-center text-center gap-1.5">
@@ -2661,7 +2661,7 @@
       <div class="w-full max-w-md mx-auto">
         <nav aria-label="Navigasi Utama" class="flex items-center gap-2 p-1.5 rounded-2xl bg-[#040a14]/95 border border-cyan-500/35 shadow-[0_8px_28px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl">
           <!-- Tab Utama: Cek Status (Hero Pill Menonjol) -->
-          <button type="button" id="mainNavBtn-home" onclick="window.location.href='index.html'" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer">
+          <button type="button" id="mainNavBtn-home" onclick="window.location.href='index.html?view=home'" class="flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer">
             <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
             <span>Cek Status Service</span>
           </button>
@@ -2919,7 +2919,7 @@
                 <input type="checkbox" id="loginRememberMe" checked class="w-3.5 h-3.5 rounded accent-cyan-400 bg-slate-900 border-cyan-500/50 focus:ring-0 cursor-pointer">
                 <span class="text-xs text-slate-300 whitespace-nowrap">Ingat sesi</span>
               </label>
-              <button type="button" onclick="window.location.href='index.html'" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400 hover:text-cyan-300 font-medium transition cursor-pointer whitespace-nowrap">
+              <button type="button" onclick="window.location.href='index.html?view=home'" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400 hover:text-cyan-300 font-medium transition cursor-pointer whitespace-nowrap">
                 <i class="fa-solid fa-arrow-left text-[10px]"></i>
                 <span>Cek Nota</span>
               </button>
@@ -8549,7 +8549,7 @@
         const layoutPopup = document.getElementById("homeLayoutPopupEditor");
         const isLayoutPreview = layoutPopup && !layoutPopup.classList.contains("hidden");
         if (!isLayoutPreview) {
-          window.location.href = "index.html";
+          window.location.href = "index.html?view=home";
           return;
         }
       }
