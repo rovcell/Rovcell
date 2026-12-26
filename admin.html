@@ -210,7 +210,7 @@
       display: none;
     }
 
-    body.home-fullpage-lock #tab-home {
+    body.home-fullpage-lock #tab-home:not(.hidden) {
       margin-top: 0 !important;
       margin-bottom: 0 !important;
       display: flex !important;
@@ -1422,7 +1422,7 @@
         padding-top: 0.32rem !important;
         padding-bottom: 0.32rem !important;
       }
-      body.home-fullpage-lock #tab-home {
+      body.home-fullpage-lock #tab-home:not(.hidden) {
         gap: 0.48rem !important;
       }
       body.home-fullpage-lock #homeSearchHeader > p {
@@ -6396,7 +6396,7 @@
     let activeQuickNoteNota = null;
     let editingTechnicianId = null;
     let activeShareModalData = { nota: "", text: "", blob: null, objectUrl: "" };
-    let activeMainTab = "home";
+    let activeMainTab = "login";
     let activeAdminSubTab = "input";
     const tabScrollPositions = {
       home: 0,
@@ -15837,7 +15837,9 @@ Periode: *${getActivePeriodDisplayText()}*
       loadSavedPayrolls();
       loadSavedServices();
       checkAutoLoginSession();
-      if (!isAdminLoggedIn) {
+      if (isAdminLoggedIn) {
+        switchTab("admin", true);
+      } else {
         switchTab("login", true);
       }
       populateTechnicianDropdown();
