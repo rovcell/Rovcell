@@ -867,9 +867,9 @@
     #tiktokAdminDock {
       left: 14px !important;
       right: 14px !important;
-      bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+      bottom: 0 !important;
       max-width: 420px;
-      margin: 0 auto;
+      margin: 0 auto 0 auto !important;
       height: 62px;
       padding: 4px !important;
       border-radius: 9999px;
@@ -963,127 +963,170 @@
     }
 
     /* =====================================================================
-       5 MODEL TAMPILAN DOCK ADMIN (data-dock-style)
+       6 MODEL TAMPILAN DOCK ADMIN — SOFT NEUMORPHISM FAMILY (bottom: 0)
        ===================================================================== */
-    #tiktokAdminDock[data-dock-style="telegram"] {
-      /* Default frosted capsule pill (already styled above) */
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    #tiktokAdminDock {
+      bottom: 0 !important;
+      margin-bottom: 0 !important;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Model 2: TikTok Full Bar (menempel penuh di tepi bawah) */
+    /* 1. Neu Capsule (telegram) — Raised capsule + recessed sliding pill */
+    #tiktokAdminDock[data-dock-style="telegram"] {
+      left: 12px !important;
+      right: 12px !important;
+      max-width: 440px;
+      height: 62px;
+      padding: 5px !important;
+      border-radius: 9999px !important;
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.22), 6px 6px 14px var(--neu-dark), -4px -4px 12px var(--neu-light) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #tiktokAdminDock[data-dock-style="telegram"] .tt-tg-pill {
+      border-radius: 9999px !important;
+      background: var(--neu-bg) !important;
+      border: 1px solid rgba(255, 255, 255, 0.04) !important;
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light) !important;
+    }
+    #tiktokAdminDock[data-dock-style="telegram"] .tt-dock-btn {
+      color: var(--neu-muted) !important;
+    }
+    #tiktokAdminDock[data-dock-style="telegram"] .tt-dock-btn.tt-active {
+      color: var(--neu-text) !important;
+    }
+
+    /* 2. Full Flat Bar (tiktok) — Edge-to-edge flush bar + raised center slot */
     #tiktokAdminDock[data-dock-style="tiktok"] {
       left: 0 !important;
       right: 0 !important;
       bottom: 0 !important;
       max-width: none !important;
       height: calc(60px + env(safe-area-inset-bottom)) !important;
-      padding: 2px 6px env(safe-area-inset-bottom) !important;
+      padding: 4px 8px env(safe-area-inset-bottom) !important;
       border-radius: 0 !important;
-      background: rgba(8, 11, 18, 0.96) !important;
-      backdrop-filter: blur(20px) saturate(150%);
-      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      background: var(--neu-bg) !important;
       border: none !important;
-      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45) !important;
+      border-top: 1px solid var(--neu-divider) !important;
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.22) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       overflow: visible;
     }
     #tiktokAdminDock[data-dock-style="tiktok"] .tt-tg-pill {
       opacity: 0 !important;
     }
     #tiktokAdminDock[data-dock-style="tiktok"] .tt-dock-btn {
-      border-radius: 10px;
-      color: rgba(180, 192, 208, 0.65);
+      border-radius: 12px;
+      color: var(--neu-muted) !important;
     }
     #tiktokAdminDock[data-dock-style="tiktok"] .tt-dock-btn.tt-active {
-      color: #ffffff;
+      color: var(--neu-text) !important;
     }
     #tiktokAdminDock[data-dock-style="tiktok"] .tt-dock-btn.tt-active::before {
       content: "";
       position: absolute;
-      top: 0;
-      left: 26%;
-      right: 26%;
+      top: -4px;
+      left: 28%;
+      right: 28%;
       height: 2.5px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #00f3ff, #fe2c55);
+      background: var(--neu-accent-hover) !important;
     }
     #tiktokAdminDock[data-dock-style="tiktok"] .tt-dock-btn[data-tt-slot-idx="2"] .tt-dock-icon-wrap {
-      padding: 4px 10px;
-      border-radius: 9px;
-      background: linear-gradient(90deg, #25f4ee 0%, #fe2c55 100%);
-      color: #050a14;
-      box-shadow: 0 2px 10px rgba(37, 244, 238, 0.25);
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+      color: #ffffff !important;
+      box-shadow: 3px 3px 8px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
     }
     #tiktokAdminDock[data-dock-style="tiktok"] .tt-dock-btn[data-tt-slot-idx="2"] .tt-dock-icon-wrap i {
-      font-size: 15px;
-      color: #050a14;
+      font-size: 14px;
+      color: #ffffff !important;
     }
 
-    /* Model 3: Neon Cyberpunk */
+    /* 3. Slate Inset (neon) — Sunken groove tray + raised active pill */
     #tiktokAdminDock[data-dock-style="neon"] {
-      border-radius: 18px !important;
-      background: rgba(3, 12, 26, 0.9) !important;
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(0, 243, 255, 0.45) !important;
-      box-shadow:
-        0 0 18px rgba(0, 243, 255, 0.18),
-        0 12px 32px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(0, 243, 255, 0.25) !important;
+      left: 12px !important;
+      right: 12px !important;
+      max-width: 440px;
+      height: 62px;
+      padding: 5px !important;
+      border-radius: 20px !important;
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: inset 4px 4px 10px var(--neu-dark), inset -4px -4px 10px var(--neu-light), 0 -4px 16px rgba(0, 0, 0, 0.16) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     #tiktokAdminDock[data-dock-style="neon"] .tt-tg-pill {
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(0, 243, 255, 0.22), rgba(0, 140, 255, 0.14));
-      border: 1px solid rgba(0, 243, 255, 0.55);
-      box-shadow: 0 0 14px rgba(0, 243, 255, 0.35), inset 0 0 8px rgba(0, 243, 255, 0.15);
+      border-radius: 15px !important;
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 4px 4px 9px var(--neu-dark), -4px -4px 9px var(--neu-light) !important;
     }
     #tiktokAdminDock[data-dock-style="neon"] .tt-dock-btn {
-      border-radius: 14px;
-      color: rgba(148, 210, 232, 0.68);
+      border-radius: 15px;
+      color: var(--neu-muted) !important;
     }
     #tiktokAdminDock[data-dock-style="neon"] .tt-dock-btn.tt-active {
-      color: #00f3ff;
-      text-shadow: 0 0 8px rgba(0, 243, 255, 0.65);
+      color: var(--neu-text) !important;
+      text-shadow: none !important;
     }
 
-    /* Model 4: iOS Glass Minimal */
+    /* 4. Frosted Slate (ios) — Soft translucent glass matched to current theme */
     #tiktokAdminDock[data-dock-style="ios"] {
-      border-radius: 26px !important;
-      background: rgba(255, 255, 255, 0.1) !important;
-      backdrop-filter: blur(32px) saturate(210%) !important;
-      -webkit-backdrop-filter: blur(32px) saturate(210%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.24) !important;
-      box-shadow:
-        0 14px 36px rgba(0, 0, 0, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+      left: 12px !important;
+      right: 12px !important;
+      max-width: 440px;
+      height: 62px;
+      padding: 5px !important;
+      border-radius: 28px !important;
+      background: rgba(30, 36, 44, 0.72) !important;
+      backdrop-filter: blur(22px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28) !important;
+    }
+    html[data-color-mode="light"] #tiktokAdminDock[data-dock-style="ios"] {
+      background: rgba(232, 237, 243, 0.78) !important;
+      border: 1px solid rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12) !important;
     }
     #tiktokAdminDock[data-dock-style="ios"] .tt-tg-pill {
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      border-radius: 22px !important;
+      background: rgba(148, 163, 184, 0.22) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: none !important;
     }
     #tiktokAdminDock[data-dock-style="ios"] .tt-dock-btn {
       border-radius: 22px;
-      color: rgba(241, 245, 249, 0.68);
+      color: var(--neu-muted) !important;
     }
     #tiktokAdminDock[data-dock-style="ios"] .tt-dock-btn.tt-active {
-      color: #ffffff;
+      color: var(--neu-text) !important;
     }
     #tiktokAdminDock[data-dock-style="ios"] .tt-dock-label {
       font-size: 9.5px;
       letter-spacing: 0.015em;
     }
 
-    /* Model 5: Floating Bubble (Ikon Aktif Melayang) */
+    /* 5. Elevated Pop (bubble) — Active circular icon pops smoothly above dock */
     #tiktokAdminDock[data-dock-style="bubble"] {
-      border-radius: 22px !important;
-      background: rgba(11, 18, 32, 0.92) !important;
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(56, 189, 248, 0.22) !important;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+      left: 12px !important;
+      right: 12px !important;
+      max-width: 440px;
+      height: 62px;
+      padding: 4px !important;
+      border-radius: 22px 22px 14px 14px !important;
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2), 6px 6px 14px var(--neu-dark), -4px -4px 12px var(--neu-light) !important;
       overflow: visible !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     #tiktokAdminDock[data-dock-style="bubble"] .tt-tg-pill {
       opacity: 0 !important;
@@ -1091,75 +1134,85 @@
     #tiktokAdminDock[data-dock-style="bubble"] .tt-dock-btn {
       border-radius: 16px;
       overflow: visible;
-      color: rgba(186, 200, 218, 0.68);
+      color: var(--neu-muted) !important;
     }
     #tiktokAdminDock[data-dock-style="bubble"] .tt-dock-icon-wrap {
       width: 32px;
       height: 32px;
       border-radius: 9999px;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.2s ease;
     }
     #tiktokAdminDock[data-dock-style="bubble"] .tt-dock-btn.tt-active {
-      color: #38bdf8;
+      color: var(--neu-text) !important;
     }
     #tiktokAdminDock[data-dock-style="bubble"] .tt-dock-btn.tt-active .tt-dock-icon-wrap {
-      width: 44px;
-      height: 44px;
-      transform: translateY(-16px);
-      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
-      color: #ffffff;
-      border: 3px solid rgba(7, 13, 24, 0.96);
-      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.45);
+      width: 42px;
+      height: 42px;
+      transform: translateY(-15px);
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+      color: #ffffff !important;
+      border: 3px solid var(--neu-bg) !important;
+      box-shadow: 4px 6px 14px var(--neu-dark), -2px -2px 8px var(--neu-light) !important;
     }
     #tiktokAdminDock[data-dock-style="bubble"] .tt-dock-btn.tt-active .tt-dock-label {
-      margin-top: -12px;
-      color: #7dd3fc;
+      margin-top: -11px;
+      color: var(--neu-text) !important;
       font-weight: 700;
     }
 
-    /* Model 6: Obsidian Dot (ikon bersih dengan titik indikator aktif di bawah) */
+    /* 6. Minimal Line (notch) — Calm clean bar + short active pill below icon */
     #tiktokAdminDock[data-dock-style="notch"] {
-      border-radius: 20px !important;
-      background: rgba(6, 9, 15, 0.95) !important;
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.1) !important;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      max-width: 480px;
+      height: 60px;
+      padding: 4px 8px !important;
+      border-radius: 22px 22px 0 0 !important;
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      border-bottom: none !important;
+      box-shadow: 0 -8px 22px rgba(0, 0, 0, 0.2), inset 0 1px 0 var(--neu-light) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     #tiktokAdminDock[data-dock-style="notch"] .tt-tg-pill {
       opacity: 0 !important;
     }
     #tiktokAdminDock[data-dock-style="notch"] .tt-dock-btn {
       border-radius: 14px;
-      color: rgba(148, 163, 184, 0.62);
+      color: var(--neu-muted) !important;
     }
     #tiktokAdminDock[data-dock-style="notch"] .tt-dock-btn.tt-active {
-      color: #34d399;
+      color: var(--neu-text) !important;
     }
     #tiktokAdminDock[data-dock-style="notch"] .tt-dock-btn.tt-active::after {
       content: "";
       position: absolute;
-      bottom: 4px;
+      bottom: 5px;
       left: 50%;
       transform: translateX(-50%);
-      width: 14px;
+      width: 16px;
       height: 3px;
       border-radius: 9999px;
-      background: #34d399;
-      box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+      background: var(--ok) !important;
+      box-shadow: none !important;
     }
 
-    /* Card Picker di Tab Dock Admin */
+    /* Card Picker di Tab Dock Admin — Soft Neumorphism */
     .dock-style-card {
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light) !important;
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
     }
     .dock-style-card:active {
       transform: scale(0.97);
     }
     .dock-style-card.is-selected {
-      border-color: rgba(0, 243, 255, 0.85) !important;
-      background: rgba(6, 30, 48, 0.92) !important;
-      box-shadow: 0 0 14px rgba(0, 243, 255, 0.18), inset 0 0 0 1px rgba(0, 243, 255, 0.28);
+      border-color: var(--ok) !important;
+      background: var(--neu-bg) !important;
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light) !important;
     }
 
     #tiktokAdminCardPopup {
@@ -3273,6 +3326,111 @@
       box-shadow: 7px 7px 16px var(--neu-dark), -7px -7px 16px var(--neu-light) !important;
     }
 
+  
+    #tiktokAdminDock {
+      bottom: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+  
+    /* =====================================================================
+       POPUP SWIPE PATTERN LOCK (POINTER DRAG — NO SCROLL INTERFERENCE)
+       ===================================================================== */
+    #patternSwipeStage {
+      touch-action: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
+      cursor: crosshair;
+    }
+    #patternSwipeStage .modal-pattern-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: var(--neu-bg);
+      box-shadow: 5px 5px 11px var(--neu-dark), -5px -5px 11px var(--neu-light);
+      border: 1.5px solid var(--neu-divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    #patternSwipeStage .modal-pattern-dot .dot-core {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      background: var(--neu-muted);
+      opacity: 0.55;
+      transition: all 0.12s ease;
+    }
+    #patternSwipeStage .modal-pattern-dot .dot-num {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 800;
+      color: #ffffff;
+      opacity: 0;
+    }
+    #patternSwipeStage .modal-pattern-dot.selected {
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light);
+      border-color: var(--ok);
+      transform: scale(0.94);
+    }
+    #patternSwipeStage .modal-pattern-dot.selected .dot-core {
+      width: 24px;
+      height: 24px;
+      background: var(--ok);
+      opacity: 1;
+    }
+    #patternSwipeStage .modal-pattern-dot.selected .dot-num {
+      opacity: 1;
+    }
+
+  
+    /* Always-visible GPU-accelerated Firebase sync line (smooth sliding beam) */
+    #firebaseSyncLineIndicator {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: auto !important;
+      z-index: 95 !important;
+      height: 3px !important;
+      overflow: hidden !important;
+      background: rgba(148, 163, 184, 0.18) !important;
+      animation: none !important;
+    }
+    #firebaseSyncLineIndicator::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 0%, #64748b 25%, #e2e8f0 50%, #64748b 75%, transparent 100%);
+      will-change: transform;
+      animation: firebaseBeamSlide 2s ease-in-out infinite !important;
+    }
+    html[data-color-mode="light"] #firebaseSyncLineIndicator::after {
+      background: linear-gradient(90deg, transparent 0%, #94a3b8 25%, #334155 50%, #94a3b8 75%, transparent 100%);
+    }
+    @keyframes firebaseBeamSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(350%); }
+    }
+    body.has-tiktok-dock #firebaseSyncLineIndicator {
+      position: fixed !important;
+      top: 0 !important;
+      bottom: auto !important;
+    }
+    body.has-tiktok-dock:not(.home-fullpage-lock) #firebaseSyncLineIndicator {
+      position: fixed !important;
+      top: 0 !important;
+      bottom: auto !important;
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="metaThemeColor" content="#1e242c">
@@ -3375,10 +3533,10 @@
         </div>
       </div>
 
-      <!-- Firebase Sync Line tucked inside the capsule base -->
-      <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden w-full sync-bar-neu"></div>
     </div>
   </header>
+  <!-- Always-Visible Firebase Sync Line (Exact Match with index.html) -->
+  <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden fixed top-0 left-0 right-0 z-[95] w-full sync-bar-neu pointer-events-none"></div>
 
   <!-- Konten Utama -->
   <main class="w-full mx-auto px-2.5 sm:px-5 lg:px-8 pt-3 sm:pt-5 pb-6 sm:pb-10 flex-grow min-w-0 overflow-x-hidden relative z-10 flex flex-col justify-start">
@@ -3745,38 +3903,36 @@
                       <input type="text" id="inputSandiPola" oninput="document.getElementById('inputLockValue').value = this.value.trim();" placeholder="Masukkan Sandi atau PIN layar (contoh: 123456)" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3 py-2 text-white text-xs sm:text-sm tracking-wide focus:outline-none focus:border-neon-blue">
                     </div>
 
-                    <!-- Interactive 3x3 Pattern Pad -->
-                    <div id="lockPatternPanel" class="hidden rounded-2xl neu-inset p-3 sm:p-4">
-                      <div class="flex flex-col sm:flex-row items-center gap-4">
-                        <div class="relative w-[174px] h-[174px] shrink-0">
-                          <svg id="patternSvgOverlay" viewBox="0 0 174 174" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
-                          <div id="patternDotGrid" class="relative grid grid-cols-3 gap-[24px] w-full h-full place-items-center">
-                            <button type="button" data-dot="1" onclick="tapPatternDot(1)" class="pattern-dot-btn" aria-label="Titik 1"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="2" onclick="tapPatternDot(2)" class="pattern-dot-btn" aria-label="Titik 2"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="3" onclick="tapPatternDot(3)" class="pattern-dot-btn" aria-label="Titik 3"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="4" onclick="tapPatternDot(4)" class="pattern-dot-btn" aria-label="Titik 4"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="5" onclick="tapPatternDot(5)" class="pattern-dot-btn" aria-label="Titik 5"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="6" onclick="tapPatternDot(6)" class="pattern-dot-btn" aria-label="Titik 6"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="7" onclick="tapPatternDot(7)" class="pattern-dot-btn" aria-label="Titik 7"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="8" onclick="tapPatternDot(8)" class="pattern-dot-btn" aria-label="Titik 8"><span class="dot-core"></span><span class="dot-num"></span></button>
-                            <button type="button" data-dot="9" onclick="tapPatternDot(9)" class="pattern-dot-btn" aria-label="Titik 9"><span class="dot-core"></span><span class="dot-num"></span></button>
+                    <!-- Compact Pattern Summary (Opens Swipe Popup Modal) -->
+                    <div id="lockPatternPanel" class="hidden rounded-2xl neu-inset p-3">
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex items-center gap-3">
+                          <div class="w-11 h-11 rounded-xl neu-raised-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <svg id="patternMiniPreviewSvg" viewBox="0 0 60 60" class="w-9 h-9">
+                              <circle cx="12" cy="12" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="30" cy="12" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="48" cy="12" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="12" cy="30" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="30" cy="30" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="48" cy="30" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="12" cy="48" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="30" cy="48" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                              <circle cx="48" cy="48" r="2.2" fill="currentColor" opacity="0.35"></circle>
+                            </svg>
+                          </div>
+                          <div class="min-w-0">
+                            <div class="text-[9.5px] uppercase tracking-wider neu-muted font-bold">Urutan Pola</div>
+                            <div id="patternSequenceDisplay" class="font-display font-bold text-xs sm:text-sm neu-text truncate tabular-nums">Belum diatur</div>
                           </div>
                         </div>
-
-                        <div class="flex-1 text-center sm:text-left space-y-2 w-full">
-                          <p class="text-[11px] neu-muted leading-snug">Ketuk titik secara berurutan sesuai pola layar pelanggan.</p>
-                          <div class="px-3 py-2 rounded-xl neu-raised-sm">
-                            <div class="text-[9.5px] uppercase tracking-wider neu-muted font-bold">Urutan Pola</div>
-                            <div id="patternSequenceDisplay" class="font-display font-bold text-sm neu-text mt-0.5 tabular-nums">Belum dipilih</div>
-                          </div>
-                          <div class="flex items-center justify-center sm:justify-start gap-2">
-                            <button type="button" onclick="undoPatternDot()" class="px-3 py-1.5 rounded-full neu-raised-sm text-[11px] font-semibold neu-text-soft hover:neu-text cursor-pointer">
-                              <i class="fa-solid fa-rotate-left mr-1"></i>Hapus 1
-                            </button>
-                            <button type="button" onclick="clearPatternDots()" class="px-3 py-1.5 rounded-full neu-raised-sm text-[11px] font-semibold text-rose-400 cursor-pointer">
-                              <i class="fa-solid fa-trash-can mr-1"></i>Reset
-                            </button>
-                          </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                          <button type="button" onclick="clearPatternDots()" title="Hapus pola" aria-label="Hapus pola" class="neu-btn w-8 h-8 rounded-full flex items-center justify-center text-rose-400 cursor-pointer">
+                            <i class="fa-solid fa-trash-can text-[11px]"></i>
+                          </button>
+                          <button type="button" onclick="openPatternModal()" class="neu-btn-primary h-8 px-3.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-draw-polygon text-[10px]"></i>
+                            <span id="openPatternModalBtnLabel">Buat Pola</span>
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -3938,8 +4094,11 @@
                 </button>
               </div>
               <div class="relative w-full sm:w-56">
-                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[11px]"></i>
-                <input type="text" id="adminSearch" oninput="renderAdminTable()" placeholder="Cari nota / nama / HP..." class="bg-[#050b14] border border-cyan-500/35 rounded-xl pl-8 pr-2.5 py-1.5 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 w-full transition">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[11px] pointer-events-none"></i>
+                <input type="text" id="adminSearch" oninput="toggleAdminSearchClearBtn(); renderAdminTable();" placeholder="Cari nota / nama / HP..." class="bg-[#050b14] border border-cyan-500/35 rounded-xl pl-8 pr-9 py-1.5 text-[11px] text-white placeholder-slate-400 focus:outline-none focus:border-neon-blue focus:ring-2 focus:ring-neon-blue/20 w-full transition">
+                <button type="button" id="clearAdminSearchBtn" onclick="clearAdminSearchInput()" title="Hapus pencarian" aria-label="Hapus pencarian" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full neu-raised-sm flex items-center justify-center neu-muted hover:neu-text transition cursor-pointer">
+                  <i class="fa-solid fa-xmark text-[11px]"></i>
+                </button>
               </div>
             </div>
 
@@ -10072,7 +10231,7 @@
 
           return `
             <tr class="${rowBg} border-b border-slate-800/80 hover:bg-cyan-500/5 transition">
-              ${cols.nota ? `<td class="py-2 px-2 align-top font-orbitron font-bold text-neon-blue text-[10.5px]"><button type="button" onclick="openNotaPreviewModal('${escapeHtml(item.nota)}')" title="Lihat Preview Cek Nota" class="text-left hover:underline hover:text-cyan-300 transition cursor-pointer inline-flex items-center gap-1"><span>${escapeHtml(item.nota)}</span><i class="fa-solid fa-up-right-from-square text-[8px] opacity-70"></i></button><div class="text-[9px] text-slate-400 font-mono">PIN: ${pin}</div></td>` : ""}
+              ${cols.nota ? `<td class="py-2 px-2 align-top font-orbitron font-bold text-neon-blue text-[10.5px]"><button type="button" onclick="openNotaPreviewModal('${escapeHtml(item.nota)}')" title="Lihat Preview Cek Nota" class="text-left hover:underline hover:text-cyan-300 transition cursor-pointer inline-flex items-center gap-1"><span>${escapeHtml(item.nota)}</span><i class="fa-solid fa-up-right-from-square text-[8px] opacity-70"></i></button><button type="button" onclick="openDeviceLockViewModal('${escapeHtml(item.nota)}')" title="Lihat Sandi / Pola HP" class="mt-0.5 inline-flex items-center gap-1 text-[9px] text-slate-400 hover:text-slate-100 font-mono transition cursor-pointer">${(item.lockType && item.lockType !== "none" && item.lockValue) ? '<i class="fa-solid fa-lock text-[8px] status-ok"></i>' : ''}<span>PIN: ${pin}</span></button></td>` : ""}
               ${cols.customer ? `<td class="py-2 px-2 align-top"><div class="font-bold text-white truncate">${escapeHtml(item.nama)}</div><div class="text-[9.5px] text-slate-400">${escapeHtml(item.phone)}</div></td>` : ""}
               ${cols.device ? `<td class="py-2 px-2 align-top text-cyan-200 font-semibold">${escapeHtml(item.merk)}</td>` : ""}
               ${cols.issue ? `<td class="py-2 px-2 align-top text-slate-300">${escapeHtml(item.kerusakan)}</td>` : ""}
@@ -10147,7 +10306,7 @@
                   <div class="flex items-center gap-1 flex-wrap min-w-0">
                     ${cols.nota ? `
                       <button type="button" onclick="openNotaPreviewModal('${escapeHtml(item.nota)}')" title="Lihat Preview Cek Nota" class="px-1.5 py-0.5 rounded-md border border-cyan-400/75 bg-cyan-500/10 hover:bg-cyan-500/25 hover:border-cyan-300 font-orbitron font-extrabold text-[10px] text-neon-blue tracking-wider transition cursor-pointer active:scale-95">${escapeHtml(item.nota)}</button>
-                      <span class="px-1.5 py-0.5 rounded-md bg-slate-800/95 border border-slate-700/90 text-slate-200 font-mono text-[9.5px] font-bold">PIN: ${pin}</span>
+                      <button type="button" onclick="openDeviceLockViewModal('${escapeHtml(item.nota)}')" title="Lihat Sandi / Pola HP" class="px-1.5 py-0.5 rounded-md bg-slate-800/95 hover:bg-slate-700 border border-slate-700/90 text-slate-200 font-mono text-[9.5px] font-bold inline-flex items-center gap-1 transition cursor-pointer active:scale-95">${(item.lockType && item.lockType !== "none" && item.lockValue) ? '<i class="fa-solid fa-lock text-[8px] status-ok"></i>' : ''}<span>PIN: ${pin}</span></button>
                     ` : ""}
                     ${!isChecking && !isCancelled ? `
                       <button type="button" onclick="toggleServicePaymentStatus('${escapeHtml(item.nota)}')" class="px-2 py-0.5 rounded-full text-[9px] font-extrabold border transition inline-flex items-center gap-1 cursor-pointer ${item.isPaid ? "bg-emerald-500/15 border-emerald-400/55 text-emerald-300" : "bg-rose-500/15 border-rose-400/55 text-rose-300"}">
@@ -16266,83 +16425,84 @@ Periode: *${getActivePeriodDisplayText()}*
     const DOCK_STYLE_CATALOG = [
       {
         key: "telegram",
-        name: "Telegram Pill",
-        desc: "Kapsul kaca melayang & pil geser",
+        name: "Neu Capsule",
+        desc: "Kapsul timbul & indikator cekung",
         previewHtml: `
-          <div class="w-full h-7 rounded-full bg-slate-800/90 border border-white/15 flex items-center justify-around px-1 relative overflow-hidden">
-            <span class="w-4 h-5 rounded-full bg-white/15 border border-white/10"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+          <div class="w-full h-7 rounded-full neu-raised-sm flex items-center justify-around px-1">
+            <span class="w-5 h-4 rounded-full neu-inset"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/60"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/60"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/60"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/60"></span>
           </div>`
       },
       {
         key: "tiktok",
-        name: "TikTok Bar",
-        desc: "Penuh tepi bawah & tombol + warna",
+        name: "Full Flat Bar",
+        desc: "Menempel penuh & tombol tengah timbul",
         previewHtml: `
-          <div class="w-full h-7 rounded-none bg-[#080b12] border-t border-white/15 flex items-center justify-around px-1 relative">
-            <span class="w-1.5 h-1.5 rounded-full bg-white relative"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-5 h-3.5 rounded bg-gradient-to-r from-[#25f4ee] to-[#fe2c55]"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+          <div class="w-full h-7 rounded-none border-t neu-divider flex items-center justify-around px-1 relative" style="background:var(--neu-bg);">
+            <span class="absolute top-0 left-2 w-4 h-[2px] rounded-full" style="background:var(--neu-accent-hover);"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-5 h-4 rounded-md" style="background:linear-gradient(145deg,var(--neu-accent),var(--neu-accent-hover));"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
           </div>`
       },
       {
         key: "neon",
-        name: "Neon Cyber",
-        desc: "Bingkai cyan menyala futuristik",
+        name: "Slate Inset",
+        desc: "Alur cekung & pil aktif timbul",
         previewHtml: `
-          <div class="w-full h-7 rounded-lg bg-[#030c1a] border border-cyan-400/60 shadow-[0_0_8px_rgba(0,243,255,0.28)] flex items-center justify-around px-1">
-            <span class="w-4 h-4 rounded bg-cyan-400/25 border border-cyan-400/70"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-700"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-700"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-700"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-700"></span>
+          <div class="w-full h-7 rounded-xl neu-inset flex items-center justify-around px-1">
+            <span class="w-5 h-4 rounded-lg neu-raised-sm"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
           </div>`
       },
       {
         key: "ios",
-        name: "iOS Glass",
-        desc: "Kaca buram bening minimalis",
+        name: "Frosted Slate",
+        desc: "Kaca buram lembut mengikuti tema",
         previewHtml: `
-          <div class="w-full h-7 rounded-2xl bg-white/15 border border-white/30 backdrop-blur-md flex items-center justify-around px-1">
-            <span class="w-4 h-5 rounded-xl bg-white/25 border border-white/25"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+          <div class="w-full h-7 rounded-full border border-white/15 backdrop-blur-md flex items-center justify-around px-1" style="background:rgba(148,163,184,0.16);">
+            <span class="w-5 h-4 rounded-full bg-slate-400/35 border border-white/15"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-400/50"></span>
           </div>`
       },
       {
         key: "bubble",
-        name: "Bubble Float",
-        desc: "Ikon aktif melayang menonjol",
+        name: "Elevated Pop",
+        desc: "Ikon aktif bulat timbul ke atas",
         previewHtml: `
-          <div class="w-full h-7 rounded-xl bg-[#0b1220] border border-sky-400/25 flex items-center justify-around px-1 relative mt-1">
-            <span class="w-5 h-5 -mt-3 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 border-2 border-[#070d18] shadow-[0_2px_6px_rgba(6,182,212,0.5)]"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+          <div class="w-full h-7 rounded-xl neu-raised-sm flex items-center justify-around px-1 relative mt-1">
+            <span class="w-5 h-5 -mt-3 rounded-full" style="background:linear-gradient(145deg,var(--neu-accent),var(--neu-accent-hover)); border:2px solid var(--neu-bg);"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
           </div>`
       },
       {
         key: "notch",
-        name: "Obsidian Dot",
-        desc: "Minimal gelap & garis indikator aktif",
+        name: "Minimal Line",
+        desc: "Rata bawah & garis indikator halus",
         previewHtml: `
-          <div class="w-full h-7 rounded-xl bg-[#06090f] border border-white/10 flex items-center justify-around px-1 relative">
+          <div class="w-full h-7 rounded-t-xl rounded-b-none border-t neu-divider flex items-center justify-around px-1 relative" style="background:var(--neu-bg);">
             <span class="relative flex flex-col items-center">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="w-3 h-[2px] mt-0.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]"></span>
+              <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+              <span class="w-3 h-[2px] mt-0.5 rounded-full" style="background:var(--ok);"></span>
             </span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
-            <span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500/50"></span>
           </div>`
       }
     ];
@@ -16377,13 +16537,13 @@ Periode: *${getActivePeriodDisplayText()}*
       grid.innerHTML = DOCK_STYLE_CATALOG.map((m) => {
         const selected = m.key === key;
         return `
-          <button type="button" onclick="selectDockStyle('${m.key}')" data-dock-style-card="${m.key}" class="dock-style-card ${selected ? "is-selected" : ""} p-2 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-cyan-500/45 text-left flex flex-col gap-1.5 cursor-pointer">
+          <button type="button" onclick="selectDockStyle('${m.key}')" data-dock-style-card="${m.key}" class="dock-style-card ${selected ? "is-selected" : ""} p-2.5 rounded-2xl text-left flex flex-col gap-1.5 cursor-pointer">
             <div class="w-full pt-1">${m.previewHtml}</div>
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[10.5px] font-bold ${selected ? "text-cyan-200" : "text-slate-100"} truncate">${m.name}</span>
-              ${selected ? '<i class="fa-solid fa-circle-check text-cyan-400 text-[10px] shrink-0"></i>' : '<i class="fa-regular fa-circle text-slate-600 text-[10px] shrink-0"></i>'}
+              <span class="text-[10.5px] font-bold neu-text truncate">${m.name}</span>
+              ${selected ? '<i class="fa-solid fa-circle-check status-ok text-[10px] shrink-0"></i>' : '<i class="fa-regular fa-circle neu-muted text-[10px] shrink-0 opacity-60"></i>'}
             </div>
-            <span class="text-[9px] text-slate-400 leading-tight">${m.desc}</span>
+            <span class="text-[9px] neu-muted leading-tight">${m.desc}</span>
           </button>
         `;
       }).join("");
@@ -16815,14 +16975,78 @@ Periode: *${getActivePeriodDisplayText()}*
     })();
   </script>
 
+  <!-- Popup Modal: Buat Pola Geser (Soft Neumorphism) -->
+  <div id="patternLockModal" class="hidden fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="patternModalTitle">
+    <div class="neu-card rounded-[28px] w-full max-w-[330px] p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 id="patternModalTitle" class="font-display font-extrabold text-base neu-text leading-tight">Gambar Pola Layar</h3>
+          <p class="text-[11px] neu-muted mt-0.5">Geser jari atau mouse melewati titik</p>
+        </div>
+        <button type="button" onclick="closePatternModal()" aria-label="Tutup popup pola" class="neu-btn w-8 h-8 rounded-full flex items-center justify-center neu-muted hover:neu-text cursor-pointer">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Swipeable 3x3 Stage -->
+      <div class="neu-inset rounded-2xl p-4 flex items-center justify-center">
+        <div id="patternSwipeStage" class="relative w-[228px] h-[228px]">
+          <svg id="modalPatternSvg" viewBox="0 0 228 228" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+          <div id="modalPatternGrid" class="relative grid grid-cols-3 w-full h-full place-items-center">
+            <div data-dot="1" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="2" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="3" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="4" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="5" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="6" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="7" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="8" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+            <div data-dot="9" class="modal-pattern-dot"><span class="dot-core"></span><span class="dot-num"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sequence Readout -->
+      <div class="neu-inset rounded-xl px-3 py-2 text-center">
+        <div class="text-[9.5px] uppercase tracking-wider neu-muted font-bold">Pola Saat Ini</div>
+        <div id="modalPatternReadout" class="font-display font-bold text-sm neu-text mt-0.5 tabular-nums">Geser untuk membuat pola</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="resetDraftPattern()" class="neu-btn h-10 px-3.5 rounded-full text-xs font-semibold neu-text-soft cursor-pointer">
+          <i class="fa-solid fa-rotate-left mr-1"></i>Ulangi
+        </button>
+        <button type="button" onclick="saveDraftPattern()" class="neu-btn-primary flex-1 h-10 px-4 rounded-full text-xs font-bold uppercase tracking-wide cursor-pointer">
+          <i class="fa-solid fa-check mr-1"></i>Simpan Pola
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var PATTERN_COORDS = {
-        1: [21, 21], 2: [87, 21], 3: [153, 21],
-        4: [21, 87], 5: [87, 87], 6: [153, 87],
-        7: [21, 153], 8: [87, 153], 9: [153, 153]
+      var STAGE_SIZE = 228;
+      var MODAL_COORDS = {
+        1: [38, 38], 2: [114, 38], 3: [190, 38],
+        4: [38, 114], 5: [114, 114], 6: [190, 114],
+        7: [38, 190], 8: [114, 190], 9: [190, 190]
       };
+      var MINI_COORDS = {
+        1: [12, 12], 2: [30, 12], 3: [48, 12],
+        4: [12, 30], 5: [30, 30], 6: [48, 30],
+        7: [12, 48], 8: [30, 48], 9: [48, 48]
+      };
+      var MIDPOINTS = {
+        "1-3": 2, "3-1": 2, "4-6": 5, "6-4": 5, "7-9": 8, "9-7": 8,
+        "1-7": 4, "7-1": 4, "2-8": 5, "8-2": 5, "3-9": 6, "9-3": 6,
+        "1-9": 5, "9-1": 5, "3-7": 5, "7-3": 5
+      };
+
       window._currentPatternSeq = [];
+      var _draftSeq = [];
+      var _isDragging = false;
+      var _pointerPos = null;
 
       window.setLockMode = function (mode) {
         var valid = (mode === "pin" || mode === "pattern") ? mode : "none";
@@ -16852,22 +17076,6 @@ Periode: *${getActivePeriodDisplayText()}*
         }
       };
 
-      window.tapPatternDot = function (num) {
-        if (window._currentPatternSeq.indexOf(num) !== -1) return;
-        window._currentPatternSeq.push(num);
-        var valEl = document.getElementById("inputLockValue");
-        if (valEl) valEl.value = window._currentPatternSeq.join("-");
-        renderPatternVisual();
-      };
-
-      window.undoPatternDot = function () {
-        if (window._currentPatternSeq.length === 0) return;
-        window._currentPatternSeq.pop();
-        var valEl = document.getElementById("inputLockValue");
-        if (valEl) valEl.value = window._currentPatternSeq.join("-");
-        renderPatternVisual();
-      };
-
       window.clearPatternDots = function () {
         window._currentPatternSeq = [];
         var valEl = document.getElementById("inputLockValue");
@@ -16875,33 +17083,130 @@ Periode: *${getActivePeriodDisplayText()}*
         renderPatternVisual();
       };
 
-      window.renderPatternVisual = function () {
-        var seq = window._currentPatternSeq || [];
-        var dots = document.querySelectorAll("#patternDotGrid .pattern-dot-btn");
-        dots.forEach(function (btn) {
-          var n = parseInt(btn.getAttribute("data-dot"), 10);
-          var idx = seq.indexOf(n);
-          btn.classList.toggle("selected", idx !== -1);
-          var numSpan = btn.querySelector(".dot-num");
-          if (numSpan) numSpan.textContent = idx !== -1 ? String(idx + 1) : "";
-        });
+      window.openPatternModal = function () {
+        _draftSeq = window._currentPatternSeq.slice();
+        _isDragging = false;
+        _pointerPos = null;
+        var modal = document.getElementById("patternLockModal");
+        if (modal) modal.classList.remove("hidden");
+        renderModalPattern();
+      };
 
-        var svg = document.getElementById("patternSvgOverlay");
-        if (svg) {
-          if (seq.length >= 2) {
-            var pts = seq.map(function (n) {
-              var c = PATTERN_COORDS[n];
-              return c[0] + "," + c[1];
-            }).join(" ");
-            svg.innerHTML = '<polyline points="' + pts + '" class="pattern-line-stroke"></polyline>';
-          } else {
-            svg.innerHTML = "";
+      window.closePatternModal = function () {
+        _isDragging = false;
+        _pointerPos = null;
+        var modal = document.getElementById("patternLockModal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      window.resetDraftPattern = function () {
+        _draftSeq = [];
+        _isDragging = false;
+        _pointerPos = null;
+        renderModalPattern();
+      };
+
+      window.saveDraftPattern = function () {
+        window._currentPatternSeq = _draftSeq.slice();
+        var valEl = document.getElementById("inputLockValue");
+        if (valEl) valEl.value = window._currentPatternSeq.join("-");
+        renderPatternVisual();
+        window.closePatternModal();
+      };
+
+      function getStageCoords(clientX, clientY) {
+        var stage = document.getElementById("patternSwipeStage");
+        if (!stage) return null;
+        var rect = stage.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * STAGE_SIZE,
+          y: ((clientY - rect.top) / rect.height) * STAGE_SIZE
+        };
+      }
+
+      function hitTestDot(x, y) {
+        var threshold = 32;
+        for (var n = 1; n <= 9; n++) {
+          var c = MODAL_COORDS[n];
+          var dx = x - c[0];
+          var dy = y - c[1];
+          if ((dx * dx + dy * dy) <= threshold * threshold) return n;
+        }
+        return null;
+      }
+
+      function addDotToDraft(dot) {
+        if (!dot || _draftSeq.indexOf(dot) !== -1) return;
+        if (_draftSeq.length > 0) {
+          var last = _draftSeq[_draftSeq.length - 1];
+          var mid = MIDPOINTS[last + "-" + dot];
+          if (mid && _draftSeq.indexOf(mid) === -1) {
+            _draftSeq.push(mid);
           }
         }
+        _draftSeq.push(dot);
+      }
 
-        var readout = document.getElementById("patternSequenceDisplay");
+      function renderModalPattern() {
+        var dots = document.querySelectorAll("#modalPatternGrid .modal-pattern-dot");
+        dots.forEach(function (el) {
+          var n = parseInt(el.getAttribute("data-dot"), 10);
+          var idx = _draftSeq.indexOf(n);
+          el.classList.toggle("selected", idx !== -1);
+          var numEl = el.querySelector(".dot-num");
+          if (numEl) numEl.textContent = idx !== -1 ? String(idx + 1) : "";
+        });
+
+        var svg = document.getElementById("modalPatternSvg");
+        if (svg) {
+          var html = "";
+          if (_draftSeq.length >= 2) {
+            var pts = _draftSeq.map(function (n) {
+              var c = MODAL_COORDS[n];
+              return c[0] + "," + c[1];
+            }).join(" ");
+            html += '<polyline points="' + pts + '" class="pattern-line-stroke"></polyline>';
+          }
+          if (_isDragging && _pointerPos && _draftSeq.length >= 1) {
+            var lastCoord = MODAL_COORDS[_draftSeq[_draftSeq.length - 1]];
+            html += '<line x1="' + lastCoord[0] + '" y1="' + lastCoord[1] + '" x2="' + _pointerPos.x + '" y2="' + _pointerPos.y + '" class="pattern-line-stroke" style="opacity:0.5;stroke-dasharray:4 4;"></line>';
+          }
+          svg.innerHTML = html;
+        }
+
+        var readout = document.getElementById("modalPatternReadout");
         if (readout) {
-          readout.textContent = seq.length ? seq.join(" → ") : "Belum dipilih";
+          readout.textContent = _draftSeq.length ? _draftSeq.join(" → ") : "Geser untuk membuat pola";
+        }
+      }
+
+      window.renderPatternVisual = function () {
+        var seq = window._currentPatternSeq || [];
+        var readout = document.getElementById("patternSequenceDisplay");
+        var btnLbl = document.getElementById("openPatternModalBtnLabel");
+        if (readout) {
+          readout.textContent = seq.length ? seq.join(" → ") : "Belum diatur";
+        }
+        if (btnLbl) {
+          btnLbl.textContent = seq.length ? "Ubah Pola" : "Buat Pola";
+        }
+
+        var mini = document.getElementById("patternMiniPreviewSvg");
+        if (mini) {
+          var parts = [];
+          if (seq.length >= 2) {
+            var pts = seq.map(function (n) {
+              var c = MINI_COORDS[n];
+              return c[0] + "," + c[1];
+            }).join(" ");
+            parts.push('<polyline points="' + pts + '" fill="none" stroke="var(--ok)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></polyline>');
+          }
+          for (var i = 1; i <= 9; i++) {
+            var mc = MINI_COORDS[i];
+            var active = seq.indexOf(i) !== -1;
+            parts.push('<circle cx="' + mc[0] + '" cy="' + mc[1] + '" r="' + (active ? "3.2" : "2.1") + '" fill="' + (active ? "var(--ok)" : "currentColor") + '" opacity="' + (active ? "1" : "0.3") + '"></circle>');
+          }
+          mini.innerHTML = parts.join("");
         }
       };
 
@@ -16929,7 +17234,201 @@ Periode: *${getActivePeriodDisplayText()}*
         window.setLockMode(t);
         window.renderPatternVisual();
       };
+
+      function bindSwipeStage() {
+        var stage = document.getElementById("patternSwipeStage");
+        if (!stage || stage._swipeBound) return;
+        stage._swipeBound = true;
+
+        stage.addEventListener("pointerdown", function (e) {
+          e.preventDefault();
+          var pos = getStageCoords(e.clientX, e.clientY);
+          if (!pos) return;
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+          _draftSeq = [];
+          _isDragging = true;
+          _pointerPos = pos;
+          var hit = hitTestDot(pos.x, pos.y);
+          if (hit) addDotToDraft(hit);
+          renderModalPattern();
+        });
+
+        stage.addEventListener("pointermove", function (e) {
+          if (!_isDragging) return;
+          e.preventDefault();
+          var pos = getStageCoords(e.clientX, e.clientY);
+          if (!pos) return;
+          _pointerPos = pos;
+          var hit = hitTestDot(pos.x, pos.y);
+          if (hit) addDotToDraft(hit);
+          renderModalPattern();
+        });
+
+        function endDrag() {
+          if (!_isDragging) return;
+          _isDragging = false;
+          _pointerPos = null;
+          renderModalPattern();
+        }
+        stage.addEventListener("pointerup", endDrag);
+        stage.addEventListener("pointercancel", endDrag);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindSwipeStage);
+      } else {
+        bindSwipeStage();
+      }
     })();
+  </script>
+
+  <!-- Popup Modal: Lihat Sandi / Pola HP Tersimpan -->
+  <div id="deviceLockViewModal" class="hidden fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="deviceLockViewTitle" onclick="if(event.target===this) closeDeviceLockViewModal();">
+    <div class="neu-card rounded-[28px] w-full max-w-[330px] p-5 sm:p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div id="deviceLockViewNota" class="font-display font-bold text-[10.5px] uppercase tracking-wider status-ok truncate">ROV-0000</div>
+          <h3 id="deviceLockViewTitle" class="font-display font-extrabold text-base neu-text leading-tight mt-0.5">Sandi / Pola Layar</h3>
+          <p id="deviceLockViewMeta" class="text-[11px] neu-muted truncate mt-0.5">-</p>
+        </div>
+        <button type="button" onclick="closeDeviceLockViewModal()" aria-label="Tutup popup" class="neu-btn w-8 h-8 rounded-full flex items-center justify-center neu-muted hover:neu-text cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Content Area -->
+      <div id="deviceLockViewBody" class="neu-inset rounded-2xl p-4 flex flex-col items-center justify-center text-center gap-3 min-h-[140px]"></div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" id="deviceLockViewEditBtn" onclick="editFromDeviceLockModal()" class="neu-btn flex-1 h-10 px-3.5 rounded-full text-xs font-semibold neu-text-soft inline-flex items-center justify-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-pen-to-square text-[11px]"></i>
+          <span>Ubah</span>
+        </button>
+        <button type="button" onclick="closeDeviceLockViewModal()" class="neu-btn-primary flex-1 h-10 px-4 rounded-full text-xs font-bold uppercase tracking-wide cursor-pointer">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var _activeLockViewNota = null;
+      var VIEW_COORDS = {
+        1: [34, 34], 2: [96, 34], 3: [158, 34],
+        4: [34, 96], 5: [96, 96], 6: [158, 96],
+        7: [34, 158], 8: [96, 158], 9: [158, 158]
+      };
+
+      window.openDeviceLockViewModal = function (nota) {
+        var item = (typeof serviceList !== "undefined" ? serviceList : []).find(function (s) { return s.nota === nota; });
+        if (!item) return;
+        _activeLockViewNota = item.nota;
+
+        var modal = document.getElementById("deviceLockViewModal");
+        var notaEl = document.getElementById("deviceLockViewNota");
+        var metaEl = document.getElementById("deviceLockViewMeta");
+        var bodyEl = document.getElementById("deviceLockViewBody");
+        if (!modal || !bodyEl) return;
+
+        if (notaEl) notaEl.textContent = item.nota || "-";
+        if (metaEl) metaEl.textContent = [item.merk, item.nama].filter(Boolean).join(" • ") || "-";
+
+        var lType = String(item.lockType || "none").toLowerCase();
+        var lVal = String(item.lockValue || "").trim();
+
+        if (lType === "pin" && lVal) {
+          var safeVal = lVal.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+          bodyEl.innerHTML =
+            '<div class="text-[10px] font-bold uppercase tracking-wider neu-muted"><i class="fa-solid fa-key mr-1 status-ok"></i>Sandi / PIN Tersimpan</div>' +
+            '<div class="font-display font-extrabold text-2xl neu-text tracking-[0.16em] break-all tabular-nums select-all">' + safeVal + '</div>' +
+            '<button type="button" onclick="copySavedDeviceLock()" id="copyDeviceLockBtn" class="neu-btn px-3.5 py-1.5 rounded-full text-[11px] font-semibold neu-text-soft inline-flex items-center gap-1.5 cursor-pointer">' +
+            '<i class="fa-regular fa-copy text-[11px]"></i><span>Salin Sandi</span></button>';
+        } else if (lType === "pattern" && lVal) {
+          var nums = lVal.split(/[^0-9]+/).map(function (x) { return parseInt(x, 10); })
+            .filter(function (n) { return n >= 1 && n <= 9; });
+          var seq = nums.filter(function (n, i) { return nums.indexOf(n) === i; });
+
+          var svgParts = [];
+          if (seq.length >= 2) {
+            var pts = seq.map(function (n) {
+              var c = VIEW_COORDS[n];
+              return c[0] + "," + c[1];
+            }).join(" ");
+            svgParts.push('<polyline points="' + pts + '" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"></polyline>');
+          }
+          for (var i = 1; i <= 9; i++) {
+            var c = VIEW_COORDS[i];
+            var order = seq.indexOf(i);
+            if (order !== -1) {
+              svgParts.push('<circle cx="' + c[0] + '" cy="' + c[1] + '" r="14" fill="var(--ok)"></circle>');
+              svgParts.push('<text x="' + c[0] + '" y="' + (c[1] + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">' + (order + 1) + '</text>');
+            } else {
+              svgParts.push('<circle cx="' + c[0] + '" cy="' + c[1] + '" r="7" fill="var(--neu-muted)" opacity="0.38"></circle>');
+            }
+          }
+
+          bodyEl.innerHTML =
+            '<div class="text-[10px] font-bold uppercase tracking-wider neu-muted"><i class="fa-solid fa-draw-polygon mr-1 status-ok"></i>Pola Layar Tersimpan</div>' +
+            '<svg viewBox="0 0 192 192" class="w-[180px] h-[180px]">' + svgParts.join("") + '</svg>' +
+            '<div class="font-display font-bold text-xs neu-text tabular-nums">' + (seq.length ? seq.join(" → ") : "-") + '</div>';
+        } else {
+          bodyEl.innerHTML =
+            '<div class="w-11 h-11 rounded-full neu-raised-sm flex items-center justify-center neu-muted"><i class="fa-solid fa-lock-open text-base"></i></div>' +
+            '<div class="text-xs font-semibold neu-text">Tidak Ada Sandi / Pola</div>' +
+            '<div class="text-[11px] neu-muted leading-snug">Belum ada sandi atau pola layar yang tersimpan untuk nota ini.</div>';
+        }
+
+        modal.classList.remove("hidden");
+      };
+
+      window.closeDeviceLockViewModal = function () {
+        var modal = document.getElementById("deviceLockViewModal");
+        if (modal) modal.classList.add("hidden");
+      };
+
+      window.editFromDeviceLockModal = function () {
+        var nota = _activeLockViewNota;
+        window.closeDeviceLockViewModal();
+        if (nota && typeof editService === "function") {
+          editService(nota);
+        }
+      };
+
+      window.copySavedDeviceLock = function () {
+        var item = (typeof serviceList !== "undefined" ? serviceList : []).find(function (s) { return s.nota === _activeLockViewNota; });
+        if (!item || !item.lockValue) return;
+        var btn = document.getElementById("copyDeviceLockBtn");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(String(item.lockValue)).catch(function () {});
+        }
+        if (btn) {
+          btn.innerHTML = '<i class="fa-solid fa-check status-ok text-[11px]"></i><span>Tersalin</span>';
+          setTimeout(function () {
+            btn.innerHTML = '<i class="fa-regular fa-copy text-[11px]"></i><span>Salin Sandi</span>';
+          }, 1500);
+        }
+      };
+    })();
+  </script>
+
+  <script>
+    function toggleAdminSearchClearBtn() {
+      var inp = document.getElementById("adminSearch");
+      var btn = document.getElementById("clearAdminSearchBtn");
+      if (!inp || !btn) return;
+      btn.classList.toggle("hidden", !inp.value.length);
+    }
+    function clearAdminSearchInput() {
+      var inp = document.getElementById("adminSearch");
+      if (!inp) return;
+      inp.value = "";
+      toggleAdminSearchClearBtn();
+      if (typeof renderAdminTable === "function") renderAdminTable();
+      inp.focus();
+    }
+    document.addEventListener("DOMContentLoaded", toggleAdminSearchClearBtn);
   </script>
 </body>
 </html>
