@@ -170,8 +170,28 @@
 
     .neu-header {
       background: var(--neu-bg);
-      box-shadow: 0 6px 16px -6px var(--neu-dark);
-      border-bottom: 1px solid var(--neu-divider);
+      box-shadow: 10px 10px 24px var(--neu-dark), -8px -8px 20px var(--neu-light);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+    html[data-color-mode="dark"] .neu-header {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .neu-dock-action {
+      color: var(--neu-text-soft);
+      transition: background-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+    .neu-dock-action:hover {
+      background: var(--neu-bg);
+      color: var(--neu-text);
+      box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light);
+    }
+    .neu-dock-action:active {
+      transform: scale(0.95);
+    }
+    .neu-brand-emblem {
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover));
+      box-shadow: 3px 3px 8px var(--neu-dark), -2px -2px 6px var(--neu-light);
     }
 
     .neu-btn {
@@ -253,25 +273,25 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Soft Neumorphic Top Header -->
-  <header class="sticky top-0 z-40 neu-header">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="returnToSearchForm(); window.scrollTo({top:0,behavior:'smooth'});">
-        <div class="w-9 h-9 rounded-xl neu-raised-sm flex items-center justify-center shrink-0 neu-text">
-          <i class="fa-solid fa-mobile-screen-button text-sm"></i>
+  <!-- Floating Island Capsule Header -->
+  <header class="sticky top-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
+    <div class="max-w-4xl mx-auto neu-header rounded-[24px] sm:rounded-full pointer-events-auto overflow-hidden">
+      <div class="px-3.5 sm:px-4 h-14 sm:h-[60px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-3">
+        <!-- Left: Minimalist Sculpted Brand -->
+        <div class="flex items-center gap-2.5 min-w-0 justify-self-start cursor-pointer group" onclick="returnToSearchForm(); window.scrollTo({top:0,behavior:'smooth'});">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full neu-brand-emblem flex items-center justify-center shrink-0 text-white transition-transform duration-150 group-hover:scale-105">
+            <i class="fa-solid fa-mobile-screen-button text-xs sm:text-[13px]"></i>
+          </div>
+          <div class="min-w-0 leading-none">
+            <h1 id="headerBrandTitle" class="font-display font-extrabold text-[15px] sm:text-base tracking-wide neu-text truncate">ROVCELL</h1>
+            <p id="headerBrandSubtitle" class="text-[8.5px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] neu-muted truncate mt-0.5">Smartphone Service Center</p>
+          </div>
         </div>
-        <div class="min-w-0 leading-none">
-          <h1 id="headerBrandTitle" class="font-display font-extrabold text-base sm:text-lg tracking-tight neu-text truncate">ROVCELL</h1>
-          <p id="headerBrandSubtitle" class="text-[9.5px] font-semibold uppercase tracking-wider neu-muted truncate mt-0.5">Smartphone Service Center</p>
-        </div>
-      </div>
 
-      <!-- Right Controls: Live Status Pill, WA Phone, Theme Toggle, Admin -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div id="storeHoursStatusWrapper" class="hidden sm:block">
-          <span id="storeHoursStatusBadge" class="neu-pill-sm status-ok inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold">
-            <span class="inline-flex items-center gap-1.5 uppercase tracking-wide">
+        <!-- Center: Recessed Live Status Channel -->
+        <div id="storeHoursStatusWrapper" class="hidden md:flex justify-self-center">
+          <span id="storeHoursStatusBadge" class="neu-inset status-ok inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all">
+            <span class="inline-flex items-center gap-1.5 uppercase tracking-wider">
               <span class="relative flex h-2 w-2 shrink-0">
                 <span id="storeHoursPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60"></span>
                 <span id="storeHoursDot" class="relative inline-flex w-2 h-2 rounded-full bg-current"></span>
@@ -284,25 +304,31 @@
           </span>
         </div>
 
-        <a id="headerWaLink" href="https://wa.me/6288908890176" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0889-0889-0176" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full neu-btn text-[11px] font-bold neu-text tabular-nums no-underline">
-          <i class="fa-brands fa-whatsapp text-emerald-600 text-xs"></i>
-          <span id="headerWaLabel">0889-0889-0176</span>
-        </a>
+        <!-- Right: Unified Recessed Action Tray -->
+        <div class="justify-self-end flex items-center gap-1 p-1 rounded-full neu-inset shrink-0">
+          <a id="headerWaLink" href="https://wa.me/6288908890176" target="_blank" rel="noopener noreferrer" title="WhatsApp 0889-0889-0176" aria-label="WhatsApp 0889-0889-0176" class="neu-dock-action h-8 px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11px] font-bold tabular-nums no-underline">
+            <i class="fa-brands fa-whatsapp text-emerald-500 text-xs"></i>
+            <span id="headerWaLabel" class="hidden lg:inline">0889-0889-0176</span>
+          </a>
 
-        <button type="button" id="themeModeToggleBtn" onclick="toggleColorMode()" title="Beralih ke Mode Terang" aria-label="Beralih ke Mode Terang" class="w-9 h-9 rounded-full neu-btn flex items-center justify-center cursor-pointer">
-          <i id="themeModeToggleIcon" class="fa-solid fa-sun text-amber-300 text-xs"></i>
-        </button>
+          <span class="w-px h-4 neu-divider border-l"></span>
 
-        <button type="button" id="mainNavBtn-home" onclick="returnToSearchForm()" class="hidden">Cek</button>
+          <button type="button" id="themeModeToggleBtn" onclick="toggleColorMode()" title="Beralih ke Mode Terang" aria-label="Beralih ke Mode Terang" class="neu-dock-action w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
+            <i id="themeModeToggleIcon" class="fa-solid fa-sun text-amber-300 text-xs"></i>
+          </button>
 
-        <a href="admin.html" id="mainNavBtn-admin" title="Admin Dashboard" aria-label="Admin Dashboard" class="h-9 px-3 rounded-full neu-btn inline-flex items-center gap-1.5 text-xs font-semibold neu-text no-underline">
-          <i id="mainNavAdminIcon" class="fa-solid fa-user-shield text-[11px] neu-muted"></i>
-          <span id="mainNavAdminLabel" class="hidden sm:inline">Admin</span>
-        </a>
+          <button type="button" id="mainNavBtn-home" onclick="returnToSearchForm()" class="hidden">Cek</button>
+
+          <a href="admin.html" id="mainNavBtn-admin" title="Admin Dashboard" aria-label="Admin Dashboard" class="neu-dock-action h-8 px-2.5 sm:px-3 rounded-full inline-flex items-center gap-1.5 text-[11px] font-semibold no-underline">
+            <i id="mainNavAdminIcon" class="fa-solid fa-user-shield text-[11px]"></i>
+            <span id="mainNavAdminLabel" class="hidden sm:inline">Admin</span>
+          </a>
+        </div>
       </div>
-    </div>
 
-    <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden w-full sync-bar-neu"></div>
+      <!-- Firebase Sync Line tucked inside the capsule base -->
+      <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden w-full sync-bar-neu"></div>
+    </div>
   </header>
 
   <!-- Centered Soft Neumorphism Stage -->
@@ -2907,21 +2933,21 @@
 
       resEl.classList.remove("hidden");
       if (matches.length === 0) {
-        resEl.innerHTML = `<div class="text-center py-3 text-xs text-rose-300">Tidak ditemukan riwayat service untuk nomor WhatsApp tersebut.</div>`;
+        resEl.innerHTML = `<div class="text-center py-3 text-xs status-err font-semibold">Tidak ditemukan riwayat service untuk nomor WhatsApp tersebut.</div>`;
         return;
       }
 
       resEl.innerHTML = matches.map((m) => {
         const pin = getCustomerPin(m.phone);
         return `
-          <div class="p-3 rounded-xl bg-neon-dark border border-cyan-500/35 flex items-center justify-between gap-2">
+          <div class="p-3 rounded-2xl neu-inset flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="font-orbitron font-bold text-xs text-neon-blue">${escapeHtml(m.nota)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[10px]">PIN: ${pin}</span>
+                <span class="font-display font-extrabold text-xs neu-text tabular-nums">${escapeHtml(m.nota)}</span>
+                <span class="px-2 py-0.5 rounded-full neu-pill-sm neu-muted font-mono text-[10px] font-bold">PIN: ${pin}</span>
               </div>
-              <div class="text-xs font-semibold text-white truncate mt-0.5">${escapeHtml(m.merk)} &bull; ${escapeHtml(m.status)}</div>
-              <div class="text-[10px] text-slate-400">Tgl Masuk: ${formatDateDDMMYYYY(m.date)}</div>
+              <div class="text-xs font-semibold neu-text-soft truncate mt-0.5">${escapeHtml(m.merk)} &bull; ${escapeHtml(m.status)}</div>
+              <div class="text-[10.5px] neu-muted tabular-nums">Tgl Masuk: ${formatDateDDMMYYYY(m.date)}</div>
             </div>
             <button type="button" onclick="selectFoundLupaNota('${escapeHtml(m.nota)}', '${pin}')" class="px-3 py-1.5 rounded-lg bg-neon-blue text-neon-dark font-bold text-xs shrink-0 cursor-pointer">
               Cek
@@ -3117,6 +3143,81 @@
       `;
     }
 
+    function buildCustomerServiceHistoryHtml(currentItem) {
+      if (!currentItem) return "";
+      const curDigits = String(currentItem.phone || "").replace(/[^0-9]/g, "");
+      if (curDigits.length < 6) return "";
+
+      const normCur = curDigits.startsWith("62") ? "0" + curDigits.slice(2) : curDigits;
+      const matches = serviceList
+        .filter((s) => {
+          const sDigits = String(s.phone || "").replace(/[^0-9]/g, "");
+          if (sDigits.length < 6) return false;
+          const normS = sDigits.startsWith("62") ? "0" + sDigits.slice(2) : sDigits;
+          return normS === normCur;
+        })
+        .slice()
+        .sort((a, b) => {
+          const dA = String(a.date || "");
+          const dB = String(b.date || "");
+          if (dB !== dA) return dB.localeCompare(dA);
+          return String(b.nota || "").localeCompare(String(a.nota || ""));
+        });
+
+      if (matches.length === 0) return "";
+
+      const rowsHtml = matches.map((m) => {
+        const isCurrent = String(m.nota || "").toUpperCase() === String(currentItem.nota || "").toUpperCase();
+        const pin = getCustomerPin(m.phone);
+        const statusCls = isCancelledStatus(m.status)
+          ? "status-err"
+          : m.status === "Diambil"
+            ? "status-info"
+            : m.status === "Selesai"
+              ? "status-ok"
+              : "status-warn";
+
+        return `
+          <div ${isCurrent ? "" : `role="button" tabindex="0" onclick="quickFillAndSearch('${escapeHtml(m.nota)}', '${escapeHtml(pin)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();quickFillAndSearch('${escapeHtml(m.nota)}', '${escapeHtml(pin)}');}"`}
+               class="${isCurrent ? "neu-inset border border-white/5" : "neu-btn border-0 cursor-pointer"} rounded-2xl p-3.5 flex items-center justify-between gap-3 transition">
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display font-extrabold text-xs sm:text-sm neu-text tabular-nums">${escapeHtml(m.nota)}</span>
+                <span class="px-2 py-0.5 rounded-full neu-pill-sm font-mono text-[10px] font-bold neu-muted">PIN: ${escapeHtml(pin)}</span>
+                ${isCurrent ? `<span class="px-2 py-0.5 rounded-full neu-pill-sm text-[10px] font-bold status-ok">Sedang Dilihat</span>` : ""}
+              </div>
+              <div class="text-xs font-semibold neu-text-soft truncate">
+                ${escapeHtml(m.merk)} &bull; <span class="font-normal neu-muted">${escapeHtml(m.kerusakan)}</span>
+              </div>
+              <div class="text-[10.5px] neu-muted tabular-nums flex items-center gap-2 flex-wrap">
+                <span><i class="fa-regular fa-calendar mr-1"></i>${formatDateDDMMYYYY(m.date)}${m.keluarDate ? ` &rarr; ${formatDateDDMMYYYY(m.keluarDate)}` : ""}</span>
+                <span class="font-semibold ${statusCls}">${escapeHtml(m.status)}</span>
+              </div>
+            </div>
+            ${isCurrent
+              ? `<span class="shrink-0 w-7 h-7 rounded-full neu-pill-sm flex items-center justify-center status-ok text-xs"><i class="fa-solid fa-check"></i></span>`
+              : `<span class="shrink-0 px-3 py-1.5 rounded-full neu-pill-sm text-[11px] font-bold neu-text inline-flex items-center gap-1"><span>Lihat</span><i class="fa-solid fa-chevron-right text-[9px]"></i></span>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <section class="neu-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display font-bold text-sm sm:text-base neu-text flex items-center gap-2">
+              <i class="fa-solid fa-clock-rotate-left neu-muted text-xs"></i>
+              <span>Riwayat Service Anda</span>
+            </h4>
+            <span class="px-2.5 py-1 rounded-full neu-pill-sm text-[10.5px] font-bold neu-muted tabular-nums">${matches.length} Nota</span>
+          </div>
+          <div class="space-y-2.5">
+            ${rowsHtml}
+          </div>
+        </section>
+      `;
+    }
+
     function renderCustomerSearchResult(item) {
       const container = document.getElementById("searchResultContainer");
       if (!container) return;
@@ -3148,6 +3249,7 @@
           </div>
 
           ${cardHtml}
+          ${buildCustomerServiceHistoryHtml(item)}
         </div>
       `;
     }
@@ -3354,7 +3456,8 @@
       const h = getHomeSettings();
       const wrapperEl = document.getElementById("storeHoursStatusWrapper");
       if (wrapperEl) {
-        wrapperEl.classList.toggle("hidden", !h.showStoreHours);
+        wrapperEl.classList.add("hidden");
+        wrapperEl.classList.toggle("md:flex", !!h.showStoreHours);
       }
       if (!h.showStoreHours) return;
 
@@ -3414,25 +3517,25 @@
       }
 
       if (isHoliday) {
-        badgeEl.className = "neu-pill-sm status-info inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all";
+        badgeEl.className = "neu-inset status-info inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all";
         if (dotEl) dotEl.className = "relative inline-flex w-2 h-2 rounded-full bg-current";
         if (pingEl) pingEl.className = "hidden";
         statusLabelEl.innerText = holidayText;
         timeLabelEl.innerText = reopenText || customHours || `Sen-Min • ${openDot}-${closeDot}`;
       } else if (isBreak) {
-        badgeEl.className = "neu-pill-sm status-warn inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all";
+        badgeEl.className = "neu-inset status-warn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all";
         if (dotEl) dotEl.className = "relative inline-flex w-2 h-2 rounded-full bg-current";
         if (pingEl) pingEl.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60";
         statusLabelEl.innerText = breakText;
         timeLabelEl.innerText = reopenText || customHours || `Sen-Min • ${openDot}-${closeDot}`;
       } else if (isOpen) {
-        badgeEl.className = "neu-pill-sm status-ok inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all";
+        badgeEl.className = "neu-inset status-ok inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all";
         if (dotEl) dotEl.className = "relative inline-flex w-2 h-2 rounded-full bg-current";
         if (pingEl) pingEl.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60";
         statusLabelEl.innerText = openText;
         timeLabelEl.innerText = customHours || `Sen-Min • ${openDot}-${closeDot}`;
       } else {
-        badgeEl.className = "neu-pill-sm status-err inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all";
+        badgeEl.className = "neu-inset status-err inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all";
         if (dotEl) dotEl.className = "relative inline-flex w-2 h-2 rounded-full bg-current";
         if (pingEl) pingEl.className = "hidden";
         statusLabelEl.innerText = closedText;
