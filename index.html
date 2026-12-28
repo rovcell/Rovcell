@@ -28,7 +28,7 @@
   <title>Rovcell Smartphone | Cek Status Service HP Blitar</title>
   <meta name="description" content="Lacak status perbaikan HP secara real-time, cek estimasi biaya, dan informasi garansi di Rovcell Smartphone Service Center Kota Blitar.">
   <link rel="canonical" href="https://rovcell.com/">
-  <meta name="theme-color" content="#1e242c">
+  <meta name="theme-color" content="#08090c">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Rovcell Smartphone">
@@ -112,15 +112,15 @@
     }
 
     html[data-color-mode="dark"] {
-      --neu-bg: #1e242c;
-      --neu-light: #28303b;
-      --neu-dark: #14181e;
-      --neu-text: #e2e8f0;
+      --neu-bg: #08090c;
+      --neu-light: #161920;
+      --neu-dark: #000000;
+      --neu-text: #f1f5f9;
       --neu-text-soft: #cbd5e1;
-      --neu-muted: #8a97a8;
-      --neu-accent: #475569;
-      --neu-accent-hover: #64748b;
-      --neu-track: #161b22;
+      --neu-muted: #7c8798;
+      --neu-accent: #334155;
+      --neu-accent-hover: #475569;
+      --neu-track: #040507;
       --neu-divider: rgba(255, 255, 255, 0.08);
       --ok: #34d399;
       --err: #fb7185;
@@ -329,13 +329,31 @@
       border: 1px solid var(--neu-divider) !important;
       box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light) !important;
     }
+
+    /* True OLED Dark Mode Depth Polish */
+    html[data-color-mode="dark"],
+    html[data-color-mode="dark"] body {
+      background-color: #050608 !important;
+      background-image: none !important;
+    }
+    html[data-color-mode="dark"] .neu-card,
+    html[data-color-mode="dark"] .neu-header {
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    }
+    html[data-color-mode="dark"] .neu-inset {
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+    html[data-color-mode="dark"] #tiktokAdminDock {
+      background: #08090c !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <!-- Floating Island Capsule Header -->
   <header class="sticky top-0 z-40 pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none">
-    <div class="max-w-4xl mx-auto neu-header rounded-[24px] sm:rounded-full pointer-events-auto overflow-hidden">
+    <div class="max-w-4xl mx-auto neu-header rounded-[24px] md:rounded-full pointer-events-auto overflow-hidden">
       <div class="px-3.5 sm:px-4 h-14 sm:h-[60px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-3">
         <!-- Left: Minimalist Sculpted Brand -->
         <div class="flex items-center gap-2.5 min-w-0 justify-self-start cursor-pointer group" onclick="returnToSearchForm(); window.scrollTo({top:0,behavior:'smooth'});">
@@ -383,23 +401,23 @@
         </div>
       </div>
 
+      <!-- Mobile Live Operating Hours Row (merged inside the unified header frame) -->
+      <div id="mobileStoreHoursWrapper" class="flex md:hidden justify-center border-t neu-divider py-2 px-3">
+        <span id="mobileStoreHoursBadge" class="neu-inset status-ok inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold transition-all">
+          <span class="inline-flex items-center gap-1.5 uppercase tracking-wider">
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span id="mobileStoreHoursPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60"></span>
+              <span id="mobileStoreHoursDot" class="relative inline-flex w-2 h-2 rounded-full bg-current"></span>
+            </span>
+            <span id="mobileStoreHoursStatusLabel">BUKA</span>
+          </span>
+          <span class="w-px h-3 bg-current opacity-25"></span>
+          <span id="mobileStoreHoursTimeLabel" class="font-semibold tabular-nums neu-text-soft">Sen-Min &bull; 10.00-20.00</span>
+        </span>
+      </div>
+
       <!-- Firebase Sync Line tucked inside the capsule base -->
       <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden w-full sync-bar-neu"></div>
-    </div>
-
-    <!-- Mobile Live Operating Hours Pill (mirrors desktop center pill) -->
-    <div id="mobileStoreHoursWrapper" class="flex md:hidden justify-center mt-2.5 px-1">
-      <span id="mobileStoreHoursBadge" class="neu-inset status-ok inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all">
-        <span class="inline-flex items-center gap-1.5 uppercase tracking-wider">
-          <span class="relative flex h-2 w-2 shrink-0">
-            <span id="mobileStoreHoursPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60"></span>
-            <span id="mobileStoreHoursDot" class="relative inline-flex w-2 h-2 rounded-full bg-current"></span>
-          </span>
-          <span id="mobileStoreHoursStatusLabel">BUKA</span>
-        </span>
-        <span class="w-px h-3 bg-current opacity-25"></span>
-        <span id="mobileStoreHoursTimeLabel" class="font-semibold tabular-nums neu-text-soft">Sen-Min &bull; 10.00-20.00</span>
-      </span>
     </div>
   </header>
 
@@ -411,11 +429,6 @@
 
         <!-- Hero Heading -->
         <div id="homeSearchHeader" class="text-center space-y-3 max-w-2xl mx-auto">
-          <div id="homeHeroBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-pill-sm text-[10.5px] font-bold uppercase tracking-[0.14em] neu-muted">
-            <i class="fa-solid fa-satellite-dish text-[10px] status-ok"></i>
-            <span id="homeHeroBadgeText">Sistem Pelacakan Servis</span>
-          </div>
-
           <h2 id="homeHeroTitleEl" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] tracking-tight neu-text leading-[1.15]">
             Lacak Status Perbaikan Smartphone Anda
           </h2>
@@ -834,14 +847,14 @@
         inputBg: "#050b14",
         headerBg: "rgba(5, 11, 20, 0.88)",
         footerBg: "rgba(5, 11, 20, 0.85)",
-        accent: "#00f3ff",
-        accentHover: "#22d3ee",
-        accentRgb: "0, 243, 255",
+        accent: "#64748b",
+        accentHover: "#94a3b8",
+        accentRgb: "100, 116, 139",
         accentContrast: "#050b14",
         border: "#1e3a8a",
         text: "#e2e8f0",
-        grad1: "#22d3ee",
-        grad2: "#00f3ff"
+        grad1: "#94a3b8",
+        grad2: "#64748b"
       },
       {
         id: "oled-cyan",
@@ -857,14 +870,14 @@
         inputBg: "#000000",
         headerBg: "rgba(0, 0, 0, 0.92)",
         footerBg: "rgba(0, 0, 0, 0.92)",
-        accent: "#00f3ff",
-        accentHover: "#22d3ee",
-        accentRgb: "0, 243, 255",
+        accent: "#64748b",
+        accentHover: "#94a3b8",
+        accentRgb: "100, 116, 139",
         accentContrast: "#000000",
         border: "#0e7490",
         text: "#f1f5f9",
-        grad1: "#22d3ee",
-        grad2: "#00f3ff"
+        grad1: "#94a3b8",
+        grad2: "#64748b"
       },
       {
         id: "oled-emerald",
@@ -1382,7 +1395,7 @@
       layoutHomeBottomOffsetY: 28
     };
 
-    let appSettings = {
+    var appSettings = {
       websiteUrl: "https://rovcell.com",
       techSharePercent: 40,
       waTemplate: DEFAULT_WA_TEMPLATE,
@@ -1541,6 +1554,7 @@
         home: { ...DEFAULT_HOME_SETTINGS, ...(appSettings.home || {}), ...(remoteCfg.home || {}) },
         system: { ...DEFAULT_SYSTEM_SETTINGS, ...(appSettings.system || {}), ...(remoteCfg.system || {}) }
       };
+      window.appSettings = appSettings;
       try {
         localStorage.setItem("rovcell_app_settings", JSON.stringify(appSettings));
       } catch (e) {}
@@ -2077,15 +2091,15 @@
           card: "#061120",
           panel: "#09182b",
           panelAlt: "#0c2038",
-          accent: "#00f3ff",
-          accentSoft: "rgba(0, 243, 255, 0.14)",
-          accentGlow: "rgba(0, 243, 255, 0.22)",
+          accent: "#64748b",
+          accentSoft: "rgba(100, 116, 139, 0.14)",
+          accentGlow: "rgba(100, 116, 139, 0.22)",
           text: "#f8fafc",
           muted: "#94a3b8",
           label: "#64748b",
           border: "rgba(56, 189, 248, 0.22)",
           divider: "rgba(148, 163, 184, 0.14)",
-          grid: "rgba(0, 243, 255, 0.045)",
+          grid: "rgba(100, 116, 139, 0.045)",
           isLight: false
         },
         emerald: {
@@ -3199,7 +3213,7 @@
               <button type="button" onclick="openQrisPaymentModal('${escapeHtml(item.nota)}')" class="neu-btn-primary w-full h-12 px-5 rounded-full font-bold text-sm flex items-center justify-center gap-2.5 cursor-pointer">
                 <i class="fa-solid fa-qrcode"></i>
                 <span>Bayar QRIS</span>
-                <span class="text-xs font-extrabold opacity-80 tabular-nums">${biayaDisplay}</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/15 text-white tabular-nums">${biayaDisplay}</span>
               </button>
             ` : ""}
 
@@ -3891,7 +3905,7 @@
         btn.setAttribute("aria-label", btn.title);
       }
       if (metaTheme) {
-        metaTheme.setAttribute("content", m === "dark" ? "#1e242c" : "#e8edf3");
+        metaTheme.setAttribute("content", m === "dark" ? "#08090c" : "#e8edf3");
       }
       if (persist) {
         try {
@@ -3943,7 +3957,6 @@
           if (el) el.classList.toggle("hidden", show === false);
         };
 
-        setShow("homeHeroBadge", h.showHeroBadge);
         setShow("homeSearchHeader", h.showHeroSection);
         setShow("homeServiceHighlights", h.showHighlights);
         setShow("homeQuickActionsRow", h.showQuickActions);
@@ -3962,7 +3975,6 @@
           syncLine.classList.add("hidden");
         }
 
-        setTxt("homeHeroBadgeText", h.heroBadgeText);
         setTxt("homeHeroTitleEl", h.heroTitle);
         setTxt("homeHeroSubtitleEl", h.heroSubtitle);
         setTxt("homeSearchCardTitleEl", h.searchCardTitle);
@@ -4024,7 +4036,7 @@
   <script>
     (function () {
       function applySystemToIndex() {
-        var sys = (window.appSettings && window.appSettings.system) || null;
+        var sys = (typeof getSystemSettings === "function") ? getSystemSettings() : ((window.appSettings && window.appSettings.system) || null);
         if (!sys || typeof sys !== "object") return;
         if (sys.browserTitle) document.title = sys.browserTitle;
         var ft = document.getElementById("siteFooterText");

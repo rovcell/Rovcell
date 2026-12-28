@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="theme-color" content="#1e242c">
+  <meta name="theme-color" content="#08090c">
   <meta name="application-name" content="Rovcell Smartphone">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -81,7 +81,7 @@
           colors: {
             neon: {
               blue: '#94a3b8',
-              dark: '#1e242c',
+              dark: '#08090c',
               card: '#232a34',
               border: '#334155',
               glow: 'rgba(148, 163, 184, 0.16)'
@@ -96,8 +96,8 @@
               600: '#475569',
               700: '#334155',
               800: '#252d38',
-              900: '#1e242c',
-              950: '#14181e'
+              900: '#08090c',
+              950: '#000000'
             },
             sky: {
               50: '#f8fafc',
@@ -109,8 +109,8 @@
               600: '#475569',
               700: '#334155',
               800: '#252d38',
-              900: '#1e242c',
-              950: '#14181e'
+              900: '#08090c',
+              950: '#000000'
             }
           },
           fontFamily: {
@@ -2712,15 +2712,15 @@
     }
 
     html[data-color-mode="dark"] {
-      --neu-bg: #1e242c;
-      --neu-light: #28303b;
-      --neu-dark: #14181e;
-      --neu-text: #e2e8f0;
+      --neu-bg: #08090c;
+      --neu-light: #161920;
+      --neu-dark: #000000;
+      --neu-text: #f1f5f9;
       --neu-text-soft: #cbd5e1;
-      --neu-muted: #8a97a8;
-      --neu-accent: #475569;
-      --neu-accent-hover: #64748b;
-      --neu-track: #161b22;
+      --neu-muted: #7c8798;
+      --neu-accent: #334155;
+      --neu-accent-hover: #475569;
+      --neu-track: #040507;
       --neu-divider: rgba(255, 255, 255, 0.08);
       --ok: #34d399;
       --err: #fb7185;
@@ -3633,7 +3633,7 @@
       transform: scale(0.98);
     }
 
-    /* Profil & Pengaturan containers -> warm matte #1e242c Soft Neumorphism */
+    /* Profil & Pengaturan containers -> warm matte #08090c Soft Neumorphism */
     #adminProfileModal,
     #adminProfileModal > div,
     #adminProfileModal [class*="bg-[#040912"],
@@ -4028,9 +4028,384 @@
       border-color: var(--neu-divider) !important;
     }
 
+
+    /* =====================================================================
+       COMPLETE #adminProfileModal COLOR SYNC — ALL 18 TABS & SUB-TABS
+       Pure monochrome slate-silver Soft Neumorphism (Dark + Light mode)
+       ===================================================================== */
+    /* 1. Kill every leftover cyan/sky/emerald/amber/purple/blue/teal solid & translucent bg */
+    #adminProfileModal [class*="bg-cyan-"],
+    #adminProfileModal [class*="bg-sky-"],
+    #adminProfileModal [class*="bg-emerald-"]:not(.status-ok),
+    #adminProfileModal [class*="bg-amber-"],
+    #adminProfileModal [class*="bg-purple-"],
+    #adminProfileModal [class*="bg-blue-"],
+    #adminProfileModal [class*="bg-teal-"],
+    #adminProfileModal [class*="bg-indigo-"],
+    #adminProfileModal [class*="from-cyan-"],
+    #adminProfileModal [class*="from-emerald-"],
+    #adminProfileModal [class*="from-sky-"],
+    #adminProfileModal [class*="from-amber-"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      color: var(--neu-text) !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: 3px 3px 7px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
+    }
+
+    /* 2. Solid primary action buttons inside settings (Simpan, Export, Upload, etc.) */
+    #adminProfileModal button[class*="bg-cyan-400"],
+    #adminProfileModal button[class*="bg-cyan-500"],
+    #adminProfileModal button[class*="bg-emerald-500"],
+    #adminProfileModal button[class*="bg-emerald-400"],
+    #adminProfileModal button[class*="bg-sky-400"],
+    #adminProfileModal button[class*="bg-sky-500"],
+    #adminProfileModal button[class*="bg-amber-500"],
+    #adminProfileModal button[class*="bg-neon-blue"],
+    #adminProfileModal .neu-btn-primary {
+      background: var(--neu-accent) !important;
+      background-image: none !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -3px -3px 8px var(--neu-light) !important;
+    }
+    #adminProfileModal button[class*="bg-cyan-400"]:hover,
+    #adminProfileModal button[class*="bg-cyan-500"]:hover,
+    #adminProfileModal button[class*="bg-emerald-500"]:hover,
+    #adminProfileModal button[class*="bg-sky-400"]:hover,
+    #adminProfileModal button[class*="bg-amber-500"]:hover,
+    #adminProfileModal button[class*="bg-neon-blue"]:hover,
+    #adminProfileModal .neu-btn-primary:hover {
+      background: var(--neu-accent-hover) !important;
+    }
+    #adminProfileModal button[class*="bg-cyan-400"] i,
+    #adminProfileModal button[class*="bg-cyan-500"] i,
+    #adminProfileModal button[class*="bg-emerald-500"] i,
+    #adminProfileModal button[class*="bg-sky-400"] i,
+    #adminProfileModal button[class*="bg-amber-500"] i,
+    #adminProfileModal button[class*="bg-neon-blue"] i,
+    #adminProfileModal .neu-btn-primary i,
+    #adminProfileModal button[class*="bg-cyan-400"] span,
+    #adminProfileModal button[class*="bg-cyan-500"] span,
+    #adminProfileModal button[class*="bg-emerald-500"] span,
+    #adminProfileModal button[class*="bg-neon-blue"] span {
+      color: #ffffff !important;
+    }
+
+    /* 3. Unify ALL neon/colored borders across every tab & sub-tab */
+    #adminProfileModal [class*="border-cyan-"],
+    #adminProfileModal [class*="border-sky-"],
+    #adminProfileModal [class*="border-emerald-"],
+    #adminProfileModal [class*="border-amber-"],
+    #adminProfileModal [class*="border-purple-"],
+    #adminProfileModal [class*="border-blue-"],
+    #adminProfileModal [class*="border-teal-"],
+    #adminProfileModal [class*="border-indigo-"],
+    #adminProfileModal [class*="border-neon-blue"] {
+      border-color: var(--neu-divider) !important;
+    }
+
+    /* 4. Kill ALL neon glow shadows on buttons & cards */
+    #adminProfileModal [class*="shadow-cyan-"],
+    #adminProfileModal [class*="shadow-emerald-"],
+    #adminProfileModal [class*="shadow-sky-"],
+    #adminProfileModal [class*="shadow-amber-"],
+    #adminProfileModal [class*="shadow-purple-"] {
+      --tw-shadow-color: transparent !important;
+    }
+
+    /* 5. Unify ALL leftover pastel/neon text colors (excluding destructive rose/red) */
+    #adminProfileModal [class*="text-cyan-"],
+    #adminProfileModal [class*="text-sky-"],
+    #adminProfileModal [class*="text-emerald-"]:not(.status-ok),
+    #adminProfileModal [class*="text-amber-"],
+    #adminProfileModal [class*="text-purple-"],
+    #adminProfileModal [class*="text-blue-"],
+    #adminProfileModal [class*="text-teal-"],
+    #adminProfileModal [class*="text-indigo-"],
+    #adminProfileModal [class*="text-neon-blue"] {
+      color: var(--neu-text-soft) !important;
+    }
+
+    /* 6. Toggle switch tracks inside EVERY settings tab & sub-tab */
+    #adminProfileModal .peer ~ div {
+      background: var(--neu-bg) !important;
+      box-shadow: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light) !important;
+      border: 1px solid var(--neu-divider) !important;
+    }
+    #adminProfileModal .peer:checked ~ div {
+      background: var(--neu-accent) !important;
+      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.25) !important;
+      border-color: transparent !important;
+    }
+
+    /* 7. Preserve crisp white text on active top tabs & sidebar buttons */
+    #adminProfileModal button.active,
+    #adminProfileModal button[aria-selected="true"],
+    #adminProfileModal .prof-nav-btn.active,
+    #adminProfileModal .prof-sub-btn.active {
+      background: var(--neu-accent) !important;
+      color: #ffffff !important;
+      border-color: transparent !important;
+      box-shadow: 3px 3px 8px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
+    }
+    #adminProfileModal button.active i,
+    #adminProfileModal button.active span,
+    #adminProfileModal .prof-nav-btn.active i,
+    #adminProfileModal .prof-sub-btn.active i {
+      color: #ffffff !important;
+    }
+
+    /* 8. Ensure Light Mode readability inside #adminProfileModal */
+    html[data-color-mode="light"] #adminProfileModal .text-white:not(.neu-btn-primary):not(.active):not(button[class*="bg-cyan-"] *):not(button[class*="bg-emerald-"] *),
+    html[data-color-mode="light"] #adminProfileModal .text-slate-100,
+    html[data-color-mode="light"] #adminProfileModal .text-slate-200 {
+      color: var(--neu-text) !important;
+    }
+    html[data-color-mode="light"] #adminProfileModal .text-slate-300,
+    html[data-color-mode="light"] #adminProfileModal .text-slate-400 {
+      color: var(--neu-text-soft) !important;
+    }
+
+    /* Flatten stacked wrapper behind #newIndexSettingsCard (no double box/frame) */
+    #adminProfileModal #homeSubTab-header {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    #adminProfileModal #newIndexSettingsCard {
+      margin-bottom: 0 !important;
+    }
+    /* Keep outer #adminProfileModal > div clean and unified (no double dark rim) */
+    #adminProfileModal > div {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25) !important;
+    }
+    /* Ensure every button label inside #adminProfileModal with dark/slate bg is crisp white */
+    #adminProfileModal button.text-slate-950,
+    #adminProfileModal button[class*="bg-slate-700/60"].text-slate-950 {
+      color: #ffffff !important;
+      background: var(--neu-accent) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Guard #liveCapsuleHeaderPreview & #previewHoursBadge from wrapping or stacking */
+    #adminProfileModal #liveCapsuleHeaderPreview {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      flex-wrap: nowrap !important;
+      padding: 0.45rem 0.75rem !important;
+      border-radius: 9999px !important;
+    }
+    #adminProfileModal #previewHoursBadge {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      flex-wrap: nowrap !important;
+      white-space: nowrap !important;
+      width: auto !important;
+      height: auto !important;
+      padding: 0.3rem 0.7rem !important;
+      border-radius: 9999px !important;
+    }
+
+    /* Remove the stacked outer card frame on #homeSubContentWrap (direct child of #profPanel-home) */
+    #adminProfileModal #homeSubContentWrap,
+    #adminProfileModal #profPanel-home > #homeSubContentWrap {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    #adminProfileModal #homeSubContentWrap > #homeSubTab-header {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+
+    /* Flatten ALL stacked wrapper containers across Profil, Halaman Utama, and Sistem & App */
+    #adminProfileModal #mainSettingsGroup-profile,
+    #adminProfileModal #mainSettingsGroup-home,
+    #adminProfileModal #mainSettingsGroup-system,
+    #adminProfileModal #homeSubContentWrap,
+    #adminProfileModal #sysSubContentWrap,
+    #adminProfileModal #profPanel-home,
+    #adminProfileModal #profPanel-account,
+    #adminProfileModal #profPanel-technicians,
+    #adminProfileModal #profPanel-wa,
+    #adminProfileModal #profPanel-share,
+    #adminProfileModal #profPanel-print,
+    #adminProfileModal #profPanel-printer,
+    #adminProfileModal #profPanel-table,
+    #adminProfileModal #profPanel-system,
+    #adminProfileModal #profPanel-website,
+    #adminProfileModal #profPanel-backup {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    /* Keep ONLY direct inner panel cards clean & single-framed */
+    #adminProfileModal #profPanel-system > div:first-child,
+    #adminProfileModal #profPanel-website > div:first-child,
+    #adminProfileModal #profPanel-backup > div:first-child,
+    #adminProfileModal #profPanel-account > div:first-child {
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -3px -3px 8px var(--neu-light) !important;
+      border-radius: 1rem !important;
+    }
+    /* Also keep inner border-b / nested dividers from creating extra box rims in Sistem & App */
+    #adminProfileModal #profPanel-system > div,
+    #adminProfileModal #profPanel-website > div,
+    #adminProfileModal #profPanel-backup > div {
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -3px -3px 8px var(--neu-light) !important;
+      border-radius: 1rem !important;
+    }
+
+    /* True OLED Dark Mode Depth Polish */
+    html[data-color-mode="dark"],
+    html[data-color-mode="dark"] body {
+      background-color: #050608 !important;
+      background-image: none !important;
+    }
+    html[data-color-mode="dark"] .neu-card,
+    html[data-color-mode="dark"] .neu-header {
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    }
+    html[data-color-mode="dark"] .neu-inset {
+      border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+    html[data-color-mode="dark"] #tiktokAdminDock {
+      background: #08090c !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Flatten outer wrapper on Tambah Service Baru so OLED cards sit directly on #050608 */
+    #adminSubTab-input > div {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    /* Crisp OLED surface for the 4 section cards inside #serviceForm */
+    html[data-color-mode="dark"] #serviceForm .bg-neon-dark\/55,
+    html[data-color-mode="dark"] #serviceForm > div > div > div.rounded-xl {
+      background: #08090c !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65) !important;
+    }
+    /* Harmonize leftover rainbow icons inside #serviceForm (keep red only on Batal) */
+    #serviceForm .text-emerald-400,
+    #serviceForm .text-emerald-300,
+    #serviceForm .text-amber-400,
+    #serviceForm .text-amber-300,
+    #serviceForm .text-rose-400:not(button *),
+    #serviceForm .text-cyan-400,
+    #serviceForm .text-cyan-300 {
+      color: var(--neu-text-soft) !important;
+    }
+
+    /* Full-width frameless Tambah Service Baru (zero side borders/padding waste) */
+    #adminSubTab-input,
+    #adminSubTab-input > div,
+    #serviceForm {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    html[data-color-mode="dark"] #serviceForm .bg-neon-dark\/55,
+    html[data-color-mode="dark"] #serviceForm > div > div > div.rounded-xl,
+    #serviceForm > div > div > div.rounded-xl,
+    #serviceForm .lg\:col-span-7,
+    #serviceForm .lg\:col-span-5 {
+      background: transparent !important;
+      background-image: none !important;
+      border: none !important;
+      border-bottom: 1px solid var(--neu-divider) !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0.75rem 0.15rem !important;
+    }
+    /* Maximize horizontal room when Tambah Service Baru is open on mobile */
+    @media (max-width: 639px) {
+      body.admin-input-fullpage > main {
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+      }
+    }
+
+    /* Hide '+ Tambah Service Baru' top header bar so form starts cleanly at full width */
+    #adminSubTab-input #formTitle {
+      display: none !important;
+    }
+    #adminSubTab-input > div > div:first-child {
+      border-bottom: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      min-height: 0 !important;
+      justify-content: flex-end !important;
+    }
+    #adminSubTab-input > div > div:first-child:has(#cancelEditBtn.hidden) {
+      display: none !important;
+    }
+    /* Match exact horizontal padding of Daftar Service Pelanggan */
+    body.admin-input-fullpage > main {
+      padding-left: 0.625rem !important;
+      padding-right: 0.625rem !important;
+    }
+    @media (min-width: 640px) {
+      body.admin-input-fullpage > main {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+      }
+    }
+
+    /* Hide blue dot indicator on Admin dock icon */
+    #tiktokAdminDock .tt-admin-dot {
+      display: none !important;
+    }
+
+    /* Shift Tambah Service Baru cleanly to the top of the screen */
+    body.admin-input-fullpage > main {
+      justify-content: flex-start !important;
+      padding-top: 0.25rem !important;
+    }
+    body.admin-input-fullpage #tab-admin,
+    body.admin-input-fullpage #adminSubTab-input,
+    body.admin-input-fullpage #adminSubTab-input > div {
+      justify-content: flex-start !important;
+      margin-top: 0 !important;
+      padding-top: 0 !important;
+    }
+    body.admin-input-fullpage #serviceForm > div > div:first-child {
+      padding-top: 0.25rem !important;
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" id="metaThemeColor" content="#1e242c">
+  <meta name="theme-color" id="metaThemeColor" content="#08090c">
 
   <!-- Structured Data Organization Logo untuk Google Search -->
   <script type="application/ld+json">
@@ -5185,11 +5560,11 @@
             <span>Profil</span>
           </button>
           <button type="button" id="mainSettingsSubBtn-home" onclick="switchMainSettingsSubTab('home')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-orbitron font-bold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
-            <i class="fa-solid fa-house text-emerald-400"></i>
+            <i class="fa-solid fa-house text-slate-300"></i>
             <span>Halaman Utama</span>
           </button>
           <button type="button" id="mainSettingsSubBtn-system" onclick="switchMainSettingsSubTab('system')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-orbitron font-bold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
-            <i class="fa-solid fa-gear text-sky-400"></i>
+            <i class="fa-solid fa-gear text-slate-300"></i>
             <span>Sistem &amp; App</span>
           </button>
         </div>
@@ -5207,26 +5582,26 @@
             <i class="fa-solid fa-user-shield w-4 text-center"></i><span>Akun Admin</span>
           </button>
           <button type="button" id="profTabBtn-technicians" onclick="switchProfileModalTab('technicians')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-user-gear text-cyan-400 w-4 text-center"></i><span>Teknisi</span>
+            <i class="fa-solid fa-user-gear text-slate-300 w-4 text-center"></i><span>Teknisi</span>
           </button>
 
           <div class="hidden sm:block text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-slate-500 px-2.5 pt-2.5 pb-1 border-t border-slate-800/70 mt-1.5">Tampilan &amp; Web</div>
           <button type="button" id="profTabBtn-table" onclick="switchProfileModalTab('table')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-table-columns text-cyan-400 w-4 text-center"></i><span>Tabel</span>
+            <i class="fa-solid fa-table-columns text-slate-300 w-4 text-center"></i><span>Tabel</span>
           </button>
 
           <div class="hidden sm:block text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-slate-500 px-2.5 pt-2.5 pb-1 border-t border-slate-800/70 mt-1.5">Pesan &amp; Cetak</div>
           <button type="button" id="profTabBtn-wa" onclick="switchProfileModalTab('wa')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>Template WA</span>
+            <i class="fa-brands fa-whatsapp text-slate-300 w-4 text-center"></i><span>Template WA</span>
           </button>
           <button type="button" id="profTabBtn-share" onclick="switchProfileModalTab('share')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-share-nodes text-cyan-400 w-4 text-center"></i><span>Kartu Bagikan</span>
+            <i class="fa-solid fa-share-nodes text-slate-300 w-4 text-center"></i><span>Kartu Bagikan</span>
           </button>
           <button type="button" id="profTabBtn-print" onclick="switchProfileModalTab('print')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-file-invoice text-amber-400 w-4 text-center"></i><span>Cetak Nota</span>
+            <i class="fa-solid fa-file-invoice text-slate-300 w-4 text-center"></i><span>Cetak Nota</span>
           </button>
           <button type="button" id="profTabBtn-printer" onclick="switchProfileModalTab('printer')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-print text-sky-400 w-4 text-center"></i><span>Printer</span>
+            <i class="fa-solid fa-print text-slate-300 w-4 text-center"></i><span>Printer</span>
           </button>
         </aside>
 
@@ -5239,7 +5614,7 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-user-shield"></i> Kredensial Login Admin
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold">Super Admin</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">Super Admin</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -5270,7 +5645,7 @@
 
           <div class="flex justify-end gap-2 pt-1">
             <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition cursor-pointer">Batal</button>
-            <button type="button" onclick="updateAdminProfile()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs rounded-xl transition shadow-lg shadow-cyan-500/20 cursor-pointer">Simpan Akun</button>
+            <button type="button" onclick="updateAdminProfile()" class="px-4 py-2 bg-neon-blue hover:bg-slate-700/60 text-neon-dark font-extrabold text-xs rounded-xl transition shadow-lg shadow-none cursor-pointer">Simpan Akun</button>
           </div>
         </div>
 
@@ -5280,12 +5655,12 @@
 
         <div id="profPanel-technicians" class="hidden space-y-3.5">
           <!-- Pengaturan Persentase Bagi Hasil Teknisi -->
-          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-cyan-500/35 space-y-3">
+          <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-700 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-percent"></i> Persentase Bagi Hasil Teknisi
               </span>
-              <span id="techSharePreviewBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
+              <span id="techSharePreviewBadge" class="px-2.5 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">
                 Teknisi 40% &bull; Toko 60%
               </span>
             </div>
@@ -5306,7 +5681,7 @@
                   </div>
                 </div>
               </div>
-              <button type="button" onclick="saveTechSharePercentSetting()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer shrink-0">
+              <button type="button" onclick="saveTechSharePercentSetting()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-700/60 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-1.5 shadow-lg shadow-none cursor-pointer shrink-0">
                 <i class="fa-solid fa-floppy-disk"></i>
                 <span>Simpan Bagi Hasil</span>
               </button>
@@ -5318,7 +5693,7 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-user-plus"></i> Tambah Akun Teknisi Baru
               </span>
-              <span id="techAccountsCountLabel" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold">
+              <span id="techAccountsCountLabel" class="px-2.5 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">
                 1 Teknisi
               </span>
             </div>
@@ -5343,7 +5718,7 @@
             </div>
 
             <div class="flex justify-end pt-1">
-              <button type="button" onclick="addTechnicianAccount()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 cursor-pointer">
+              <button type="button" onclick="addTechnicianAccount()" class="px-4 py-2 bg-neon-blue hover:bg-slate-700/60 text-neon-dark font-extrabold text-xs rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-none cursor-pointer">
                 <i class="fa-solid fa-plus"></i>
                 <span>Tambahkan Akun Teknisi</span>
               </button>
@@ -5352,10 +5727,10 @@
 
           <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-2.5">
             <span class="block text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5 border-b border-slate-800 pb-2">
-              <i class="fa-solid fa-users text-emerald-400"></i> Daftar Akun Teknisi Terdaftar
+              <i class="fa-solid fa-users text-slate-300"></i> Daftar Akun Teknisi Terdaftar
             </span>
             <div id="techniciansListContainer" class="space-y-2"></div>
-            <div id="editTechnicianFormBox" class="hidden mt-3 p-3.5 rounded-xl bg-slate-950/90 border border-cyan-500/40 space-y-3">
+            <div id="editTechnicianFormBox" class="hidden mt-3 p-3.5 rounded-xl bg-slate-950/90 border border-slate-700 space-y-3">
               <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                 <span class="text-xs font-bold text-neon-blue flex items-center gap-1.5">
                   <i class="fa-solid fa-user-pen"></i>
@@ -5386,13 +5761,13 @@
               </div>
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                     <i class="fa-solid fa-shield-halved"></i> Hak Akses Teknisi
                   </span>
                   <div class="flex items-center gap-2 text-[10px]">
-                    <button type="button" onclick="setEditTechPermissionPreset('full')" class="text-emerald-300 hover:underline font-semibold cursor-pointer">Penuh</button>
+                    <button type="button" onclick="setEditTechPermissionPreset('full')" class="text-slate-300 hover:underline font-semibold cursor-pointer">Penuh</button>
                     <span class="text-slate-600">|</span>
-                    <button type="button" onclick="setEditTechPermissionPreset('basic')" class="text-amber-300 hover:underline font-semibold cursor-pointer">Dasar</button>
+                    <button type="button" onclick="setEditTechPermissionPreset('basic')" class="text-slate-300 hover:underline font-semibold cursor-pointer">Dasar</button>
                   </div>
                 </div>
                 <div class="grid grid-cols-2 gap-1.5 text-[11px]">
@@ -5428,7 +5803,7 @@
               </div>
               <div class="flex justify-end gap-2 pt-1">
                 <button type="button" onclick="cancelEditTechnician()" class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-                <button type="button" onclick="saveEditedTechnician()" class="px-4 py-1.5 bg-neon-blue hover:bg-cyan-400 text-neon-dark text-xs font-extrabold rounded-xl flex items-center gap-1.5 cursor-pointer">
+                <button type="button" onclick="saveEditedTechnician()" class="px-4 py-1.5 bg-neon-blue hover:bg-slate-700/60 text-neon-dark text-xs font-extrabold rounded-xl flex items-center gap-1.5 cursor-pointer">
                   <i class="fa-solid fa-floppy-disk"></i>
                   <span>Simpan Perubahan</span>
                 </button>
@@ -5448,7 +5823,7 @@
             <div class="flex flex-wrap gap-1.5 text-[10px]">
               <button type="button" onclick="insertWaVar('{nama}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nama}</button>
               <button type="button" onclick="insertWaVar('{nota}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nota}</button>
-              <button type="button" onclick="insertWaVar('{pin}')" class="px-2 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-bold rounded border border-cyan-500/40 cursor-pointer">{pin} (PIN Cek Status)</button>
+              <button type="button" onclick="insertWaVar('{pin}')" class="px-2 py-1 bg-slate-700/60 hover:bg-slate-700/60 text-slate-300 font-bold rounded border border-slate-700 cursor-pointer">{pin} (PIN Cek Status)</button>
               <button type="button" onclick="insertWaVar('{merk}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{merk}</button>
               <button type="button" onclick="insertWaVar('{kerusakan}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{kerusakan}</button>
               <button type="button" onclick="insertWaVar('{status}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{status}</button>
@@ -5462,7 +5837,7 @@
             <button type="button" onclick="resetDefaultWaTemplate()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default</button>
             <div class="flex gap-2">
               <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-              <button type="button" onclick="saveWaTemplateSetting()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl cursor-pointer">Simpan Template WA</button>
+              <button type="button" onclick="saveWaTemplateSetting()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-700/60 text-white font-bold text-xs rounded-xl cursor-pointer">Simpan Template WA</button>
             </div>
           </div>
         </div>
@@ -5472,7 +5847,7 @@
           <div class="bg-neon-dark/80 p-3.5 rounded-xl border border-slate-800 space-y-2">
             <span class="block text-xs font-bold text-neon-blue uppercase tracking-wider">1. Format Default Bagikan Status</span>
             <div class="grid grid-cols-2 gap-2 text-xs">
-              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-cyan-500/40 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
                 <input type="radio" name="shareFormatMode" value="image" onchange="toggleShareImageEditorSection()" checked class="text-neon-blue focus:ring-0">
                 <div>
                   <div class="font-bold text-white">Kartu Gambar PNG</div>
@@ -5490,12 +5865,12 @@
           </div>
 
           <!-- Editor Kustomisasi Template Kartu Gambar -->
-          <div id="shareImageEditorSection" class="bg-neon-dark/80 p-3.5 rounded-xl border border-cyan-500/30 space-y-3">
+          <div id="shareImageEditorSection" class="bg-neon-dark/80 p-3.5 rounded-xl border border-slate-700 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <label class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <label class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-wand-magic-sparkles"></i> 2. Edit Template Kartu Gambar
               </label>
-              <button type="button" onclick="previewShareImageCardTemplate()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="previewShareImageCardTemplate()" class="px-2.5 py-1 rounded-lg bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
                 <i class="fa-solid fa-eye"></i> Preview Gambar
               </button>
             </div>
@@ -5578,7 +5953,7 @@
             <div class="flex flex-wrap gap-1.5 text-[10px]">
               <button type="button" onclick="insertShareVar('{nama}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nama}</button>
               <button type="button" onclick="insertShareVar('{nota}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{nota}</button>
-              <button type="button" onclick="insertShareVar('{pin}')" class="px-2 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 font-bold rounded border border-cyan-500/40 cursor-pointer">{pin}</button>
+              <button type="button" onclick="insertShareVar('{pin}')" class="px-2 py-1 bg-slate-700/60 hover:bg-slate-700/60 text-slate-300 font-bold rounded border border-slate-700 cursor-pointer">{pin}</button>
               <button type="button" onclick="insertShareVar('{tanggal_masuk}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{tanggal_masuk}</button>
               <button type="button" onclick="insertShareVar('{tanggal_keluar}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{tanggal_keluar}</button>
               <button type="button" onclick="insertShareVar('{merk}')" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded border border-slate-700 cursor-pointer">{merk}</button>
@@ -5594,7 +5969,7 @@
             <button type="button" onclick="resetDefaultShareTemplate()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default</button>
             <div class="flex gap-2">
               <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-              <button type="button" onclick="saveShareTemplateSetting()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Template Bagikan</button>
+              <button type="button" onclick="saveShareTemplateSetting()" class="px-4 py-2 bg-neon-blue hover:bg-slate-700/60 text-neon-dark font-bold text-xs rounded-xl cursor-pointer">Simpan Template Bagikan</button>
             </div>
           </div>
         </div>
@@ -5603,12 +5978,12 @@
         <div id="profPanel-print" class="hidden space-y-3.5">
           <!-- Sub-pilihan Jenis Nota -->
           <div class="bg-neon-dark/80 p-1.5 rounded-xl border border-slate-800 grid grid-cols-2 gap-1.5 text-xs">
-            <button type="button" id="printSubTabBtn-full" onclick="switchPrintSettingSubTab('full')" class="px-3 py-2 rounded-lg font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <button type="button" id="printSubTabBtn-full" onclick="switchPrintSettingSubTab('full')" class="px-3 py-2 rounded-lg font-bold bg-slate-700/60 text-slate-300 border border-slate-700 transition flex items-center justify-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-file-invoice"></i>
               <span>Nota Lengkap (A4 / Struk)</span>
             </button>
             <button type="button" id="printSubTabBtn-receipt" onclick="switchPrintSettingSubTab('receipt')" class="px-3 py-2 rounded-lg font-semibold text-slate-300 hover:bg-slate-800 border border-transparent transition flex items-center justify-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-receipt text-amber-400"></i>
+              <i class="fa-solid fa-receipt text-slate-300"></i>
               <span>Nota Terima Service</span>
             </button>
           </div>
@@ -5619,7 +5994,7 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-store"></i> Identitas Toko &amp; Format Nota Utama
               </span>
-              <button type="button" onclick="previewPrintSettingsSample('full')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="previewPrintSettingsSample('full')" class="px-2.5 py-1 rounded-lg bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
                 <i class="fa-solid fa-eye"></i> Pratinjau Nota
               </button>
             </div>
@@ -5710,10 +6085,10 @@
           <!-- Sub-Panel B: Pengaturan Nota Terima Service -->
           <div id="printSubPanel-receipt" class="hidden space-y-3 bg-neon-dark/55 p-3.5 rounded-xl border border-slate-800/90">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-receipt"></i> Pengaturan Nota Tanda Terima Service
               </span>
-              <button type="button" onclick="previewPrintSettingsSample('receipt')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
+              <button type="button" onclick="previewPrintSettingsSample('receipt')" class="px-2.5 py-1 rounded-lg bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
                 <i class="fa-solid fa-eye"></i> Pratinjau Terima
               </button>
             </div>
@@ -5800,14 +6175,14 @@
         <div id="profPanel-printer" class="hidden space-y-3.5">
           <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-              <span class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-print"></i> Konfigurasi Kertas &amp; Skala Font Printer
               </span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="previewPrinterSettingsSample('full')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="previewPrinterSettingsSample('full')" class="px-2.5 py-1 rounded-lg bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
                   <i class="fa-solid fa-eye"></i> Tes Nota
                 </button>
-                <button type="button" onclick="previewPrinterSettingsSample('receipt')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
+                <button type="button" onclick="previewPrinterSettingsSample('receipt')" class="px-2.5 py-1 rounded-lg bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold transition flex items-center gap-1 cursor-pointer">
                   <i class="fa-solid fa-receipt"></i> Tes Struk
                 </button>
               </div>
@@ -5893,18 +6268,18 @@
                 <input type="checkbox" id="printerAutoPrintDialog" class="rounded text-neon-blue bg-neon-dark border-neon-border">
                 <span>Langsung Buka Dialog Print</span>
               </label>
-              <label class="flex items-center space-x-2 bg-slate-900/90 border border-emerald-500/45 px-3 py-2 rounded-xl text-xs text-emerald-200 font-semibold cursor-pointer">
-                <input type="checkbox" id="printerAutoDownloadPng" onchange="updatePrinterSettingsPreviewHint()" class="rounded text-emerald-400 bg-neon-dark border-neon-border">
+              <label class="flex items-center space-x-2 bg-slate-900/90 border border-slate-700 px-3 py-2 rounded-xl text-xs text-slate-300 font-semibold cursor-pointer">
+                <input type="checkbox" id="printerAutoDownloadPng" onchange="updatePrinterSettingsPreviewHint()" class="rounded text-slate-300 bg-neon-dark border-neon-border">
                 <span>Otomatis Download PNG</span>
               </label>
-              <label class="flex items-center space-x-2 bg-slate-900/90 border border-cyan-500/40 px-3 py-2 rounded-xl text-xs text-cyan-200 font-semibold cursor-pointer">
+              <label class="flex items-center space-x-2 bg-slate-900/90 border border-slate-700 px-3 py-2 rounded-xl text-xs text-slate-300 font-semibold cursor-pointer">
                 <input type="checkbox" id="printerAutoOpenThermer" onchange="updatePrinterSettingsPreviewHint()" class="rounded text-neon-blue bg-neon-dark border-neon-border">
                 <span>Auto Cetak PNG ke Thermer (iOS/Android)</span>
               </label>
             </div>
 
-            <div id="printerConfigSummaryHint" class="p-2.5 rounded-xl bg-sky-950/50 border border-sky-500/30 text-[11px] text-sky-200 flex items-center gap-2">
-              <i class="fa-solid fa-circle-info text-sky-400 shrink-0"></i>
+            <div id="printerConfigSummaryHint" class="p-2.5 rounded-xl bg-slate-700/60 border border-slate-700 text-[11px] text-slate-300 flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-slate-300 shrink-0"></i>
               <span>Konfigurasi aktif: Kertas <strong>A4</strong> &bull; Ukuran Teks <strong>20px</strong></span>
             </div>
           </div>
@@ -5913,7 +6288,7 @@
             <button type="button" onclick="resetDefaultPrinterSettings()" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset Default Printer</button>
             <div class="flex gap-2">
               <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Batal</button>
-              <button type="button" onclick="savePrinterSettings()" class="px-4 py-2 bg-sky-400 hover:bg-sky-300 text-slate-950 font-extrabold text-xs rounded-xl cursor-pointer">Simpan Setting Printer</button>
+              <button type="button" onclick="savePrinterSettings()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-700/60 text-white font-extrabold text-xs rounded-xl cursor-pointer">Simpan Setting Printer</button>
             </div>
           </div>
         </div>
@@ -5926,17 +6301,17 @@
         <div class="bg-neon-dark/80 p-3.5 rounded-xl border border-slate-800 space-y-2.5">
           <label class="block text-xs font-bold text-neon-blue uppercase tracking-wider">1. Mode Tampilan Daftar Service</label>
           <div class="grid grid-cols-2 gap-2.5">
-            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-cyan-500/40 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-700 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
               <input type="radio" name="dashboardViewMode" value="card" class="text-neon-blue focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-id-card text-cyan-400"></i> Mode Kartu (Mobile)</div>
+                <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-id-card text-slate-300"></i> Mode Kartu (Mobile)</div>
                 <div class="text-[10px] text-slate-400">Tampilan kartu 2-warna detail</div>
               </div>
             </label>
-            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-cyan-500/40 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-700 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
               <input type="radio" name="dashboardViewMode" value="table" class="text-neon-blue focus:ring-0">
               <div>
-                <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-table text-amber-400"></i> Mode Tabel Kompak</div>
+                <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-table text-slate-300"></i> Mode Tabel Kompak</div>
                 <div class="text-[10px] text-slate-400">Baris tabel ringkas 1 baris</div>
               </div>
             </label>
@@ -5949,39 +6324,39 @@
             <span class="text-[10px] text-slate-400">Centang untuk menampilkan</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-nota" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">No. Nota &amp; PIN</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-customer" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Pelanggan &amp; WA</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-device" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Tipe / Merk HP</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-issue" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Kerusakan</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-status" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Status Pengerjaan</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-dates" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Tgl Masuk/Keluar</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-warranty" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Info Garansi</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-finance" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Biaya &amp; Bagi Hasil</span>
             </label>
-            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 px-3 py-2 rounded-xl cursor-pointer">
+            <label class="flex items-center gap-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-3 py-2 rounded-xl cursor-pointer">
               <input type="checkbox" id="tblCol-actions" class="rounded text-neon-blue bg-neon-dark border-neon-border">
               <span class="text-slate-200 font-medium">Tombol Aksi</span>
             </label>
@@ -6020,28 +6395,28 @@
               <i class="fa-solid fa-heading w-4 text-center"></i><span>Header</span>
             </button>
             <button type="button" id="homeSubTabBtn-hours" onclick="switchHomeSettingsSubTab('hours')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-              <i class="fa-solid fa-clock text-cyan-400 w-4 text-center"></i><span>Jam Toko</span>
+              <i class="fa-solid fa-clock text-slate-300 w-4 text-center"></i><span>Jam Toko</span>
             </button>
             <button type="button" id="homeSubTabBtn-wa" onclick="switchHomeSettingsSubTab('wa')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-              <i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WA Estimasi</span>
+              <i class="fa-brands fa-whatsapp text-slate-300 w-4 text-center"></i><span>WA Estimasi</span>
             </button>
             <button type="button" id="homeSubTabBtn-faq" onclick="switchHomeSettingsSubTab('faq')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-              <i class="fa-solid fa-circle-question text-cyan-400 w-4 text-center"></i><span>FAQ</span>
+              <i class="fa-solid fa-circle-question text-slate-300 w-4 text-center"></i><span>FAQ</span>
             </button>
             <button type="button" id="homeSubTabBtn-content" onclick="switchHomeSettingsSubTab('content')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-              <i class="fa-solid fa-pen-to-square text-cyan-400 w-4 text-center"></i><span>Form &amp; Info</span>
+              <i class="fa-solid fa-pen-to-square text-slate-300 w-4 text-center"></i><span>Form &amp; Info</span>
             </button>
             <div class="hidden sm:block text-[9.5px] font-orbitron font-bold uppercase tracking-wider text-slate-500 px-2.5 pt-2.5 pb-1 border-t border-slate-800/70 mt-1.5">Tata Letak</div>
             <button type="button" id="homeSubTabBtn-layout" onclick="switchHomeSettingsSubTab('layout')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-              <i class="fa-solid fa-up-down-left-right text-cyan-400 w-4 text-center"></i><span>Posisi</span>
+              <i class="fa-solid fa-up-down-left-right text-slate-300 w-4 text-center"></i><span>Posisi</span>
             </button>
             <button type="button" id="homeSubTabBtn-dock" onclick="switchHomeSettingsSubTab('dock')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-              <i class="fa-solid fa-grip text-cyan-400 w-4 text-center"></i><span>Dock Admin</span>
+              <i class="fa-solid fa-grip text-slate-300 w-4 text-center"></i><span>Dock Admin</span>
             </button>
           </aside>
           <div id="homeSubContentWrap" class="flex-1 min-w-0 space-y-3">
           <!-- 0. Pengaturan Header Toko -->
-          <div id="homeSubTab-header" class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
+          <div id="homeSubTab-header" class="space-y-3">
           <!-- Panel Utama: Pengaturan Tampilan Index Baru (Soft Neumorphism) -->
           <div id="newIndexSettingsCard" class="neu-card rounded-2xl p-3.5 sm:p-4 space-y-3.5 mb-3">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b neu-divider">
@@ -6087,10 +6462,10 @@
 
                 <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
                   <div class="min-w-0">
-                    <div class="text-[11px] font-bold neu-text">Badge Sistem</div>
-                    <div class="text-[9.5px] neu-muted">Kapsul di atas judul hero</div>
+                    <div class="text-[11px] font-bold neu-text">Jam Operasional</div>
+                    <div class="text-[9.5px] neu-muted">Kapsul status BUKA/TUTUP</div>
                   </div>
-                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowHeroBadgeToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="idxShowStoreHoursToggle" checked onchange="var t=document.getElementById('homeShowStoreHoursToggle');if(t)t.checked=this.checked;" class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
                 </label>
 
                 <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
@@ -6171,11 +6546,7 @@
             <div class="space-y-2 pt-2 border-t neu-divider">
               <div class="text-[10.5px] font-bold uppercase tracking-wider neu-muted pl-0.5">Teks Hero &amp; Kartu Cek Status</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div class="space-y-1">
-                  <label for="homeHeroBadgeTextInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Teks Badge Atas</label>
-                  <input type="text" id="homeHeroBadgeTextInput" placeholder="Sistem Pelacakan Servis" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
-                </div>
-                <div class="space-y-1">
+                <div class="sm:col-span-2 space-y-1">
                   <label for="homeSearchCardTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Kartu Cek</label>
                   <input type="text" id="homeSearchCardTitleInput" placeholder="Cek Status Perbaikan" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
                 </div>
@@ -6275,28 +6646,26 @@
                 <span class="text-[9.5px] font-mono neu-muted">Live</span>
               </div>
 
-              <!-- Mini Capsule Mockup -->
-              <div id="liveCapsuleHeaderPreview" class="neu-header rounded-full px-3 py-2 flex items-center justify-between gap-2 overflow-hidden">
-                <div class="flex items-center gap-2 min-w-0">
-                  <div class="w-7 h-7 rounded-full neu-brand-emblem flex items-center justify-center shrink-0 text-white">
-                    <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
-                  </div>
+              <!-- Mini Capsule Mockup (Clean, matches index.html — no phone icon, zero overlap) -->
+              <div class="space-y-2">
+                <div id="liveCapsuleHeaderPreview" class="neu-header rounded-full px-3.5 py-2 flex items-center justify-between gap-2">
                   <div class="min-w-0 leading-none">
-                    <div id="previewHeaderTitle" class="font-display font-extrabold text-xs tracking-wide neu-text truncate" style="font-size: 13px !important;">ROVCELL</div>
-                    <div id="previewHeaderSubtitle" class="text-[8px] font-semibold uppercase tracking-wider neu-muted truncate mt-0.5" style="font-size: 8px !important;">Smartphone Service Center</div>
+                    <div id="previewHeaderTitle" class="font-display font-extrabold tracking-wide neu-text truncate" style="font-size: 13px !important;">ROVCELL</div>
+                    <div id="previewHeaderSubtitle" class="font-semibold uppercase tracking-wider neu-muted truncate mt-0.5" style="font-size: 7.5px !important;">Smartphone Service Center</div>
+                  </div>
+                  <div class="neu-inset flex items-center gap-0.5 p-1 rounded-full shrink-0">
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-brands fa-whatsapp text-[10px]"></i></span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-sun text-[10px]"></i></span>
+                    <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-user-shield text-[10px]"></i></span>
                   </div>
                 </div>
-
-                <div id="previewHoursBadge" class="neu-inset hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9.5px] font-bold shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span id="previewHoursStatus" class="uppercase status-ok" style="font-size: 9.5px !important;">BUKA</span>
-                  <span id="previewHoursTime" class="neu-muted tabular-nums font-semibold" style="font-size: 9.5px !important;">10.00-20.00</span>
-                </div>
-
-                <div class="neu-inset flex items-center gap-1 p-1 rounded-full shrink-0">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-brands fa-whatsapp text-[10px]"></i></span>
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-sun text-[10px]"></i></span>
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-user-shield text-[10px]"></i></span>
+                <div class="flex justify-center">
+                  <div id="previewHoursBadge" class="neu-inset inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background: #34d399 !important;"></span>
+                    <span id="previewHoursStatus" class="uppercase font-bold status-ok" style="font-size: 9.5px !important;">BUKA</span>
+                    <span class="w-px h-2.5 bg-slate-600"></span>
+                    <span id="previewHoursTime" class="neu-muted tabular-nums font-semibold" style="font-size: 9px !important;">10.00 - 20.00</span>
+                  </div>
                 </div>
               </div>
 
@@ -6375,7 +6744,7 @@
                 <i class="fa-solid fa-clock"></i> Jam Operasional &amp; Status Toko
               </span>
               <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                <input type="checkbox" id="homeShowStoreHoursToggle" class="sr-only peer">
+                <input type="checkbox" id="homeShowStoreHoursToggle" onchange="var t=document.getElementById('idxShowStoreHoursToggle');if(t)t.checked=this.checked;" class="sr-only peer">
                 <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div>
               </label>
             </div>
@@ -6383,11 +6752,11 @@
             <!-- Pilihan 5 Model Tampilan Jam Operasional -->
             <div class="p-3 rounded-xl bg-slate-900/65 border border-slate-800/90 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] font-bold text-cyan-200 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-swatchbook text-cyan-400"></i>
+                <div class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-swatchbook text-slate-300"></i>
                   <span>Model Tampilan Jam (6 Pilihan)</span>
                 </div>
-                <span id="hoursStyleCurrentBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[9.5px] font-semibold text-cyan-300">Pill Kaca</span>
+                <span id="hoursStyleCurrentBadge" class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-[9.5px] font-semibold text-slate-300">Pill Kaca</span>
               </div>
               <input type="hidden" id="homeHoursStyleInput" value="glass-pill">
               <div id="hoursStylePickerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
@@ -6456,12 +6825,12 @@
           <!-- 2. Tombol Konsultasi & Cek Estimasi via WhatsApp -->
           <div id="homeSubTab-wa" class="hidden bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
-              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-brands fa-whatsapp"></i> Tombol Konsultasi Estimasi WA
               </span>
               <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input type="checkbox" id="homeShowWaConsultToggle" class="sr-only peer">
-                <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-700/60"></div>
               </label>
             </div>
 
@@ -6504,17 +6873,17 @@
 
             <div class="space-y-2.5">
               <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
-                <label class="block text-[10.5px] font-bold text-cyan-300">Pertanyaan 1</label>
+                <label class="block text-[10.5px] font-bold text-slate-300">Pertanyaan 1</label>
                 <input type="text" id="homeFaq1QInput" placeholder="Judul pertanyaan 1" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                 <textarea id="homeFaq1AInput" rows="2" placeholder="Jawaban 1 (kosongkan pertanyaan untuk menyembunyikan)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue"></textarea>
               </div>
               <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
-                <label class="block text-[10.5px] font-bold text-cyan-300">Pertanyaan 2</label>
+                <label class="block text-[10.5px] font-bold text-slate-300">Pertanyaan 2</label>
                 <input type="text" id="homeFaq2QInput" placeholder="Judul pertanyaan 2" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                 <textarea id="homeFaq2AInput" rows="2" placeholder="Jawaban 2 (kosongkan pertanyaan untuk menyembunyikan)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue"></textarea>
               </div>
               <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800 space-y-1.5">
-                <label class="block text-[10.5px] font-bold text-cyan-300">Pertanyaan 3</label>
+                <label class="block text-[10.5px] font-bold text-slate-300">Pertanyaan 3</label>
                 <input type="text" id="homeFaq3QInput" placeholder="Judul pertanyaan 3" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                 <textarea id="homeFaq3AInput" rows="2" placeholder="Jawaban 3 (kosongkan pertanyaan untuk menyembunyikan)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue"></textarea>
               </div>
@@ -6527,12 +6896,12 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-pen-to-square"></i> Detail Form Cek Nota &amp; Keunggulan
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold">Detail</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">Detail</span>
             </div>
 
             <!-- Form Cek Nota -->
             <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5">
-              <div class="text-[11px] font-bold text-cyan-300">Teks &amp; Tombol Form Cek Nota</div>
+              <div class="text-[11px] font-bold text-slate-300">Teks &amp; Tombol Form Cek Nota</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label for="homeSearchNotaLabelInput" class="block text-[10.5px] font-medium text-slate-300 mb-1">Label No. Nota</label>
@@ -6574,7 +6943,7 @@
             <!-- 3 Kartu Keunggulan Layanan -->
             <div class="p-3 rounded-xl bg-slate-900/70 border border-slate-800 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] font-bold text-emerald-300">3 Kotak Keunggulan Layanan</div>
+                <div class="text-[11px] font-bold text-slate-300">3 Kotak Keunggulan Layanan</div>
                 <label class="inline-flex items-center gap-1.5 cursor-pointer">
                   <span class="text-[10px] text-slate-300">Tampilkan</span>
                   <input type="checkbox" id="homeShowHighlightsToggle" checked class="accent-emerald-400 w-4 h-4">
@@ -6582,17 +6951,17 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div class="p-2 rounded-lg bg-slate-950/75 border border-slate-800 space-y-1.5">
-                  <div class="text-[10px] font-bold text-cyan-300">Keunggulan 1</div>
+                  <div class="text-[10px] font-bold text-slate-300">Keunggulan 1</div>
                   <input type="text" id="homeHl1TitleInput" placeholder="Teknisi Profesional" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <input type="text" id="homeHl1SubInput" placeholder="Berpengalaman" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-neon-blue">
                 </div>
                 <div class="p-2 rounded-lg bg-slate-950/75 border border-slate-800 space-y-1.5">
-                  <div class="text-[10px] font-bold text-cyan-300">Keunggulan 2</div>
+                  <div class="text-[10px] font-bold text-slate-300">Keunggulan 2</div>
                   <input type="text" id="homeHl2TitleInput" placeholder="Proses Cepat" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <input type="text" id="homeHl2SubInput" placeholder="& Aman" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-neon-blue">
                 </div>
                 <div class="p-2 rounded-lg bg-slate-950/75 border border-slate-800 space-y-1.5">
-                  <div class="text-[10px] font-bold text-cyan-300">Keunggulan 3</div>
+                  <div class="text-[10px] font-bold text-slate-300">Keunggulan 3</div>
                   <input type="text" id="homeHl3TitleInput" placeholder="Solusi" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <input type="text" id="homeHl3SubInput" placeholder="Smartphone Anda" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-neon-blue">
                 </div>
@@ -6604,9 +6973,9 @@
           </div>
 
           <!-- 5. Posisi & Ukuran Tampilan (Beranda & Hasil Cek Nota) -->
-          <div id="homeSubTab-layout" class="hidden bg-neon-dark/80 p-3.5 rounded-xl border border-cyan-500/35 space-y-3">
+          <div id="homeSubTab-layout" class="hidden bg-neon-dark/80 p-3.5 rounded-xl border border-slate-700 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
+              <div class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-up-down-left-right text-neon-blue"></i>
                 <span>5. Posisi &amp; Ukuran Tampilan</span>
               </div>
@@ -6620,12 +6989,12 @@
 
             <!-- Tombol Buka Mode Pop-Up Edit Langsung Per Bagian -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button type="button" onclick="openHomeLayoutPopupEditor('home')" class="w-full py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
+              <button type="button" onclick="openHomeLayoutPopupEditor('home')" class="w-full py-2.5 px-3 rounded-xl bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
                 <i class="fa-solid fa-sliders text-neon-blue"></i>
                 <span>Edit Langsung Halaman Utama</span>
               </button>
-              <button type="button" onclick="openHomeLayoutPopupEditor('result')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
-                <i class="fa-solid fa-receipt text-emerald-400"></i>
+              <button type="button" onclick="openHomeLayoutPopupEditor('result')" class="w-full py-2.5 px-3 rounded-xl bg-slate-700/60 hover:bg-slate-700/60 border border-slate-700 text-slate-300 font-bold text-[11px] flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
+                <i class="fa-solid fa-receipt text-slate-300"></i>
                 <span>Edit Langsung Hasil Cek Nota</span>
               </button>
             </div>
@@ -6635,41 +7004,41 @@
 
             <!-- Sub-bagian A: Halaman Utama -->
             <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2.5">
-              <div class="text-[10.5px] font-bold text-cyan-300">Halaman Utama (Form Cek Status)</div>
+              <div class="text-[10.5px] font-bold text-slate-300">Halaman Utama (Form Cek Status)</div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeOffsetYInput" class="text-slate-300">Posisi Seluruh Isi</label>
-                    <span id="layoutHomeOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                    <span id="layoutHomeOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutHomeOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeScaleInput" class="text-slate-300">Ukuran / Skala Isi</label>
-                    <span id="layoutHomeScaleLabel" class="font-mono text-cyan-300">100%</span>
+                    <span id="layoutHomeScaleLabel" class="font-mono text-slate-300">100%</span>
                   </div>
                   <input type="range" id="layoutHomeScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeCardOffsetYInput" class="text-slate-300">Posisi Form Cari Nota</label>
-                    <span id="layoutHomeCardOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                    <span id="layoutHomeCardOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutHomeCardOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeHighlightsOffsetYInput" class="text-slate-300">Posisi Keunggulan</label>
-                    <span id="layoutHomeHighlightsOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                    <span id="layoutHomeHighlightsOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutHomeHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
                 </div>
                 <div class="space-y-1 sm:col-span-2">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeWaOffsetYInput" class="text-slate-300">Posisi Tombol WA &amp; FAQ</label>
-                    <span id="layoutHomeWaOffsetYLabel" class="font-mono text-cyan-300">0px</span>
+                    <span id="layoutHomeWaOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutHomeWaOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
                 </div>
@@ -6678,41 +7047,41 @@
 
             <!-- Sub-bagian B: Hasil Cek Nota -->
             <div class="p-2.5 rounded-xl bg-slate-900/75 border border-slate-800 space-y-2.5">
-              <div class="text-[10.5px] font-bold text-emerald-300">Hasil Cek Nota</div>
+              <div class="text-[10.5px] font-bold text-slate-300">Hasil Cek Nota</div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResTopbarOffsetYInput" class="text-slate-300">Posisi Cek Nota &amp; Live</label>
-                    <span id="layoutResTopbarOffsetYLabel" class="font-mono text-emerald-300">0px</span>
+                    <span id="layoutResTopbarOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutResTopbarOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResCardOffsetYInput" class="text-slate-300">Posisi Kartu Nota</label>
-                    <span id="layoutResCardOffsetYLabel" class="font-mono text-emerald-300">0px</span>
+                    <span id="layoutResCardOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutResCardOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResCardScaleInput" class="text-slate-300">Ukuran Kartu Nota</label>
-                    <span id="layoutResCardScaleLabel" class="font-mono text-emerald-300">100%</span>
+                    <span id="layoutResCardScaleLabel" class="font-mono text-slate-300">100%</span>
                   </div>
                   <input type="range" id="layoutResCardScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResCardWidthInput" class="text-slate-300">Lebar Maks. Kartu Nota</label>
-                    <span id="layoutResCardWidthLabel" class="font-mono text-emerald-300">448px</span>
+                    <span id="layoutResCardWidthLabel" class="font-mono text-slate-300">448px</span>
                   </div>
                   <input type="range" id="layoutResCardWidthInput" min="320" max="560" step="4" value="448" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
                 </div>
                 <div class="space-y-1 sm:col-span-2">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResHighlightsOffsetYInput" class="text-slate-300">Posisi Keunggulan (Saat Hasil Nota Tampil)</label>
-                    <span id="layoutResHighlightsOffsetYLabel" class="font-mono text-emerald-300">0px</span>
+                    <span id="layoutResHighlightsOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
                   <input type="range" id="layoutResHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
                 </div>
@@ -6721,9 +7090,9 @@
           </div>
 
           <!-- 6. Pengaturan Tombol Cepat Dock Admin -->
-          <div id="homeSubTab-dock" class="hidden bg-neon-dark/80 p-3.5 rounded-xl border border-cyan-500/35 space-y-3">
+          <div id="homeSubTab-dock" class="hidden bg-neon-dark/80 p-3.5 rounded-xl border border-slate-700 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-bold text-cyan-300 uppercase tracking-wider flex items-center gap-1.5">
+              <div class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-grip text-neon-blue"></i>
                 <span>6. Tombol Cepat Dock Admin</span>
               </div>
@@ -6737,11 +7106,11 @@
             <!-- Pilihan 5 Model Tampilan Dock -->
             <div class="p-3 rounded-xl bg-slate-900/65 border border-slate-800/90 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] font-bold text-cyan-200 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-palette text-cyan-400"></i>
+                <div class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-palette text-slate-300"></i>
                   <span>Model Tampilan Dock (6 Pilihan)</span>
                 </div>
-                <span id="dockStyleCurrentBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[9.5px] font-semibold text-cyan-300">Telegram Pill</span>
+                <span id="dockStyleCurrentBadge" class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-[9.5px] font-semibold text-slate-300">Telegram Pill</span>
               </div>
               <input type="hidden" id="dockStyleInput" value="telegram">
               <div id="dockStylePickerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
@@ -6755,8 +7124,8 @@
             <!-- Pengaturan Isi Menu Pop-Up Kartu Admin (Dock ke-5) -->
             <div class="pt-2.5 border-t border-slate-800/90 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] font-bold text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-id-card-clip text-emerald-400"></i>
+                <div class="text-[11px] font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-id-card-clip text-slate-300"></i>
                   <span>Isi Pop-Up Kartu Admin (Dock ke-5)</span>
                 </div>
                 <button type="button" onclick="resetAdminCardItemsSettings()" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[9.5px] font-semibold cursor-pointer transition">
@@ -6776,7 +7145,7 @@
             </button>
             <div class="flex gap-2">
               <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition cursor-pointer">Tutup</button>
-              <button type="button" onclick="saveHomeSettings()" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 cursor-pointer">
+              <button type="button" onclick="saveHomeSettings()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-700/60 text-white font-extrabold text-xs rounded-xl transition flex items-center gap-1.5 shadow-lg shadow-none cursor-pointer">
                 <i class="fa-solid fa-floppy-disk"></i>
                 <span>Simpan Pengaturan Beranda</span>
               </button>
@@ -6798,10 +7167,10 @@
             <i class="fa-solid fa-gear w-4 text-center"></i><span>Aplikasi</span>
           </button>
           <button type="button" id="sysSubTabBtn-website" onclick="switchSystemSettingsSubTab('website')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-globe text-cyan-400 w-4 text-center"></i><span>Website</span>
+            <i class="fa-solid fa-globe text-slate-300 w-4 text-center"></i><span>Website</span>
           </button>
           <button type="button" id="sysSubTabBtn-backup" onclick="switchSystemSettingsSubTab('backup')" class="prof-nav-btn w-full px-2 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-semibold text-slate-300 hover:bg-slate-800 transition flex items-center justify-start gap-1.5 cursor-pointer text-left leading-tight">
-            <i class="fa-solid fa-database text-purple-400 w-4 text-center"></i><span>Backup Data</span>
+            <i class="fa-solid fa-database text-slate-300 w-4 text-center"></i><span>Backup Data</span>
           </button>
         </aside>
         <div id="sysSubContentWrap" class="flex-1 min-w-0 space-y-3">
@@ -6811,7 +7180,7 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-sliders"></i> Identitas &amp; Perilaku Aplikasi
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold">Sistem</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">Sistem</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -6826,7 +7195,7 @@
               <div>
                 <label for="sysNotaPrefixInput" class="block text-[11px] font-medium text-slate-300 mb-1">Prefix Nomor Nota</label>
                 <div class="flex items-center gap-2">
-                  <input type="text" id="sysNotaPrefixInput" maxlength="8" placeholder="ROV-" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-cyan-300 font-orbitron font-bold text-xs uppercase focus:outline-none focus:border-neon-blue">
+                  <input type="text" id="sysNotaPrefixInput" maxlength="8" placeholder="ROV-" class="w-24 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-300 font-orbitron font-bold text-xs uppercase focus:outline-none focus:border-neon-blue">
                   <span class="text-[10.5px] text-slate-400">Label awal nomor nota</span>
                 </div>
               </div>
@@ -6856,21 +7225,21 @@
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-solid fa-bell text-emerald-400 text-[11px]"></i>
+                    <i class="fa-solid fa-bell text-slate-300 text-[11px]"></i>
                     <span>Notifikasi Toast Pop-up</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5">Tampilkan notifikasi melayang saat simpan/ubah data.</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer shrink-0">
                   <input type="checkbox" id="sysToastEnabledToggle" checked class="sr-only peer">
-                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-700/60"></div>
                 </label>
               </div>
 
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-solid fa-music text-cyan-400 text-[11px]"></i>
+                    <i class="fa-solid fa-music text-slate-300 text-[11px]"></i>
                     <span>Suara Ikon Beranda</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5">Efek nada piano saat 3 ikon keunggulan diklik.</p>
@@ -6884,49 +7253,49 @@
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-solid fa-arrow-up text-sky-400 text-[11px]"></i>
+                    <i class="fa-solid fa-arrow-up text-slate-300 text-[11px]"></i>
                     <span>Tombol Kembali ke Atas</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5">Tampilkan tombol gulir cepat ke atas di halaman daftar.</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer shrink-0">
                   <input type="checkbox" id="sysShowScrollTopToggle" checked class="sr-only peer">
-                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500"></div>
+                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-700/60"></div>
                 </label>
               </div>
 
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div>
                   <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-solid fa-cloud text-indigo-400 text-[11px]"></i>
+                    <i class="fa-solid fa-cloud text-slate-300 text-[11px]"></i>
                     <span>Indikator Koneksi Firebase</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5">Tampilkan garis status sinkronisasi cloud di bagian atas.</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer shrink-0">
                   <input type="checkbox" id="sysShowSyncIndicatorToggle" checked class="sr-only peer">
-                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-500"></div>
+                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-700/60"></div>
                 </label>
               </div>
 
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3 sm:col-span-2">
                 <div>
                   <div class="text-xs font-bold text-white flex items-center gap-1.5">
-                    <i class="fa-solid fa-bolt text-amber-400 text-[11px]"></i>
+                    <i class="fa-solid fa-bolt text-slate-300 text-[11px]"></i>
                     <span>Mode Hemat Animasi</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5">Kurangi efek transisi dan animasi agar terasa lebih ringan &amp; responsif di HP lama.</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer shrink-0">
                   <input type="checkbox" id="sysReducedMotionToggle" class="sr-only peer">
-                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+                  <div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-slate-700/60"></div>
                 </label>
               </div>
             </div>
 
             <div class="flex flex-wrap justify-end gap-2 pt-1">
               <button type="button" onclick="resetSystemSettings()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition cursor-pointer">Reset Default</button>
-              <button type="button" onclick="saveSystemSettings()" class="px-4 py-2 bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs rounded-xl transition shadow-lg shadow-cyan-500/20 flex items-center gap-1.5 cursor-pointer">
+              <button type="button" onclick="saveSystemSettings()" class="px-4 py-2 bg-neon-blue hover:bg-slate-700/60 text-neon-dark font-extrabold text-xs rounded-xl transition shadow-lg shadow-none flex items-center gap-1.5 cursor-pointer">
                 <i class="fa-solid fa-floppy-disk"></i><span>Simpan Sistem</span>
               </button>
             </div>
@@ -6934,19 +7303,19 @@
 
           <div class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
-              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-circle-info"></i> Ringkasan &amp; Pemeliharaan
               </span>
-              <span id="sysDiagFirebaseStatus" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-bold">Mode Aman Deploy</span>
+              <span id="sysDiagFirebaseStatus" class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">Mode Aman Deploy</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                 <div class="text-[10px] text-slate-400">Data Service</div>
-                <div id="sysDiagServiceCount" class="font-orbitron font-bold text-sm text-cyan-300 mt-0.5">0</div>
+                <div id="sysDiagServiceCount" class="font-orbitron font-bold text-sm text-slate-300 mt-0.5">0</div>
               </div>
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                 <div class="text-[10px] text-slate-400">Akun Teknisi</div>
-                <div id="sysDiagTechCount" class="font-orbitron font-bold text-sm text-emerald-300 mt-0.5">0</div>
+                <div id="sysDiagTechCount" class="font-orbitron font-bold text-sm text-slate-300 mt-0.5">0</div>
               </div>
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                 <div class="text-[10px] text-slate-400">Model Dock</div>
@@ -6954,18 +7323,18 @@
               </div>
               <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
                 <div class="text-[10px] text-slate-400">Login Sebagai</div>
-                <div id="sysDiagUserRole" class="text-[11px] font-bold text-amber-300 truncate mt-1">-</div>
+                <div id="sysDiagUserRole" class="text-[11px] font-bold text-slate-300 truncate mt-1">-</div>
               </div>
             </div>
             <div class="flex flex-wrap gap-2 pt-1">
               <button type="button" onclick="exportSystemConfigJson()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-file-arrow-down text-emerald-400"></i><span>Ekspor Pengaturan (JSON)</span>
+                <i class="fa-solid fa-file-arrow-down text-slate-300"></i><span>Ekspor Pengaturan (JSON)</span>
               </button>
               <button type="button" onclick="clearLocalAppCacheOnly()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-broom text-amber-400"></i><span>Bersihkan Cache Lokal</span>
+                <i class="fa-solid fa-broom text-slate-300"></i><span>Bersihkan Cache Lokal</span>
               </button>
               <button type="button" onclick="location.reload()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-rotate text-cyan-400"></i><span>Muat Ulang Halaman</span>
+                <i class="fa-solid fa-rotate text-slate-300"></i><span>Muat Ulang Halaman</span>
               </button>
             </div>
             <p class="text-[10px] text-slate-500">Ekspor pengaturan tidak menyertakan password admin. Membersihkan cache lokal tidak menghapus data di Firebase Firestore.</p>
@@ -6979,20 +7348,20 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-globe"></i> Pengaturan Alamat Website
               </span>
-              <span id="websiteCurrentBadge" class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/35 px-2 py-0.5 rounded-full truncate max-w-[160px]">rovcell.com</span>
+              <span id="websiteCurrentBadge" class="text-[10px] font-mono text-slate-300 bg-slate-700/60 border border-slate-700 px-2 py-0.5 rounded-full truncate max-w-[160px]">rovcell.com</span>
             </div>
 
             <div class="space-y-1.5">
               <label for="websiteUrlInput" class="block text-[11px] font-medium text-slate-300">Alamat Website / Domain Utama</label>
               <input type="text" id="websiteUrlInput" oninput="updateWebsitePreview()" placeholder="https://rovcell.com" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white text-xs sm:text-sm font-mono focus:outline-none focus:border-neon-blue">
               <p class="text-[10.5px] text-slate-400 leading-snug">
-                Otomatis dirapikan dengan <code class="text-cyan-300">https://</code> jika belum ditulis. Dipakai untuk link cek status pada template pesan, kartu bagikan, dan nota cetak.
+                Otomatis dirapikan dengan <code class="text-slate-300">https://</code> jika belum ditulis. Dipakai untuk link cek status pada template pesan, kartu bagikan, dan nota cetak.
               </p>
             </div>
 
-            <div class="rounded-xl bg-[#040a14] border border-cyan-500/30 p-3 space-y-1">
+            <div class="rounded-xl bg-[#040a14] border border-slate-700 p-3 space-y-1">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Preview Link Cek Status</div>
-              <div id="websitePreviewUrl" class="text-xs sm:text-sm font-mono font-bold text-cyan-300 break-all">https://rovcell.com</div>
+              <div id="websitePreviewUrl" class="text-xs sm:text-sm font-mono font-bold text-slate-300 break-all">https://rovcell.com</div>
             </div>
 
             <div class="space-y-2 pt-1 border-t border-slate-800/80">
@@ -7015,7 +7384,7 @@
               <button type="button" onclick="resetWebsiteSettings()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer">
                 Reset Default
               </button>
-              <button type="button" onclick="saveWebsiteSettings()" class="px-4 py-2 rounded-xl bg-neon-blue hover:bg-cyan-400 text-neon-dark font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-md shadow-cyan-500/20">
+              <button type="button" onclick="saveWebsiteSettings()" class="px-4 py-2 rounded-xl bg-neon-blue hover:bg-slate-700/60 text-neon-dark font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-md shadow-none">
                 <i class="fa-solid fa-floppy-disk"></i>
                 <span>Simpan Alamat Website</span>
               </button>
@@ -7030,7 +7399,7 @@
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-download"></i> 1. Export / Backup Database
               </span>
-              <span id="backupDbSummaryBadge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[10px] font-bold">
+              <span id="backupDbSummaryBadge" class="px-2 py-0.5 rounded-full bg-slate-700/60 border border-slate-700 text-slate-300 text-[10px] font-bold">
                 0 Data Service
               </span>
             </div>
@@ -7038,20 +7407,20 @@
               Unduh seluruh data service pelanggan dan pengaturan toko ke dalam file cadangan <strong class="text-slate-200">.json</strong> agar aman dan mudah dipulihkan kapan saja.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="exportDatabaseBackupFile()" class="w-full py-2.5 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer">
+              <button type="button" onclick="exportDatabaseBackupFile()" class="w-full py-2.5 px-3 bg-slate-700/60 hover:bg-slate-700/60 text-white font-extrabold rounded-xl text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-none cursor-pointer">
                 <i class="fa-solid fa-file-arrow-down text-sm"></i>
                 <span>Download File Backup (.json)</span>
               </button>
-              <button type="button" onclick="copyDatabaseBackupJson()" class="w-full py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/35 font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+              <button type="button" onclick="copyDatabaseBackupJson()" class="w-full py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold rounded-xl text-xs transition flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-copy text-sm"></i>
                 <span>Salin Teks JSON Backup</span>
               </button>
             </div>
           </div>
 
-          <div class="bg-neon-dark/80 p-3.5 rounded-xl border border-amber-500/30 space-y-3">
+          <div class="bg-neon-dark/80 p-3.5 rounded-xl border border-slate-700 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-upload"></i> 2. Import / Restore Database
               </span>
             </div>
@@ -7059,7 +7428,7 @@
             <div class="space-y-1.5">
               <span class="block text-[11px] font-semibold text-slate-300">Pilih Mode Pemulihan Data:</span>
               <div class="grid grid-cols-2 gap-2 text-[11px]">
-                <label class="flex items-start gap-2 p-2.5 rounded-xl border border-cyan-500/35 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
+                <label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-900/90 cursor-pointer hover:border-neon-blue transition">
                   <input type="radio" name="restoreImportMode" value="merge" checked class="mt-0.5 text-neon-blue focus:ring-0">
                   <div>
                     <div class="font-bold text-white">Gabung &amp; Perbarui</div>
@@ -7078,7 +7447,7 @@
 
             <div class="space-y-2">
               <label class="block text-[11px] font-semibold text-slate-300">Pilih File Backup (.json):</label>
-              <input type="file" id="restoreBackupFileInput" accept=".json,application/json" onchange="handleRestoreFileSelection(event)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-neon-blue file:text-neon-dark hover:file:bg-cyan-400 cursor-pointer">
+              <input type="file" id="restoreBackupFileInput" accept=".json,application/json" onchange="handleRestoreFileSelection(event)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-300 file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-neon-blue file:text-neon-dark hover:file:bg-slate-700/60 cursor-pointer">
             </div>
 
             <div class="space-y-1.5">
@@ -7088,7 +7457,7 @@
 
             <div class="flex justify-end gap-2 pt-1">
               <button type="button" onclick="closeAdminProfileModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer">Tutup</button>
-              <button type="button" onclick="executeDatabaseRestore()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-amber-500/20 cursor-pointer">
+              <button type="button" onclick="executeDatabaseRestore()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-700/60 text-white font-extrabold text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-none cursor-pointer">
                 <i class="fa-solid fa-rotate-left"></i>
                 <span>Proses Restore Database</span>
               </button>
@@ -8843,7 +9212,7 @@
 
       const metaTheme = document.getElementById("metaThemeColor");
       if (metaTheme) {
-        metaTheme.setAttribute("content", (document.documentElement.getAttribute("data-color-mode") === "light") ? "#e8edf3" : "#1e242c");
+        metaTheme.setAttribute("content", (document.documentElement.getAttribute("data-color-mode") === "light") ? "#e8edf3" : "#08090c");
       }
 
       /* modalSelectedThemeBadge removed in Soft Neumorphism redesign */
@@ -13331,7 +13700,7 @@
                   <button type="button" onclick="openQrisPaymentModal('${escapeHtml(item.nota)}')" class="rov-res-btn-qris w-full py-2 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#04101d] font-extrabold text-xs sm:text-[13px] flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition cursor-pointer text-center">
                     <i class="fa-solid fa-qrcode text-sm text-[#04101d]"></i>
                     <span>Bayar QRIS</span>
-                    <span class="font-orbitron font-extrabold text-xs px-2 py-0.5 rounded-md bg-[#04101d]/15 text-[#04101d] tracking-wide leading-tight">${biayaDisplay}</span>
+                    <span class="font-orbitron font-extrabold text-xs px-2.5 py-0.5 rounded-md bg-slate-900 text-white tracking-wide leading-tight tabular-nums">${biayaDisplay}</span>
                   </button>
                 ` : ""}
 
@@ -15261,8 +15630,7 @@ ${cardHtml}
       setCheck("homeShowHeaderSocialsToggle", h.showHeaderSocials !== false);
       setVal("homeHeaderTitleInput", h.headerTitle || DEFAULT_HOME_SETTINGS.headerTitle);
       setVal("homeDefaultColorModeSelect", h.defaultColorMode === "light" ? "light" : "dark");
-      setCheck("homeShowHeroBadgeToggle", h.showHeroBadge !== false);
-      setVal("homeHeroBadgeTextInput", h.heroBadgeText || "Sistem Pelacakan Servis");
+      setCheck("idxShowStoreHoursToggle", h.showStoreHours !== false);
       setVal("homeHeroTitleInput", h.heroTitle || "Lacak Status Perbaikan Smartphone Anda");
       setVal("homeHeroSubtitleInput", h.heroSubtitle || "Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time.");
       setVal("homeSearchCardTitleInput", h.searchCardTitle || "Cek Status Perbaikan");
@@ -15433,8 +15801,6 @@ ${cardHtml}
         headerWaLabel: getVal("homeHeaderWaLabelInput") || DEFAULT_HOME_SETTINGS.headerWaLabel,
         headerMapsUrl: getVal("homeHeaderMapsUrlInput") || DEFAULT_HOME_SETTINGS.headerMapsUrl,
         defaultColorMode: getVal("homeDefaultColorModeSelect", "dark") === "light" ? "light" : "dark",
-        showHeroBadge: getCheck("homeShowHeroBadgeToggle", true),
-        heroBadgeText: getVal("homeHeroBadgeTextInput") || "Sistem Pelacakan Servis",
         heroTitle: getVal("homeHeroTitleInput") || "Lacak Status Perbaikan Smartphone Anda",
         heroSubtitle: getVal("homeHeroSubtitleInput") || "Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time.",
         searchCardTitle: getVal("homeSearchCardTitleInput") || "Cek Status Perbaikan",
@@ -17811,7 +18177,7 @@ Periode: *${getActivePeriodDisplayText()}*
       document.documentElement.setAttribute("data-color-mode", m);
       document.documentElement.classList.toggle("dark", m === "dark");
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", m === "dark" ? "#1e242c" : "#e8edf3");
+      if (meta) meta.setAttribute("content", m === "dark" ? "#08090c" : "#e8edf3");
       var icon = document.getElementById("themeModeToggleIcon");
       var btn = document.getElementById("themeModeToggleBtn");
       if (icon) {
@@ -18364,7 +18730,8 @@ Periode: *${getActivePeriodDisplayText()}*
       var setCheck = function (id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
       setVal("homeDefaultColorModeSelect", "dark");
       setCheck("homeShowHeroSectionToggle", true);
-      setCheck("homeShowHeroBadgeToggle", true);
+      setCheck("idxShowStoreHoursToggle", true);
+      setCheck("homeShowStoreHoursToggle", true);
       setCheck("idxShowHighlightsToggle", true);
       setCheck("idxShowQuickActionsToggle", true);
       setCheck("homeShowForgotNotaToggle", true);
@@ -18374,7 +18741,6 @@ Periode: *${getActivePeriodDisplayText()}*
       setCheck("homeShowThemeToggleBtn", true);
       setCheck("homeShowFooterAddressToggle", true);
       setCheck("homeShowFooterSocialToggle", true);
-      setVal("homeHeroBadgeTextInput", "Sistem Pelacakan Servis");
       setVal("homeSearchCardTitleInput", "Cek Status Perbaikan");
       setVal("homeHeroTitleInput", "Lacak Status Perbaikan Smartphone Anda");
       setVal("homeHeroSubtitleInput", "Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time.");
