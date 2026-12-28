@@ -3,7 +3,7 @@
 <head>
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>
     (function () {
       try {
@@ -3431,6 +3431,598 @@
       bottom: auto !important;
     }
 
+  
+    /* =====================================================================
+       ULTIMATE SOFT NEUMORPHISM SYNC — KILL ALL REMAINING #00f3ff & NAVY
+       ===================================================================== */
+    /* Every active .bg-neon-blue / .bg-cyan-400 / .bg-cyan-500 button -> sleek slate neumorphic active */
+    .bg-neon-blue,
+    button.bg-neon-blue,
+    a.bg-neon-blue,
+    .hover\:bg-neon-blue:hover,
+    .hover\:bg-cyan-400:hover,
+    .hover\:bg-cyan-500:hover {
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -3px -3px 8px var(--neu-light) !important;
+    }
+    .bg-neon-blue *,
+    button.bg-neon-blue * {
+      color: #ffffff !important;
+    }
+    .bg-neon-blue .bg-neon-dark,
+    button.bg-neon-blue [class*="bg-"] {
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    .border-neon-blue {
+      border-color: var(--neu-accent-hover) !important;
+    }
+    .bg-neon-blue\/15,
+    .bg-neon-blue\/10,
+    .bg-neon-blue\/20 {
+      background: var(--neu-bg) !important;
+      box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light) !important;
+      border-color: var(--neu-divider) !important;
+    }
+    .text-neon-dark {
+      color: #ffffff !important;
+    }
+
+    /* Fix dark-navy inline hex panels in Service cards, Laporan hero & Profil */
+    html[data-color-mode="dark"] [class*="bg-[#0a1422"],
+    html[data-color-mode="dark"] [class*="bg-[#081629"],
+    html[data-color-mode="dark"] [class*="bg-[#06111f"],
+    html[data-color-mode="dark"] [class*="bg-[#040c18"],
+    html[data-color-mode="dark"] [class*="bg-[#060f1d"],
+    html[data-color-mode="dark"] [class*="bg-[#030a14"],
+    html[data-color-mode="dark"] [class*="bg-[#02070f"],
+    html[data-color-mode="dark"] [class*="from-[#081629"],
+    html[data-color-mode="dark"] [class*="from-[#071526"],
+    html[data-color-mode="dark"] [class*="from-emerald-950"],
+    html[data-color-mode="dark"] [class*="via-[#082224"],
+    html[data-color-mode="dark"] [class*="to-cyan-950"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: 5px 5px 12px var(--neu-dark), -5px -5px 12px var(--neu-light) !important;
+    }
+    html[data-color-mode="light"] [class*="bg-[#0a1422"],
+    html[data-color-mode="light"] [class*="bg-[#081629"],
+    html[data-color-mode="light"] [class*="bg-[#06111f"],
+    html[data-color-mode="light"] [class*="bg-[#040c18"],
+    html[data-color-mode="light"] [class*="bg-[#060f1d"],
+    html[data-color-mode="light"] [class*="bg-[#030a14"],
+    html[data-color-mode="light"] [class*="bg-[#02070f"],
+    html[data-color-mode="light"] [class*="from-[#081629"],
+    html[data-color-mode="light"] [class*="from-[#071526"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light) !important;
+    }
+
+    /* Fix Laporan hero card text & number readout background bar */
+    #adminSubTab-finance .bg-gradient-to-br,
+    #adminSubTab-finance [class*="bg-[#050e1c"],
+    #adminSubTab-finance [class*="bg-[#040b16"],
+    #adminSubTab-finance [class*="bg-[#071426"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: 7px 7px 16px var(--neu-dark), -7px -7px 16px var(--neu-light) !important;
+    }
+    #heroNetProfit,
+    #adminSubTab-finance .bg-slate-900\/50,
+    #adminSubTab-finance .bg-slate-950\/60,
+    #adminSubTab-finance .bg-black\/30 {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Soften filter badges on Service list & Laporan so active chip never looks neon */
+    #filterBadge-today,
+    #filterBadge-all,
+    #filterBadge-checking,
+    #filterBadge-unpaid,
+    #filterBadge-paid,
+    #filterBadge-cancelled,
+    #finPreset-all,
+    #finPreset-today,
+    #finPreset-7d,
+    #finPreset-month {
+      border-width: 1px !important;
+    }
+    .prof-nav-btn {
+      box-shadow: none !important;
+    }
+    .prof-nav-btn.bg-neon-blue {
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+      color: #ffffff !important;
+    }
+
+  
+    /* =====================================================================
+       SERVICE CARDS (ROV-XXXX) — PURE SOFT NEUMORPHISM SYNC
+       ===================================================================== */
+    #adminTableBody [class*="from-[#0b192e]"],
+    #adminTableBody [class*="to-[#06101f]"],
+    #adminTableBody [class*="bg-[#0b192e"],
+    #adminTableBody [class*="bg-[#06101f"],
+    [class*="from-[#0b192e]"],
+    [class*="to-[#06101f]"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+      border-left-color: var(--neu-accent-hover) !important;
+      box-shadow: 6px 6px 14px var(--neu-dark), -5px -5px 12px var(--neu-light) !important;
+    }
+
+    /* Inner bars inside service cards (device name, Ket:, biaya, status select) -> clean recessed Soft Neumorphism */
+    #adminTableBody [class*="bg-[#050c17"],
+    #adminTableBody [class*="bg-[#07111f"],
+    #adminTableBody [class*="bg-[#081426"],
+    #adminTableBody [class*="bg-[#040912"],
+    #adminTableBody [class*="bg-[#030914"],
+    #adminTableBody [class*="bg-[#060f1d"],
+    #adminTableBody [class*="bg-slate-950"],
+    #adminTableBody [class*="bg-slate-900"],
+    [class*="bg-[#050c17"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light) !important;
+    }
+
+    /* Keep action buttons raised softly inside service cards */
+    #adminTableBody button[class*="bg-slate-800"],
+    #adminTableBody button[class*="bg-slate-900"],
+    #adminTableBody a[class*="bg-slate-800"] {
+      background: var(--neu-bg) !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light) !important;
+    }
+    #adminTableBody button[class*="bg-emerald-"],
+    #adminTableBody a[class*="bg-emerald-"],
+    #adminTableBody button[class*="bg-rose-"],
+    #adminTableBody button[class*="bg-indigo-"],
+    #adminTableBody button[class*="bg-blue-"] {
+      box-shadow: 3px 3px 7px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
+    }
+
+    /* Harmonize service card nota badge border & text */
+    #adminTableBody button[class*="border-cyan-400"],
+    #adminTableBody button[class*="border-l-neon-blue"] {
+      border-color: var(--neu-accent-hover) !important;
+      color: var(--neu-text) !important;
+    }
+
+  
+    /* =====================================================================
+       SYNC #tiktokAdminCardPopup & #adminProfileModal TO SOFT NEUMORPHISM
+       ===================================================================== */
+    #tiktokAdminCardPopup {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35), 8px 8px 20px var(--neu-dark), -6px -6px 16px var(--neu-light) !important;
+      border-radius: 24px !important;
+      bottom: 72px !important;
+    }
+    html[data-color-mode="light"] #tiktokAdminCardPopup {
+      border: 1px solid rgba(255, 255, 255, 0.6) !important;
+      box-shadow: 8px 8px 22px var(--neu-dark), -6px -6px 18px var(--neu-light) !important;
+    }
+    #tiktokAdminCardPopup button {
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -3px -3px 8px var(--neu-light) !important;
+      transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+    }
+    #tiktokAdminCardPopup button:active {
+      box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light) !important;
+      transform: scale(0.98);
+    }
+
+    /* Profil & Pengaturan containers -> warm matte #1e242c Soft Neumorphism */
+    #adminProfileModal,
+    #adminProfileModal > div,
+    #adminProfileModal [class*="bg-[#040912"],
+    #adminProfileModal [class*="bg-[#060f1d"],
+    #adminProfileModal [class*="bg-[#050c17"],
+    #adminProfileModal [class*="bg-[#0a1422"],
+    #adminProfileModal [class*="bg-slate-950"],
+    #adminProfileModal [class*="bg-slate-900"],
+    #adminProfileModal [class*="bg-neon-dark"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+    }
+    #adminProfileModal #profPanel-account > div,
+    #adminProfileModal #profNavWrap,
+    #adminProfileModal #homeSubNavWrap,
+    #adminProfileModal #homeSubTab-header,
+    #adminProfileModal #homeSubTab-hours,
+    #adminProfileModal #homeSubTab-wa,
+    #adminProfileModal #homeSubTab-faq,
+    #adminProfileModal #homeSubTab-content,
+    #adminProfileModal #homeSubTab-layout,
+    #adminProfileModal #homeSubTab-dock {
+      background: var(--neu-bg) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 5px 5px 12px var(--neu-dark), -4px -4px 10px var(--neu-light) !important;
+    }
+    #adminProfileModal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #adminProfileModal select,
+    #adminProfileModal textarea {
+      background: var(--neu-bg) !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light) !important;
+    }
+
+  
+    /* Compact uniform sizing inside Tampilan Index Baru panel */
+    #newIndexSettingsCard input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    #newIndexSettingsCard select,
+    #newIndexSettingsCard textarea {
+      font-size: 12.5px !important;
+      line-height: 1.35 !important;
+      padding: 0.48rem 0.7rem !important;
+    }
+    #newIndexSettingsCard .peer:checked ~ div {
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+    }
+    /* Fix consistent spacing on all sub-tabs in #adminProfileModal */
+    #homeSubContentWrap > div {
+      transition: opacity 0.15s ease;
+    }
+
+  
+    /* =====================================================================
+       GLOBAL #adminProfileModal UNIFICATION — 100% CONSISTENT ACROSS ALL TABS
+       (Profil, Halaman Utama, Sistem & App — every sub-tab & panel)
+       ===================================================================== */
+    #adminProfileModal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    #adminProfileModal select,
+    #adminProfileModal textarea {
+      font-size: 12.5px !important;
+      line-height: 1.35 !important;
+      background: var(--neu-bg) !important;
+      color: var(--neu-text) !important;
+      border: 1px solid var(--neu-divider) !important;
+      border-radius: 0.75rem !important;
+      box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light) !important;
+    }
+
+    /* Every sidebar & section card across Profil, Halaman Utama, Sistem & App */
+    #adminProfileModal aside,
+    #adminProfileModal [id^="profPanel-"] > div:not(.flex),
+    #adminProfileModal [id^="homeSubTab-"],
+    #adminProfileModal [id^="sysSubTab-"],
+    #adminProfileModal [id^="appSubTab-"],
+    #adminProfileModal [id*="SettingsCard"],
+    #adminProfileModal [id*="PreviewBox"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 5px 5px 12px var(--neu-dark), -4px -4px 10px var(--neu-light) !important;
+      border-radius: 1rem !important;
+    }
+
+    /* Every nested dark slab inside any settings card -> recessed Soft Neumorphism */
+    #adminProfileModal [id^="profPanel-"] [class*="bg-[#"],
+    #adminProfileModal [id^="homeSubTab-"] [class*="bg-[#"],
+    #adminProfileModal [id^="sysSubTab-"] [class*="bg-[#"],
+    #adminProfileModal [id^="profPanel-"] .bg-slate-950,
+    #adminProfileModal [id^="profPanel-"] .bg-slate-900,
+    #adminProfileModal [id^="sysSubTab-"] .bg-slate-950,
+    #adminProfileModal [id^="sysSubTab-"] .bg-slate-900,
+    #adminProfileModal [id^="homeSubTab-"] .bg-slate-950,
+    #adminProfileModal [id^="homeSubTab-"] .bg-slate-900 {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+      box-shadow: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light) !important;
+    }
+
+    /* Unified toggle switches & checkboxes across EVERY tab in settings */
+    #adminProfileModal .peer:checked ~ div {
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
+    #adminProfileModal input[type="checkbox"] {
+      accent-color: #64748b !important;
+    }
+
+    /* Unified active sidebar & top nav buttons inside #adminProfileModal */
+    #adminProfileModal .prof-nav-btn.bg-neon-blue {
+      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-hover)) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+      box-shadow: 3px 3px 8px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
+    }
+    #adminProfileModal .prof-nav-btn:not(.bg-neon-blue) {
+      color: var(--neu-text-soft) !important;
+    }
+    #adminProfileModal .prof-nav-btn:not(.bg-neon-blue):hover {
+      background: rgba(148, 163, 184, 0.1) !important;
+      color: var(--neu-text) !important;
+    }
+
+    /* Unified secondary buttons (Batal, Reset Default, Kembali) */
+    #adminProfileModal button.bg-slate-800,
+    #adminProfileModal button.bg-slate-900,
+    #adminProfileModal button[onclick*="closeAdminProfileModal"],
+    #adminProfileModal button[onclick*="reset"] {
+      background: var(--neu-bg) !important;
+      color: var(--neu-text-soft) !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light) !important;
+    }
+
+  
+    @media (hover: none), (pointer: coarse), (max-width: 767px) {
+      #adminProfileModal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+      #adminProfileModal select,
+      #adminProfileModal textarea {
+        font-size: 13px !important;
+      }
+    }
+
+  
+    /* =====================================================================
+       MONOCHROME SLATE-SILVER COLOR SYNC INSIDE #adminProfileModal
+       (Matches index.html Soft Neumorphism calm cohesive aesthetic)
+       ===================================================================== */
+    #adminProfileModal i[class*="text-emerald-"],
+    #adminProfileModal i[class*="text-green-"],
+    #adminProfileModal i[class*="text-amber-"],
+    #adminProfileModal i[class*="text-yellow-"],
+    #adminProfileModal i[class*="text-blue-"],
+    #adminProfileModal i[class*="text-indigo-"],
+    #adminProfileModal i[class*="text-purple-"],
+    #adminProfileModal i[class*="text-violet-"],
+    #adminProfileModal i[class*="text-pink-"],
+    #adminProfileModal i[class*="text-cyan-"],
+    #adminProfileModal i[class*="text-sky-"],
+    #adminProfileModal i[class*="text-teal-"],
+    #adminProfileModal i[class*="text-orange-"] {
+      color: var(--neu-text-soft) !important;
+    }
+    /* Keep active tab icon crisp white */
+    #adminProfileModal .prof-nav-btn.bg-neon-blue i,
+    #adminProfileModal button.bg-neon-blue i,
+    #adminProfileModal .neu-btn-primary i {
+      color: #ffffff !important;
+    }
+    /* Keep destructive delete/remove icons clearly rose/red */
+    #adminProfileModal button[onclick*="delete"] i,
+    #adminProfileModal button[onclick*="Delete"] i,
+    #adminProfileModal button[onclick*="hapus"] i,
+    #adminProfileModal button[onclick*="Hapus"] i,
+    #adminProfileModal i.text-rose-400,
+    #adminProfileModal i.text-red-400 {
+      color: var(--err) !important;
+    }
+
+    /* Unify all colored pill badges inside settings to calm Soft Neumorphism slate */
+    #adminProfileModal span[class*="bg-emerald-"],
+    #adminProfileModal span[class*="bg-cyan-"],
+    #adminProfileModal span[class*="bg-sky-"],
+    #adminProfileModal span[class*="bg-blue-"],
+    #adminProfileModal span[class*="bg-indigo-"],
+    #adminProfileModal span[class*="bg-purple-"],
+    #adminProfileModal span[class*="bg-amber-"] {
+      background: var(--neu-bg) !important;
+      border-color: var(--neu-divider) !important;
+      color: var(--neu-text-soft) !important;
+      box-shadow: inset 2px 2px 4px var(--neu-dark), inset -2px -2px 4px var(--neu-light) !important;
+    }
+
+    /* Unify all text-color headings/accents inside settings */
+    #adminProfileModal [class*="text-emerald-300"],
+    #adminProfileModal [class*="text-emerald-400"],
+    #adminProfileModal [class*="text-cyan-300"],
+    #adminProfileModal [class*="text-cyan-400"],
+    #adminProfileModal [class*="text-sky-300"],
+    #adminProfileModal [class*="text-sky-400"],
+    #adminProfileModal [class*="text-amber-300"],
+    #adminProfileModal [class*="text-amber-400"],
+    #adminProfileModal [class*="text-purple-300"],
+    #adminProfileModal [class*="text-purple-400"],
+    #adminProfileModal [class*="text-indigo-300"],
+    #adminProfileModal [class*="text-indigo-400"],
+    #adminProfileModal [class*="text-blue-300"],
+    #adminProfileModal [class*="text-blue-400"] {
+      color: var(--neu-text-soft) !important;
+    }
+    /* Preserve readable green ONLY for live check/status indicators */
+    #adminProfileModal .fa-circle-check.status-ok,
+    #adminProfileModal .status-ok {
+      color: var(--ok) !important;
+    }
+
+  
+    /* =====================================================================
+       UNIVERSAL BACKGROUND SYNC — ALL 29 LEGACY DARK HEXES -> var(--neu-bg)
+       ===================================================================== */
+    [class*="bg-[#050c17"],
+    [class*="from-[#050c17"],
+    [class*="via-[#050c17"],
+    [class*="to-[#050c17"],
+    [class*="bg-[#0a1422"],
+    [class*="from-[#0a1422"],
+    [class*="via-[#0a1422"],
+    [class*="to-[#0a1422"],
+    [class*="bg-[#071526"],
+    [class*="from-[#071526"],
+    [class*="via-[#071526"],
+    [class*="to-[#071526"],
+    [class*="bg-[#040914"],
+    [class*="from-[#040914"],
+    [class*="via-[#040914"],
+    [class*="to-[#040914"],
+    [class*="bg-[#040a14"],
+    [class*="from-[#040a14"],
+    [class*="via-[#040a14"],
+    [class*="to-[#040a14"],
+    [class*="bg-[#050b14"],
+    [class*="from-[#050b14"],
+    [class*="via-[#050b14"],
+    [class*="to-[#050b14"],
+    [class*="bg-[#1c1a0f"],
+    [class*="from-[#1c1a0f"],
+    [class*="via-[#1c1a0f"],
+    [class*="to-[#1c1a0f"],
+    [class*="bg-[#231018"],
+    [class*="from-[#231018"],
+    [class*="via-[#231018"],
+    [class*="to-[#231018"],
+    [class*="bg-[#09211b"],
+    [class*="from-[#09211b"],
+    [class*="via-[#09211b"],
+    [class*="to-[#09211b"],
+    [class*="bg-[#22101a"],
+    [class*="from-[#22101a"],
+    [class*="via-[#22101a"],
+    [class*="to-[#22101a"],
+    [class*="bg-[#04101d"],
+    [class*="from-[#04101d"],
+    [class*="via-[#04101d"],
+    [class*="to-[#04101d"],
+    [class*="bg-[#060f1d"],
+    [class*="from-[#060f1d"],
+    [class*="via-[#060f1d"],
+    [class*="to-[#060f1d"],
+    [class*="bg-[#121622"],
+    [class*="from-[#121622"],
+    [class*="via-[#121622"],
+    [class*="to-[#121622"],
+    [class*="bg-[#050a18"],
+    [class*="from-[#050a18"],
+    [class*="via-[#050a18"],
+    [class*="to-[#050a18"],
+    [class*="bg-[#0d111a"],
+    [class*="from-[#0d111a"],
+    [class*="via-[#0d111a"],
+    [class*="to-[#0d111a"],
+    [class*="bg-[#1e2638"],
+    [class*="from-[#1e2638"],
+    [class*="via-[#1e2638"],
+    [class*="to-[#1e2638"],
+    [class*="bg-[#28324a"],
+    [class*="from-[#28324a"],
+    [class*="via-[#28324a"],
+    [class*="to-[#28324a"],
+    [class*="bg-[#0a1324"],
+    [class*="from-[#0a1324"],
+    [class*="via-[#0a1324"],
+    [class*="to-[#0a1324"],
+    [class*="bg-[#071324"],
+    [class*="from-[#071324"],
+    [class*="via-[#071324"],
+    [class*="to-[#071324"],
+    [class*="bg-[#0b192e"],
+    [class*="from-[#0b192e"],
+    [class*="via-[#0b192e"],
+    [class*="to-[#0b192e"],
+    [class*="bg-[#06101f"],
+    [class*="from-[#06101f"],
+    [class*="via-[#06101f"],
+    [class*="to-[#06101f"],
+    [class*="bg-[#061222"],
+    [class*="from-[#061222"],
+    [class*="via-[#061222"],
+    [class*="to-[#061222"],
+    [class*="bg-[#0c223b"],
+    [class*="from-[#0c223b"],
+    [class*="via-[#0c223b"],
+    [class*="to-[#0c223b"],
+    [class*="bg-[#082224"],
+    [class*="from-[#082224"],
+    [class*="via-[#082224"],
+    [class*="to-[#082224"],
+    [class*="bg-[#0c233a"],
+    [class*="from-[#0c233a"],
+    [class*="via-[#0c233a"],
+    [class*="to-[#0c233a"],
+    [class*="bg-[#0b2235"],
+    [class*="from-[#0b2235"],
+    [class*="via-[#0b2235"],
+    [class*="to-[#0b2235"],
+    [class*="bg-[#0a192f"],
+    [class*="from-[#0a192f"],
+    [class*="via-[#0a192f"],
+    [class*="to-[#0a192f"],
+    [class*="bg-[#081528"],
+    [class*="from-[#081528"],
+    [class*="via-[#081528"],
+    [class*="to-[#081528"],
+    [class*="bg-[#061120"],
+    [class*="from-[#061120"],
+    [class*="via-[#061120"],
+    [class*="to-[#061120"] {
+      background: var(--neu-bg) !important;
+      background-color: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+    }
+    /* Ensure modal dimmed overlays stay translucent */
+    .fixed.inset-0[class*="bg-black"],
+    .fixed.inset-0[class*="bg-slate-950"] {
+      background-color: rgba(15, 20, 28, 0.72) !important;
+    }
+    html[data-color-mode="light"] .fixed.inset-0[class*="bg-black"],
+    html[data-color-mode="light"] .fixed.inset-0[class*="bg-slate-950"] {
+      background-color: rgba(30, 41, 59, 0.36) !important;
+    }
+    /* Keep main body, html, header, main & footer backgrounds perfectly unified */
+    html, body, main {
+      background-color: var(--neu-bg) !important;
+      background-image: none !important;
+    }
+
+  
+    /* =====================================================================
+       ENABLE PINCH-TO-ZOOM ON ALL PAGES + SYNC 6 HOURS STYLE CARDS
+       ===================================================================== */
+    html, body {
+      touch-action: auto !important;
+      -ms-touch-action: auto !important;
+    }
+
+    /* Sync all 6 Model Tampilan Jam cards to pure Soft Neumorphism */
+    .hours-style-card,
+    #hoursStylePickerGrid button,
+    [data-hours-style-card] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light) !important;
+      border-radius: 1rem !important;
+    }
+    .hours-style-card.is-selected,
+    #hoursStylePickerGrid button.is-selected,
+    [data-hours-style-card].is-selected {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border: 1.5px solid var(--ok) !important;
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light) !important;
+    }
+    /* Remove leftover teal/green gradient inside Banner Live preview thumbnail */
+    #hoursStylePickerGrid [class*="from-emerald-"],
+    #hoursStylePickerGrid [class*="bg-emerald-"],
+    #hoursStylePickerGrid [class*="bg-cyan-"],
+    #hoursStylePickerGrid [class*="border-cyan-"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" id="metaThemeColor" content="#1e242c">
@@ -3691,7 +4283,7 @@
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5 min-w-0">
             <div class="admin-logo-badge w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 overflow-hidden">
-              <img src="./icon-192.png" alt="Logo Rovcell Smartphone" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+              <img src="https://rovcell.com/icon-192.png" alt="Logo Rovcell Smartphone" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
               <div class="hidden items-center justify-center">
                 <i class="fa-solid fa-mobile-screen-button text-lg neu-text-soft"></i>
               </div>
@@ -3879,7 +4471,7 @@
                   </div>
                   <div class="col-span-2 space-y-1">
                     <label for="inputKeterangan" class="block text-[10.5px] sm:text-xs font-semibold text-slate-300"><i class="fa-solid fa-clipboard-list text-neon-blue mr-1"></i>Keterangan</label>
-                    <textarea id="inputKeterangan" rows="3" placeholder="Kelengkapan unit, kondisi fisik, catatan tambahan..." class="w-full min-h-[88px] bg-neon-dark border border-neon-border rounded-xl px-3 py-2 text-white text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-neon-blue resize-y"></textarea>
+                    <textarea id="inputKeterangan" rows="3" class="w-full min-h-[88px] bg-neon-dark border border-neon-border rounded-xl px-3 py-2 text-white text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-neon-blue resize-y"></textarea>
                   </div>
 
                   <!-- Sandi / Pola Kunci Layar -->
@@ -5445,6 +6037,80 @@
           <div id="homeSubContentWrap" class="flex-1 min-w-0 space-y-3">
           <!-- 0. Pengaturan Header Toko -->
           <div id="homeSubTab-header" class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
+          <!-- Panel Utama: Pengaturan Tampilan Index Baru (Soft Neumorphism) -->
+          <div id="newIndexSettingsCard" class="neu-card rounded-2xl p-3.5 sm:p-4 space-y-3 mb-3">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b neu-divider">
+              <div>
+                <div class="text-xs font-display font-bold neu-text uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-sliders status-ok"></i>
+                  <span>Tampilan Index Baru</span>
+                </div>
+                <p class="text-[10.5px] neu-muted mt-0.5">Atur warna default, teks hero, kartu pencarian, dan fitur halaman utama baru.</p>
+              </div>
+              <button type="button" onclick="saveHomeSettings()" class="neu-btn-primary h-8 px-3 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
+                <i class="fa-solid fa-floppy-disk text-[10px]"></i><span>Simpan</span>
+              </button>
+            </div>
+
+            <!-- Theme Default & Feature Toggles -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold neu-text">Tema Default</div>
+                  <div class="text-[9.5px] neu-muted">Mode saat pertama dibuka</div>
+                </div>
+                <select id="homeDefaultColorModeSelect" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold cursor-pointer">
+                  <option value="dark">Gelap (Slate)</option>
+                  <option value="light">Terang (Perak)</option>
+                </select>
+              </div>
+
+              <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold neu-text">Badge Sistem</div>
+                  <div class="text-[9.5px] neu-muted">Kapsul di atas judul hero</div>
+                </div>
+                <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowHeroBadgeToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+              </label>
+
+              <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold neu-text">Riwayat Service</div>
+                  <div class="text-[9.5px] neu-muted">Tampil di hasil cek nota</div>
+                </div>
+                <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowServiceHistoryToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+              </label>
+
+              <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold neu-text">Garis Sync Firebase</div>
+                  <div class="text-[9.5px] neu-muted">Garis animasi di bawah header</div>
+                </div>
+                <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowFirebaseSyncLineToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+              </label>
+            </div>
+
+            <!-- Hero & Tracking Card Copy -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="space-y-1">
+                <label for="homeHeroBadgeTextInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Teks Badge Atas</label>
+                <input type="text" id="homeHeroBadgeTextInput" placeholder="Sistem Pelacakan Servis" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+              </div>
+              <div class="space-y-1">
+                <label for="homeSearchCardTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Kartu Cek</label>
+                <input type="text" id="homeSearchCardTitleInput" placeholder="Cek Status Perbaikan" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+              </div>
+              <div class="sm:col-span-2 space-y-1">
+                <label for="homeHeroTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Utama (Hero)</label>
+                <input type="text" id="homeHeroTitleInput" placeholder="Lacak Status Perbaikan Smartphone Anda" class="w-full rounded-xl px-3 py-2 text-xs font-bold">
+              </div>
+              <div class="sm:col-span-2 space-y-1">
+                <label for="homeHeroSubtitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Subjudul (Hero)</label>
+                <textarea id="homeHeroSubtitleInput" rows="2" placeholder="Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time." class="w-full rounded-xl px-3 py-2 text-xs leading-relaxed resize-y"></textarea>
+              </div>
+            </div>
+          </div>
+
             <div class="flex items-center justify-between border-b border-slate-800 pb-2 gap-2">
               <span class="text-xs font-bold text-neon-blue uppercase tracking-wider flex items-center gap-1.5">
                 <i class="fa-solid fa-heading"></i> Header Toko
@@ -5458,25 +6124,44 @@
               </label>
             </div>
 
-            <!-- Live Preview Header & Badge Jam Operasional -->
-            <div class="rounded-xl bg-[#040a14] border border-cyan-500/35 p-3.5 sm:p-4 text-center space-y-2.5 overflow-hidden">
-              <div class="flex items-center justify-between border-b border-slate-800/80 pb-1.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                  <i class="fa-solid fa-eye text-[10px]"></i> Preview Langsung Halaman Utama
+            <!-- Live Preview: Floating Island Capsule Header (Matches index.html) -->
+            <div class="neu-inset rounded-2xl p-3 sm:p-4 space-y-2.5 overflow-hidden">
+              <div class="flex items-center justify-between pb-1.5 border-b neu-divider">
+                <span class="text-[10px] font-bold uppercase tracking-wider neu-text-soft flex items-center gap-1.5">
+                  <i class="fa-solid fa-eye text-[10px]"></i> Preview Header Index Baru
                 </span>
-                <span class="text-[9.5px] font-mono text-slate-500">Live</span>
+                <span class="text-[9.5px] font-mono neu-muted">Live</span>
               </div>
-              <div class="space-y-1 py-1 overflow-x-auto">
-                <div id="previewHeaderTitle" class="font-orbitron font-extrabold tracking-widest text-white leading-none drop-shadow-[0_0_12px_rgba(0,243,255,0.45)] break-words" style="font-size: 44px;">ROVCELL</div>
-                <div id="previewHeaderSubtitle" class="font-extrabold text-neon-blue tracking-[0.22em] uppercase break-words" style="font-size: 15px;">Smartphone Service Center</div>
-                <div id="previewHeaderAddressWrap" class="font-medium text-slate-200 flex items-center justify-center gap-1.5 break-words" style="font-size: 14px;">
-                  <i class="fa-solid fa-location-dot text-neon-blue shrink-0"></i>
-                  <span id="previewHeaderAddress">Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
+
+              <!-- Mini Capsule Mockup -->
+              <div id="liveCapsuleHeaderPreview" class="neu-header rounded-full px-3 py-2 flex items-center justify-between gap-2 overflow-hidden">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-7 h-7 rounded-full neu-brand-emblem flex items-center justify-center shrink-0 text-white">
+                    <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
+                  </div>
+                  <div class="min-w-0 leading-none">
+                    <div id="previewHeaderTitle" class="font-display font-extrabold text-xs tracking-wide neu-text truncate" style="font-size: 13px !important;">ROVCELL</div>
+                    <div id="previewHeaderSubtitle" class="text-[8px] font-semibold uppercase tracking-wider neu-muted truncate mt-0.5" style="font-size: 8px !important;">Smartphone Service Center</div>
+                  </div>
+                </div>
+
+                <div id="previewHoursBadge" class="neu-inset hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[9.5px] font-bold shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span id="previewHoursStatus" class="uppercase status-ok" style="font-size: 9.5px !important;">BUKA</span>
+                  <span id="previewHoursTime" class="neu-muted tabular-nums font-semibold" style="font-size: 9.5px !important;">10.00-20.00</span>
+                </div>
+
+                <div class="neu-inset flex items-center gap-1 p-1 rounded-full shrink-0">
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-brands fa-whatsapp text-[10px]"></i></span>
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-sun text-[10px]"></i></span>
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-user-shield text-[10px]"></i></span>
                 </div>
               </div>
-              <div id="previewHoursBadge" class="w-full max-w-sm mx-auto flex flex-col items-center justify-center gap-1 px-4 py-2 rounded-xl bg-emerald-500/[0.06] border-y border-emerald-400/25 text-emerald-300">
-                <span id="previewHoursStatus" class="font-orbitron font-bold tracking-[0.14em] uppercase leading-tight" style="font-size: 20px;">BUKA</span>
-                <span id="previewHoursTime" class="text-[11px] font-medium tracking-widest text-slate-300/90 tabular-nums leading-tight">Senin - Minggu &bull; 10.00 - 20.00</span>
+
+              <!-- Footer Address Anchor Preview -->
+              <div id="previewHeaderAddressWrap" class="text-[10.5px] neu-muted flex items-center justify-center gap-1.5 text-center truncate" style="font-size: 10.5px !important;">
+                <i class="fa-solid fa-location-dot shrink-0"></i>
+                <span id="previewHeaderAddress" class="truncate">Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
               </div>
             </div>
 
@@ -6704,16 +7389,7 @@
           syncLine.classList.toggle("hidden", !connected);
           syncLine.classList.toggle("flex", !!connected);
         }
-        const textEl = document.getElementById("liveSyncText");
-        const dotEl = document.getElementById("liveSyncDot");
-        if (textEl) {
-          textEl.innerText = connected ? "Live Update" : "Live Update (Offline)";
-        }
-        if (dotEl) {
-          dotEl.className = connected
-            ? "relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"
-            : "relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400";
-        }
+        /* liveSyncText/Dot replaced by #firebaseSyncLineIndicator */
       };
 
       // Real-time listener untuk koleksi 'services'
@@ -8001,16 +8677,16 @@
       selectedDraftThemeId = theme.id;
 
       const root = document.documentElement;
-      root.style.setProperty("--theme-bg", theme.bg);
-      root.style.setProperty("--theme-card", theme.card);
-      root.style.setProperty("--theme-card-alt", theme.cardAlt);
+      /* Soft Neumorphism bg locked in CSS */
+      /* Soft Neumorphism card locked in CSS */
+      /* Soft Neumorphism card-alt locked in CSS */
       root.style.setProperty("--theme-card-top", theme.cardTop);
       root.style.setProperty("--theme-input-bg", theme.inputBg);
       root.style.setProperty("--theme-header-bg", theme.headerBg);
       root.style.setProperty("--theme-footer-bg", theme.footerBg);
-      root.style.setProperty("--theme-accent", theme.accent);
-      root.style.setProperty("--theme-accent-hover", theme.accentHover);
-      root.style.setProperty("--theme-accent-rgb", theme.accentRgb);
+      /* Soft Neumorphism accent locked in CSS */
+      /* Soft Neumorphism accent hover locked in CSS */
+      /* Soft Neumorphism accent rgb locked in CSS */
       root.style.setProperty("--theme-accent-contrast", theme.accentContrast);
       root.style.setProperty("--theme-border", theme.border);
       root.style.setProperty("--theme-text", theme.text);
@@ -8028,10 +8704,7 @@
         metaTheme.setAttribute("content", (document.documentElement.getAttribute("data-color-mode") === "light") ? "#e8edf3" : "#1e242c");
       }
 
-      const modalBadge = document.getElementById("modalSelectedThemeBadge");
-      if (modalBadge) {
-        modalBadge.innerText = `Aktif: ${theme.name}`;
-      }
+      /* modalSelectedThemeBadge removed in Soft Neumorphism redesign */
 
       if (persist) {
         try {
@@ -8055,11 +8728,9 @@
     }
 
     function renderWebsiteThemeGrid(currentSelectedId) {
-      const grid = document.getElementById("websiteThemeGrid");
-      if (!grid) return;
-      const targetId = currentSelectedId || activeWebsiteThemeId;
-      const searchInput = document.getElementById("themeSearchInput");
-      const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      /* Legacy neon theme grid removed in Soft Neumorphism redesign */
+      return;
+      const query = "";
 
       const filteredThemes = WEBSITE_THEMES.filter((t) => {
         const matchMode = activeThemeModeFilter === "all" || t.mode === activeThemeModeFilter;
@@ -8344,10 +9015,7 @@
     }
 
     function updateHeaderTechnicianBadge() {
-      const badge = document.getElementById("headerTechCountBadge");
-      if (badge) {
-        badge.innerText = String(techniciansList.length);
-      }
+      /* headerTechCountBadge removed in capsule header redesign */
       const label = document.getElementById("techAccountsCountLabel");
       if (label) {
         label.innerText = `${techniciansList.length} Teknisi`;
@@ -10300,7 +10968,7 @@
         return `
           <tr class="block mb-2">
             <td class="block p-0">
-              <div class="rounded-xl border border-cyan-500/30 border-l-[3px] border-l-neon-blue bg-gradient-to-b from-[#0b192e] to-[#06101f] p-2.5 space-y-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.35)]">
+              <div class="neu-card rounded-2xl border-l-[3px] p-3 space-y-2" style="border-left-color: var(--neu-accent-hover);">
                 <!-- Baris 1: Nota, PIN, Status Lunas, Riwayat Cek & Teknisi -->
                 <div class="flex items-center justify-between gap-1 flex-wrap">
                   <div class="flex items-center gap-1 flex-wrap min-w-0">
@@ -14450,6 +15118,14 @@ ${cardHtml}
       const setCheck = (id, val) => { const el = document.getElementById(id); if (el) el.checked = !!val; };
       setCheck("homeShowHeaderSocialsToggle", h.showHeaderSocials !== false);
       setVal("homeHeaderTitleInput", h.headerTitle || DEFAULT_HOME_SETTINGS.headerTitle);
+      setVal("homeDefaultColorModeSelect", h.defaultColorMode === "light" ? "light" : "dark");
+      setCheck("homeShowHeroBadgeToggle", h.showHeroBadge !== false);
+      setVal("homeHeroBadgeTextInput", h.heroBadgeText || "Sistem Pelacakan Servis");
+      setVal("homeHeroTitleInput", h.heroTitle || "Lacak Status Perbaikan Smartphone Anda");
+      setVal("homeHeroSubtitleInput", h.heroSubtitle || "Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time.");
+      setVal("homeSearchCardTitleInput", h.searchCardTitle || "Cek Status Perbaikan");
+      setCheck("homeShowServiceHistoryToggle", h.showServiceHistory !== false);
+      setCheck("homeShowFirebaseSyncLineToggle", h.showFirebaseSyncLine !== false);
       setVal("homeHeaderSubtitleInput", h.headerSubtitle || DEFAULT_HOME_SETTINGS.headerSubtitle);
       setVal("homeHeaderAddressInput", h.headerAddress || DEFAULT_HOME_SETTINGS.headerAddress);
       if (typeof populateHomeLayoutSliders === "function") populateHomeLayoutSliders(h);
@@ -14594,6 +15270,14 @@ ${cardHtml}
         headerFbUrl: getVal("homeHeaderFbUrlInput") || DEFAULT_HOME_SETTINGS.headerFbUrl,
         headerWaLabel: getVal("homeHeaderWaLabelInput") || DEFAULT_HOME_SETTINGS.headerWaLabel,
         headerMapsUrl: getVal("homeHeaderMapsUrlInput") || DEFAULT_HOME_SETTINGS.headerMapsUrl,
+        defaultColorMode: getVal("homeDefaultColorModeSelect", "dark") === "light" ? "light" : "dark",
+        showHeroBadge: getCheck("homeShowHeroBadgeToggle", true),
+        heroBadgeText: getVal("homeHeroBadgeTextInput") || "Sistem Pelacakan Servis",
+        heroTitle: getVal("homeHeroTitleInput") || "Lacak Status Perbaikan Smartphone Anda",
+        heroSubtitle: getVal("homeHeroSubtitleInput") || "Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time.",
+        searchCardTitle: getVal("homeSearchCardTitleInput") || "Cek Status Perbaikan",
+        showServiceHistory: getCheck("homeShowServiceHistoryToggle", true),
+        showFirebaseSyncLine: getCheck("homeShowFirebaseSyncLineToggle", true),
         showStoreHours: getCheck("homeShowStoreHoursToggle", true),
         hoursStyle: (typeof readHoursStyleFromForm === "function" ? readHoursStyleFromForm() : "glass-pill"),
         searchNotaLabel: getVal("homeSearchNotaLabelInput") || DEFAULT_HOME_SETTINGS.searchNotaLabel,
@@ -15421,17 +16105,7 @@ ${cardHtml}
     function startLiveClock() {
       const updateClock = () => {
         const now = new Date();
-        const clockEl = document.getElementById("liveClockDisplay");
-        if (clockEl) {
-          const timeStr = now.toLocaleTimeString("id-ID", {
-            timeZone: "Asia/Jakarta",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false
-          });
-          clockEl.innerText = `${timeStr} WIB`;
-        }
+        /* liveClockDisplay removed in capsule header redesign */
         if (typeof updateStoreHoursBadge === "function") {
           updateStoreHoursBadge(now);
         }
@@ -16034,17 +16708,26 @@ ${cardHtml}
       if (isAdminLoggedIn && currentUserRole === "technician") return;
       const target = payrollRecords.find((r) => r.id === recordId);
       if (!target) return;
-      if (!confirm(`Hapus catatan ${target.technicianName} (${formatRupiah(target.amount)})?`)) return;
-
-      payrollRecords = payrollRecords.filter((r) => r.id !== recordId);
-      savePayrollsToStorage();
-      const syncRes = await deletePayrollFromCloud(recordId);
-      updateFinancialStats();
-      notifySettingSyncResult(
-        "Catatan gajian berhasil dihapus dari lokal & Firebase.",
-        "Catatan dihapus lokal, tetapi gagal dihapus dari Firebase.",
-        syncRes
-      );
+      const executeDelete = async () => {
+        payrollRecords = payrollRecords.filter((r) => r.id !== recordId);
+        savePayrollsToStorage();
+        const syncRes = await deletePayrollFromCloud(recordId);
+        updateFinancialStats();
+        notifySettingSyncResult(
+          "Catatan gajian berhasil dihapus dari lokal & Firebase.",
+          "Catatan dihapus lokal, tetapi gagal dihapus dari Firebase.",
+          syncRes
+        );
+      };
+      if (typeof window.openRovConfirmModal === "function") {
+        window.openRovConfirmModal(
+          "Hapus Catatan Gajian",
+          `Hapus catatan ${target.technicianName} (${formatRupiah(target.amount)})?`,
+          executeDelete
+        );
+        return;
+      }
+      await executeDelete();
     }
 
     function openPayrollSlipModal(recordId) {
@@ -17429,6 +18112,68 @@ Periode: *${getActivePeriodDisplayText()}*
       inp.focus();
     }
     document.addEventListener("DOMContentLoaded", toggleAdminSearchClearBtn);
+  </script>
+
+  <script>
+    (function () {
+      function bindSyncLinePair() {
+        var a = document.getElementById("homeShowFirebaseSyncLineToggle");
+        var b = document.getElementById("sysShowSyncIndicatorToggle");
+        if (!a || !b || a._pairBound) return;
+        a._pairBound = true;
+        a.addEventListener("change", function () { b.checked = a.checked; });
+        b.addEventListener("change", function () { a.checked = b.checked; });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindSyncLinePair);
+      } else {
+        bindSyncLinePair();
+      }
+    })();
+  </script>
+
+  <!-- Popup Modal Konfirmasi (Soft Neumorphism — Pengganti confirm() bawaan) -->
+  <div id="rovConfirmModal" class="hidden fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" role="dialog" aria-modal="true" onclick="if(event.target===this) closeRovConfirmModal();">
+    <div class="neu-card rounded-[28px] w-full max-w-[330px] p-5 sm:p-6 space-y-4 text-center">
+      <div class="neu-inset w-11 h-11 rounded-full mx-auto flex items-center justify-center status-err">
+        <i class="fa-solid fa-triangle-exclamation text-base"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 id="rovConfirmTitle" class="font-display font-extrabold text-base neu-text">Konfirmasi</h3>
+        <p id="rovConfirmMsg" class="text-xs neu-muted leading-relaxed">-</p>
+      </div>
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" onclick="closeRovConfirmModal()" class="neu-btn flex-1 h-10 rounded-full text-xs font-semibold neu-text-soft cursor-pointer">Batal</button>
+        <button type="button" id="rovConfirmOkBtn" class="flex-1 h-10 rounded-full text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 transition cursor-pointer">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var _cb = null;
+      window.openRovConfirmModal = function (title, msg, onConfirm) {
+        _cb = typeof onConfirm === "function" ? onConfirm : null;
+        var m = document.getElementById("rovConfirmModal");
+        var t = document.getElementById("rovConfirmTitle");
+        var p = document.getElementById("rovConfirmMsg");
+        var ok = document.getElementById("rovConfirmOkBtn");
+        if (t) t.textContent = title || "Konfirmasi";
+        if (p) p.textContent = msg || "Lanjutkan tindakan ini?";
+        if (ok) {
+          ok.onclick = function () {
+            var fn = _cb;
+            window.closeRovConfirmModal();
+            if (fn) fn();
+          };
+        }
+        if (m) m.classList.remove("hidden");
+      };
+      window.closeRovConfirmModal = function () {
+        _cb = null;
+        var m = document.getElementById("rovConfirmModal");
+        if (m) m.classList.add("hidden");
+      };
+    })();
   </script>
 </body>
 </html>

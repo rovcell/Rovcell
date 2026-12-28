@@ -2,7 +2,7 @@
 <html lang="id" class="dark" data-color-mode="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <script>
     (function () {
       try {
@@ -269,6 +269,20 @@
     }
 
     details > summary::-webkit-details-marker { display: none; }
+  
+    /* Universal Background Sync — zero leftover dark navy slabs */
+    [class*="bg-[#061426"],
+    [class*="bg-[#040810"] {
+      background: var(--neu-bg) !important;
+      background-image: none !important;
+      border-color: var(--neu-divider) !important;
+    }
+
+  
+    html, body {
+      touch-action: auto;
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -339,16 +353,16 @@
 
         <!-- Hero Heading -->
         <div id="homeSearchHeader" class="text-center space-y-3 max-w-2xl mx-auto">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-pill-sm text-[10.5px] font-bold uppercase tracking-[0.14em] neu-muted">
+          <div id="homeHeroBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full neu-pill-sm text-[10.5px] font-bold uppercase tracking-[0.14em] neu-muted">
             <i class="fa-solid fa-satellite-dish text-[10px] status-ok"></i>
-            <span>Sistem Pelacakan Servis</span>
+            <span id="homeHeroBadgeText">Sistem Pelacakan Servis</span>
           </div>
 
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] tracking-tight neu-text leading-[1.15]">
+          <h2 id="homeHeroTitleEl" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] tracking-tight neu-text leading-[1.15]">
             Lacak Status Perbaikan Smartphone Anda
           </h2>
 
-          <p class="text-xs sm:text-sm neu-muted max-w-lg mx-auto leading-relaxed">
+          <p id="homeHeroSubtitleEl" class="text-xs sm:text-sm neu-muted max-w-lg mx-auto leading-relaxed">
             Masukkan Nomor Nota &amp; PIN untuk memantau proses perbaikan perangkat Anda secara real-time.
           </p>
         </div>
@@ -358,7 +372,7 @@
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-display font-bold text-base sm:text-lg neu-text flex items-center gap-2">
               <i class="fa-solid fa-wave-square neu-muted text-sm"></i>
-              <span>Cek Status Perbaikan</span>
+              <span id="homeSearchCardTitleEl">Cek Status Perbaikan</span>
             </h3>
             <button type="button" id="clearSearchNotaBtn" onclick="clearSearchFormInputs()" class="hidden text-xs status-err hover:underline font-semibold cursor-pointer">
               Bersihkan
@@ -372,7 +386,7 @@
               <label for="searchNotaInput" class="block text-xs font-semibold neu-text-soft pl-1">No. Nota</label>
               <div class="neu-inset rounded-xl h-12 px-3.5 flex items-center gap-1.5">
                 <i class="fa-regular fa-file-lines neu-muted text-xs shrink-0"></i>
-                <span class="font-display font-bold text-sm neu-text-soft select-none">ROV-</span>
+                <span id="searchNotaPrefixLabel" class="font-display font-bold text-sm neu-text-soft select-none">ROV-</span>
                 <input type="tel" inputmode="numeric" pattern="[0-9]*" id="searchNotaInput" oninput="handleSearchNotaInput(this)" placeholder="0001" class="neu-input w-full font-display font-bold text-base tracking-wider tabular-nums">
                 <span id="searchNotaCheckIcon" class="hidden status-ok text-sm shrink-0"><i class="fa-solid fa-circle-check"></i></span>
               </div>
@@ -481,7 +495,7 @@
   <footer class="border-t neu-divider py-5 px-4 sm:px-6 text-xs neu-muted">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
       <div class="space-y-0.5">
-        <div class="font-semibold neu-text-soft">&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</div>
+        <div class="font-semibold neu-text-soft"><span id="siteFooterText">&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</span></div>
         <div class="text-[11px]">
           <i class="fa-solid fa-location-dot mr-1"></i>
           <span id="headerBrandAddress">Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
@@ -3849,6 +3863,86 @@
       initApp();
     }
 
+  </script>
+
+  <script>
+    (function () {
+      var _origApplyHome = window.applyHomeSettings;
+      function applyNewIndexSettings(h) {
+        if (!h || typeof h !== "object") return;
+        var badge = document.getElementById("homeHeroBadge");
+        var badgeText = document.getElementById("homeHeroBadgeText");
+        var titleEl = document.getElementById("homeHeroTitleEl");
+        var subEl = document.getElementById("homeHeroSubtitleEl");
+        var cardTitleEl = document.getElementById("homeSearchCardTitleEl");
+        var syncLine = document.getElementById("firebaseSyncLineIndicator");
+
+        if (badge) badge.classList.toggle("hidden", h.showHeroBadge === false);
+        if (badgeText && h.heroBadgeText) badgeText.textContent = h.heroBadgeText;
+        if (titleEl && h.heroTitle) titleEl.textContent = h.heroTitle;
+        if (subEl && h.heroSubtitle) subEl.textContent = h.heroSubtitle;
+        if (cardTitleEl && h.searchCardTitle) cardTitleEl.textContent = h.searchCardTitle;
+        if (syncLine && h.showFirebaseSyncLine === false) {
+          syncLine.classList.add("hidden");
+        }
+        window._rovShowServiceHistory = (h.showServiceHistory !== false);
+
+        // Apply admin-configured default color mode if user hasn't manually toggled
+        try {
+          if (!localStorage.getItem("rovcell_color_mode") && (h.defaultColorMode === "light" || h.defaultColorMode === "dark")) {
+            if (typeof applyColorMode === "function") applyColorMode(h.defaultColorMode);
+          }
+        } catch (e) {}
+      }
+
+      window.applyHomeSettings = function () {
+        if (typeof _origApplyHome === "function") _origApplyHome.apply(this, arguments);
+        try {
+          var h = (typeof getHomeSettings === "function") ? getHomeSettings() : (window.appSettings && window.appSettings.home);
+          applyNewIndexSettings(h);
+        } catch (e) {}
+      };
+
+      // Respect showServiceHistory toggle on result page
+      var _origBuildHistory = window.buildCustomerServiceHistoryHtml;
+      if (typeof _origBuildHistory === "function") {
+        window.buildCustomerServiceHistoryHtml = function (currentItem) {
+          if (window._rovShowServiceHistory === false) return "";
+          return _origBuildHistory.apply(this, arguments);
+        };
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        try {
+          var h = (typeof getHomeSettings === "function") ? getHomeSettings() : (window.appSettings && window.appSettings.home);
+          applyNewIndexSettings(h);
+        } catch (e) {}
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function applySystemToIndex() {
+        var sys = (window.appSettings && window.appSettings.system) || null;
+        if (!sys || typeof sys !== "object") return;
+        if (sys.browserTitle) document.title = sys.browserTitle;
+        var ft = document.getElementById("siteFooterText");
+        if (ft && sys.footerText) ft.textContent = sys.footerText;
+        var pf = document.getElementById("searchNotaPrefixLabel");
+        if (pf && sys.notaPrefix) pf.textContent = sys.notaPrefix.toUpperCase();
+        var syncLine = document.getElementById("firebaseSyncLineIndicator");
+        if (syncLine && sys.showSyncIndicator === false) syncLine.classList.add("hidden");
+      }
+      var _prevApply = window.applyHomeSettings;
+      window.applyHomeSettings = function () {
+        if (typeof _prevApply === "function") _prevApply.apply(this, arguments);
+        try { applySystemToIndex(); } catch (e) {}
+      };
+      document.addEventListener("DOMContentLoaded", function () {
+        try { applySystemToIndex(); } catch (e) {}
+      });
+    })();
   </script>
 </body>
 </html>
