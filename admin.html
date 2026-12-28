@@ -13,7 +13,7 @@
       } catch (e) {}
     })();
   </script>
-  <meta name="theme-color" content="#08090c">
+  <meta name="theme-color" content="#111317">
   <meta name="application-name" content="Rovcell Smartphone">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1801,7 +1801,7 @@
     html.theme-light-mode .text-slate-500 {
       color: #64748b !important;
     }
-    html.theme-light-mode .text-cyan-400,
+    html.theme-light-mode .text-slate-200,
     html.theme-light-mode .text-cyan-300 {
       color: var(--theme-accent) !important;
     }
@@ -2682,8 +2682,8 @@
       --neu-text: #1e293b;
       --neu-text-soft: #475569;
       --neu-muted: #64748b;
-      --neu-accent: #334155;
-      --neu-accent-hover: #1e293b;
+      --neu-accent: #55657a;
+      --neu-accent-hover: #415063;
       --neu-track: #d4dce6;
       --neu-divider: rgba(148, 163, 184, 0.35);
       --ok: #047857;
@@ -2712,20 +2712,20 @@
     }
 
     html[data-color-mode="dark"] {
-      --neu-bg: #08090c;
-      --neu-light: #161920;
-      --neu-dark: #000000;
-      --neu-text: #f1f5f9;
-      --neu-text-soft: #cbd5e1;
-      --neu-muted: #7c8798;
-      --neu-accent: #334155;
-      --neu-accent-hover: #475569;
-      --neu-track: #040507;
-      --neu-divider: rgba(255, 255, 255, 0.08);
-      --ok: #34d399;
-      --err: #fb7185;
-      --warn: #fbbf24;
-      --info: #c084fc;
+      --neu-bg: #171a20;
+      --neu-light: #22262f;
+      --neu-dark: #0c0e12;
+      --neu-text: #eceff4;
+      --neu-text-soft: #c8d0dc;
+      --neu-muted: #8590a2;
+      --neu-accent: #5e6f87;
+      --neu-accent-hover: #7386a1;
+      --neu-track: #12151a;
+      --neu-divider: rgba(226, 232, 240, 0.08);
+      --ok: #6fbf9f;
+      --err: #e08290;
+      --warn: #dfba77;
+      --info: #a899d6;
 
       --theme-bg: var(--neu-bg);
       --theme-card: var(--neu-bg);
@@ -2920,7 +2920,7 @@
       color: var(--neu-text-soft) !important;
     }
     html[data-color-mode="light"] .text-cyan-300,
-    html[data-color-mode="light"] .text-cyan-400 {
+    html[data-color-mode="light"] .text-slate-200 {
       color: #334155 !important;
     }
     /* Keep white text inside solid colored CTA buttons even in light mode */
@@ -3532,7 +3532,7 @@
     #filterBadge-all,
     #filterBadge-checking,
     #filterBadge-unpaid,
-    #filterBadge-paid,
+    #filterBadge-process,
     #filterBadge-cancelled,
     #finPreset-all,
     #finPreset-today,
@@ -3832,7 +3832,7 @@
     #adminProfileModal [class*="text-emerald-300"],
     #adminProfileModal [class*="text-emerald-400"],
     #adminProfileModal [class*="text-cyan-300"],
-    #adminProfileModal [class*="text-cyan-400"],
+    #adminProfileModal [class*="text-slate-200"],
     #adminProfileModal [class*="text-sky-300"],
     #adminProfileModal [class*="text-sky-400"],
     #adminProfileModal [class*="text-amber-300"],
@@ -4319,7 +4319,7 @@
     #serviceForm .text-amber-400,
     #serviceForm .text-amber-300,
     #serviceForm .text-rose-400:not(button *),
-    #serviceForm .text-cyan-400,
+    #serviceForm .text-slate-200,
     #serviceForm .text-cyan-300 {
       color: var(--neu-text-soft) !important;
     }
@@ -4403,9 +4403,259 @@
     body.admin-input-fullpage #serviceForm > div > div:first-child {
       padding-top: 0.25rem !important;
     }
+
+    /* =====================================================================
+       SOFT & ELEGANT PALETTE (Velvet Obsidian #111317 + Champagne Slate)
+       ===================================================================== */
+    html[data-color-mode="dark"],
+    html[data-color-mode="dark"] body {
+      background-color: #111317 !important;
+      background-image: none !important;
+      color: #eceff4 !important;
+    }
+    html[data-color-mode="dark"] .neu-card,
+    html[data-color-mode="dark"] .neu-header {
+      background: #171a20 !important;
+      border: 1px solid rgba(226, 232, 240, 0.07) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+    html[data-color-mode="dark"] .neu-inset {
+      background: #12151a !important;
+      border: 1px solid rgba(226, 232, 240, 0.06) !important;
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.42), inset -1px -1px 4px rgba(255, 255, 255, 0.02) !important;
+    }
+    html[data-color-mode="dark"] .sync-bar-neu,
+    html[data-color-mode="dark"] #firebaseSyncLineIndicator {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 0%, #8294ad 30%, #dbe2ec 50%, #8294ad 70%, rgba(148, 163, 184, 0.14) 100%) !important;
+    }
+    html[data-color-mode="dark"] .neu-btn-primary,
+    html[data-color-mode="dark"] #adminProfileModal button.active,
+    html[data-color-mode="dark"] #adminProfileModal .prof-nav-btn.active,
+    html[data-color-mode="dark"] #adminProfileModal .peer:checked ~ div,
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-cyan-400"],
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-cyan-500"],
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-emerald-500"],
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-neon-blue"] {
+      background: linear-gradient(135deg, #56677e 0%, #6d8099 100%) !important;
+      color: #f8fafc !important;
+      border-color: rgba(226, 232, 240, 0.16) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    html[data-color-mode="dark"] .neu-btn-primary:hover {
+      background: linear-gradient(135deg, #63758f 0%, #7d91ad 100%) !important;
+    }
+    html[data-color-mode="dark"] #tiktokAdminDock {
+      background: #14171d !important;
+      border-top: 1px solid rgba(226, 232, 240, 0.08) !important;
+    }
+    html[data-color-mode="dark"] #tiktokAdminDock .tt-item.active,
+    html[data-color-mode="dark"] #tiktokAdminDock button.active {
+      color: #dce4ee !important;
+    }
+    html[data-color-mode="dark"] #serviceForm input:focus,
+    html[data-color-mode="dark"] #serviceForm textarea:focus,
+    html[data-color-mode="dark"] #serviceForm select:focus,
+    html[data-color-mode="dark"] #adminProfileModal input:focus,
+    html[data-color-mode="dark"] #adminProfileModal textarea:focus,
+    html[data-color-mode="dark"] #adminProfileModal select:focus,
+    html[data-color-mode="dark"] .neu-inset:focus-within {
+      border-color: rgba(176, 192, 214, 0.42) !important;
+      box-shadow: 0 0 0 2px rgba(130, 148, 173, 0.16) !important;
+    }
+
+    /* Smooth Scroll Reveal for Daftar Service Pelanggan (#adminTableBody) */
+    #adminTableBody > tr.rov-reveal-pending {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      will-change: opacity, transform;
+    }
+    #adminTableBody > tr.rov-reveal-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.rov-reduced-motion #adminTableBody > tr.rov-reveal-pending,
+    body.rov-reduced-motion #adminTableBody > tr.rov-reveal-in {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #adminTableBody > tr.rov-reveal-pending,
+      #adminTableBody > tr.rov-reveal-in {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Spotlight highlight when following an edited or paid/unpaid nota */
+    @keyframes rovNotaSpotlightDark {
+      0% {
+        box-shadow: 0 0 0 2px rgba(130, 148, 173, 0.95), 0 0 22px rgba(115, 134, 161, 0.45);
+        border-color: rgba(176, 192, 214, 0.78) !important;
+      }
+      55% {
+        box-shadow: 0 0 0 2px rgba(130, 148, 173, 0.65), 0 0 16px rgba(115, 134, 161, 0.25);
+        border-color: rgba(176, 192, 214, 0.45) !important;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(130, 148, 173, 0), 0 0 0 rgba(115, 134, 161, 0);
+      }
+    }
+    @keyframes rovNotaSpotlightLight {
+      0% {
+        box-shadow: 0 0 0 2px rgba(65, 80, 99, 0.85), 0 0 18px rgba(85, 101, 122, 0.35);
+        border-color: rgba(65, 80, 99, 0.7) !important;
+      }
+      55% {
+        box-shadow: 0 0 0 2px rgba(65, 80, 99, 0.45), 0 0 12px rgba(85, 101, 122, 0.18);
+        border-color: rgba(65, 80, 99, 0.4) !important;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(65, 80, 99, 0), 0 0 0 rgba(85, 101, 122, 0);
+      }
+    }
+    html[data-color-mode="dark"] .rov-nota-spotlight {
+      animation: rovNotaSpotlightDark 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+    html[data-color-mode="light"] .rov-nota-spotlight {
+      animation: rovNotaSpotlightLight 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rov-nota-spotlight {
+        animation: none !important;
+        outline: 2px solid var(--neu-accent-hover) !important;
+      }
+    }
+
+    /* Soft & Elegant Zebra Striping for Daftar Service Pelanggan (Table Rows + Mobile Cards) */
+    html[data-color-mode="dark"] #adminTableBody > tr:nth-child(odd) > td > div.rounded-xl,
+    html[data-color-mode="dark"] #adminTableBody > tr:nth-child(odd) > td > div.rounded-2xl,
+    html[data-color-mode="dark"] #adminTableBody > tr:nth-child(odd) {
+      background: #171a20 !important;
+      border-color: rgba(226, 232, 240, 0.08) !important;
+    }
+    html[data-color-mode="dark"] #adminTableBody > tr:nth-child(even) > td > div.rounded-xl,
+    html[data-color-mode="dark"] #adminTableBody > tr:nth-child(even) > td > div.rounded-2xl,
+    html[data-color-mode="dark"] #adminTableBody > tr:nth-child(even) {
+      background: #20252f !important;
+      border-color: rgba(176, 192, 214, 0.16) !important;
+    }
+    html[data-color-mode="light"] #adminTableBody > tr:nth-child(odd) > td > div.rounded-xl,
+    html[data-color-mode="light"] #adminTableBody > tr:nth-child(odd) > td > div.rounded-2xl,
+    html[data-color-mode="light"] #adminTableBody > tr:nth-child(odd) {
+      background: #f6f8fb !important;
+      border-color: rgba(100, 116, 139, 0.18) !important;
+    }
+    html[data-color-mode="light"] #adminTableBody > tr:nth-child(even) > td > div.rounded-xl,
+    html[data-color-mode="light"] #adminTableBody > tr:nth-child(even) > td > div.rounded-2xl,
+    html[data-color-mode="light"] #adminTableBody > tr:nth-child(even) {
+      background: #e7ecf3 !important;
+      border-color: rgba(71, 85, 105, 0.24) !important;
+    }
+
+    /* UNIFIED 6 STORE HOURS STYLES — identical in index.html & admin.html */
+    #storeHoursStatusBadge[data-hours-style="glass-pill"],
+    #mobileStoreHoursBadge[data-hours-style="glass-pill"],
+    #previewHoursBadge[data-hours-style="glass-pill"] {
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(226, 232, 240, 0.14) !important;
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.35), inset -1px -1px 4px rgba(255, 255, 255, 0.04) !important;
+      padding: 0.35rem 0.9rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="neon-card"],
+    #mobileStoreHoursBadge[data-hours-style="neon-card"],
+    #previewHoursBadge[data-hours-style="neon-card"] {
+      border-radius: 0.7rem !important;
+      background: rgba(130, 148, 173, 0.10) !important;
+      border: 1.5px solid currentColor !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32) !important;
+      padding: 0.35rem 0.9rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="minimal-line"],
+    #mobileStoreHoursBadge[data-hours-style="minimal-line"],
+    #previewHoursBadge[data-hours-style="minimal-line"] {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-bottom: 2px solid currentColor !important;
+      border-radius: 0 !important;
+      padding: 0.25rem 0.55rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="status-banner"],
+    #mobileStoreHoursBadge[data-hours-style="status-banner"],
+    #previewHoursBadge[data-hours-style="status-banner"] {
+      border-radius: 0.65rem !important;
+      background: linear-gradient(90deg, rgba(111, 191, 159, 0.14) 0%, rgba(23, 26, 32, 0.65) 100%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.10) !important;
+      border-left: 4px solid currentColor !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+      padding: 0.35rem 0.9rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="digital-led"],
+    #mobileStoreHoursBadge[data-hours-style="digital-led"],
+    #previewHoursBadge[data-hours-style="digital-led"] {
+      border-radius: 0.45rem !important;
+      background: #0d0f14 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      letter-spacing: 0.1em !important;
+      border: 1px solid rgba(226, 232, 240, 0.18) !important;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7) !important;
+      padding: 0.35rem 0.85rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="split-badge"],
+    #mobileStoreHoursBadge[data-hours-style="split-badge"],
+    #previewHoursBadge[data-hours-style="split-badge"] {
+      border-radius: 9999px !important;
+      background: #1a1e26 !important;
+      border: 1px solid rgba(176, 192, 214, 0.28) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+      padding: 0.32rem 0.95rem !important;
+      gap: 0.65rem !important;
+    }
+    html[data-color-mode="light"] #storeHoursStatusBadge[data-hours-style="digital-led"],
+    html[data-color-mode="light"] #mobileStoreHoursBadge[data-hours-style="digital-led"],
+    html[data-color-mode="light"] #previewHoursBadge[data-hours-style="digital-led"] {
+      background: #e2e8f0 !important;
+      border-color: rgba(71, 85, 105, 0.28) !important;
+    }
+    html[data-color-mode="light"] #storeHoursStatusBadge[data-hours-style="split-badge"],
+    html[data-color-mode="light"] #mobileStoreHoursBadge[data-hours-style="split-badge"],
+    html[data-color-mode="light"] #previewHoursBadge[data-hours-style="split-badge"] {
+      background: #eef2f7 !important;
+      border-color: rgba(71, 85, 105, 0.28) !important;
+    }
+
+    /* Transparent Scroll-to-Top button (both dark & light mode) */
+    #scrollToTopServiceBtn {
+      background: transparent !important;
+      background-image: none !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(226, 232, 240, 0.28) !important;
+      box-shadow: none !important;
+      color: var(--neu-text) !important;
+    }
+    html[data-color-mode="light"] #scrollToTopServiceBtn {
+      border-color: rgba(30, 41, 59, 0.28) !important;
+      color: #1e293b !important;
+    }
+    #scrollToTopServiceBtn:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* Instant tap response on all buttons across admin.html (zero 300ms delay) */
+    button, a, [role="button"], input[type="checkbox"], input[type="radio"], select, label {
+      touch-action: manipulation;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
   </style>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" id="metaThemeColor" content="#08090c">
+  <meta name="theme-color" id="metaThemeColor" content="#111317">
 
   <!-- Structured Data Organization Logo untuk Google Search -->
   <script type="application/ld+json">
@@ -4437,6 +4687,23 @@
           .catch(() => {});
       });
     }
+  </script>
+
+  <script>
+    window.fastCloudWrite = function (writePromise, label, timeoutMs) {
+      var ms = Number(timeoutMs) || 1500;
+      if (!writePromise || typeof writePromise.then !== "function") return Promise.resolve({ ok: true });
+      var timer = new Promise(function (resolve) { setTimeout(function () { resolve("timeout"); }, ms); });
+      return Promise.race([writePromise, timer]).then(function (outcome) {
+        if (outcome === "timeout") {
+          writePromise.catch(function (err) {
+            console.warn("Background sync gagal (" + (label || "data") + "):", err);
+          });
+          return { ok: true, pending: true };
+        }
+        return { ok: true };
+      });
+    };
   </script>
 </head>
 
@@ -4596,7 +4863,7 @@
                     </div>
                     <div class="leading-tight min-w-0 w-full">
                       <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white leading-tight truncate">Teknisi Profesional</div>
-                      <div class="text-[8.5px] sm:text-[9.5px] text-cyan-200/85 mt-0.5 leading-tight truncate">Berpengalaman</div>
+                      <div class="text-[8.5px] sm:text-[9.5px] text-slate-100/85 mt-0.5 leading-tight truncate">Berpengalaman</div>
                     </div>
                   </div>
                 </td>
@@ -4609,7 +4876,7 @@
                     </div>
                     <div class="leading-tight min-w-0 w-full">
                       <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white leading-tight truncate">Proses Cepat</div>
-                      <div class="text-[8.5px] sm:text-[9.5px] text-cyan-200/85 mt-0.5 leading-tight truncate">&amp; Aman</div>
+                      <div class="text-[8.5px] sm:text-[9.5px] text-slate-100/85 mt-0.5 leading-tight truncate">&amp; Aman</div>
                     </div>
                   </div>
                 </td>
@@ -4622,7 +4889,7 @@
                     </div>
                     <div class="leading-tight min-w-0 w-full">
                       <div class="text-[9.5px] sm:text-[10.5px] font-bold text-white leading-tight truncate">Solusi</div>
-                      <div class="text-[8.5px] sm:text-[9.5px] text-cyan-200/85 mt-0.5 leading-tight truncate">Smartphone Anda</div>
+                      <div class="text-[8.5px] sm:text-[9.5px] text-slate-100/85 mt-0.5 leading-tight truncate">Smartphone Anda</div>
                     </div>
                   </div>
                 </td>
@@ -4780,7 +5047,7 @@
             <i id="adminQuickHoursIcon" class="fa-regular fa-clock text-[11px]"></i>
             <span id="adminQuickHoursLabel">BUKA</span>
           </button>
-          <button type="button" id="adminHeaderSettingsBtn" onclick="openAdminProfileModal('profile', 'account')" class="h-9 px-3 bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-cyan-200 text-xs font-semibold rounded-xl border border-slate-700/85 hover:border-cyan-400/50 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+          <button type="button" id="adminHeaderSettingsBtn" onclick="openAdminProfileModal('profile', 'account')" class="h-9 px-3 bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-slate-100 text-xs font-semibold rounded-xl border border-slate-700/85 hover:border-cyan-400/50 transition inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
             <i class="fa-solid fa-sliders text-neon-blue text-[11px]"></i>
             <span>Pengaturan</span>
           </button>
@@ -4851,7 +5118,7 @@
                   </div>
                   <div class="col-span-2 space-y-1">
                     <label for="inputKeterangan" class="block text-[10.5px] sm:text-xs font-semibold text-slate-300"><i class="fa-solid fa-clipboard-list text-neon-blue mr-1"></i>Keterangan</label>
-                    <textarea id="inputKeterangan" rows="3" class="w-full min-h-[88px] bg-neon-dark border border-neon-border rounded-xl px-3 py-2 text-white text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-neon-blue resize-y"></textarea>
+                    <textarea id="inputKeterangan" rows="2" class="w-full bg-neon-dark border border-neon-border rounded-xl px-3 py-2 text-white text-xs sm:text-sm leading-snug focus:outline-none focus:border-neon-blue resize-none" style="height: 56px !important; min-height: 56px !important;"></textarea>
                   </div>
 
                   <!-- Sandi / Pola Kunci Layar -->
@@ -4911,7 +5178,7 @@
                   </div>
                   <div class="col-span-2 space-y-0.5">
                     <div class="flex items-center justify-between gap-2">
-                      <label for="inputTeknisi" class="block text-[10.5px] sm:text-xs font-semibold text-slate-300"><i class="fa-solid fa-user-gear text-cyan-400 mr-1"></i>Teknisi Penanggung Jawab</label>
+                      <label for="inputTeknisi" class="block text-[10.5px] sm:text-xs font-semibold text-slate-300"><i class="fa-solid fa-user-gear text-slate-200 mr-1"></i>Teknisi Penanggung Jawab</label>
                       <button type="button" id="inputTeknisiManageBtn" onclick="openAdminProfileModal('profile', 'technicians')" class="text-[10px] text-neon-blue hover:underline font-semibold cursor-pointer">
                         <i class="fa-solid fa-user-plus mr-0.5"></i>Kelola Teknisi
                       </button>
@@ -4935,7 +5202,7 @@
                       <input type="text" inputmode="numeric" id="inputModal" oninput="handleCurrencyInput(this)" onfocus="if(!this.readOnly && this.value==='-') this.value='';" onblur="if(!this.readOnly && !this.value.trim()) { this.value='-'; updateLiveProfitCalculation(); }" value="-" readonly class="w-full bg-neon-dark border border-neon-border rounded-lg px-2.5 py-1.5 text-slate-400 text-xs sm:text-sm font-semibold focus:outline-none focus:border-neon-blue opacity-60 cursor-not-allowed">
                     </div>
                     <div class="space-y-0.5">
-                      <label class="block text-[10.5px] sm:text-xs font-semibold text-slate-300 truncate"><i class="fa-solid fa-tag text-cyan-400 mr-1"></i>Biaya Jual (Rp)</label>
+                      <label class="block text-[10.5px] sm:text-xs font-semibold text-slate-300 truncate"><i class="fa-solid fa-tag text-slate-200 mr-1"></i>Biaya Jual (Rp)</label>
                       <input type="text" inputmode="numeric" id="inputBiaya" oninput="handleCurrencyInput(this)" onfocus="if(!this.readOnly && this.value==='-') this.value='';" onblur="if(!this.readOnly && !this.value.trim()) { this.value='-'; updateLiveProfitCalculation(); }" value="-" readonly class="w-full bg-neon-dark border border-neon-border rounded-lg px-2.5 py-1.5 text-slate-400 text-xs sm:text-sm font-semibold focus:outline-none focus:border-neon-blue opacity-60 cursor-not-allowed">
                     </div>
                   </div>
@@ -4952,7 +5219,7 @@
                       </div>
                       <div class="flex items-center justify-between bg-slate-900/70 px-2 py-1 rounded">
                         <span class="text-slate-400 js-shop-short-label">S60%</span>
-                        <strong id="liveShopShare" class="font-orbitron text-cyan-400">-</strong>
+                        <strong id="liveShopShare" class="font-orbitron text-slate-200">-</strong>
                       </div>
                     </div>
                   </div>
@@ -5146,12 +5413,12 @@
                 <span id="badgeFilterCount-unpaid" class="px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] bg-rose-500/20 font-orbitron shrink-0">0</span>
               </button>
 
-              <button type="button" id="filterBadge-paid" onclick="setAdminListFilter('paid')" class="w-full px-2 sm:px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border transition-all duration-150 flex items-center justify-between gap-1 cursor-pointer bg-[#09211b] text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/20">
+              <button type="button" id="filterBadge-process" onclick="setAdminListFilter('process')" class="w-full px-2 sm:px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border transition-all duration-150 flex items-center justify-between gap-1 cursor-pointer bg-[#0d1c29] text-sky-300 border-sky-500/40 hover:bg-sky-500/20">
                 <span class="inline-flex items-center gap-1 min-w-0">
-                  <i class="fa-solid fa-circle-check text-[9px] shrink-0"></i>
-                  <span class="truncate">Lunas</span>
+                  <i class="fa-solid fa-screwdriver-wrench text-[9px] shrink-0"></i>
+                  <span class="truncate">Proses</span>
                 </span>
-                <span id="badgeFilterCount-paid" class="px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] bg-emerald-500/20 font-orbitron shrink-0">0</span>
+                <span id="badgeFilterCount-process" class="px-1.5 py-0.5 rounded-md text-[9px] sm:text-[10px] bg-sky-500/20 font-orbitron shrink-0">0</span>
               </button>
 
               <button type="button" id="filterBadge-cancelled" onclick="setAdminListFilter('cancelled')" class="w-full px-2 sm:px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border transition-all duration-150 flex items-center justify-between gap-1 cursor-pointer bg-[#22101a] text-rose-300 border-rose-500/40 hover:bg-rose-500/20">
@@ -6213,7 +6480,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label for="printerFontFamily" class="block text-[11px] font-medium text-slate-300 mb-1">Jenis Font Cetak</label>
-                <select id="printerFontFamily" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <select id="printerFontFamily" onchange="updatePrinterSettingsPreviewHint()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <option value="Arial, Helvetica, sans-serif">Sans-Serif (Arial / Tajam)</option>
                   <option value="'Courier New', Courier, monospace">Monospace (Struk Kasir)</option>
                   <option value="Tahoma, Geneva, sans-serif">Tahoma (Padat &amp; Jelas)</option>
@@ -6230,7 +6497,7 @@
               </div>
               <div>
                 <label for="printerCopiesCount" class="block text-[11px] font-medium text-slate-300 mb-1">Jumlah Rangkap Cetak</label>
-                <select id="printerCopiesCount" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <select id="printerCopiesCount" onchange="updatePrinterSettingsPreviewHint()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <option value="1">1 Rangkap (Asli)</option>
                   <option value="2">2 Rangkap (Pelanggan &amp; Arsip)</option>
                 </select>
@@ -6240,14 +6507,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="printerContrastMode" class="block text-[11px] font-medium text-slate-300 mb-1">Ketebalan Tinta / Thermal</label>
-                <select id="printerContrastMode" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <select id="printerContrastMode" onchange="updatePrinterSettingsPreviewHint()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <option value="normal">Normal (Standar Printer)</option>
                   <option value="bold">Pekat / High Contrast (Thermal)</option>
                 </select>
               </div>
               <div>
                 <label for="printerLineSpacing" class="block text-[11px] font-medium text-slate-300 mb-1">Kerapatan Jarak Baris</label>
-                <select id="printerLineSpacing" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
+                <select id="printerLineSpacing" onchange="updatePrinterSettingsPreviewHint()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none focus:border-neon-blue">
                   <option value="compact">Padat (Hemat Panjang Kertas)</option>
                   <option value="normal">Normal (Seimbang)</option>
                   <option value="relaxed">Lega (Penuh 1 Halaman)</option>
@@ -6257,15 +6524,15 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               <label class="flex items-center space-x-2 bg-slate-900/90 border border-slate-800 px-3 py-2 rounded-xl text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="printerShowBorderBox" class="rounded text-neon-blue bg-neon-dark border-neon-border">
+                <input type="checkbox" id="printerShowBorderBox" onchange="updatePrinterSettingsPreviewHint()" class="rounded text-neon-blue bg-neon-dark border-neon-border">
                 <span>Garis Kotak Pembatas</span>
               </label>
               <label class="flex items-center space-x-2 bg-slate-900/90 border border-slate-800 px-3 py-2 rounded-xl text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="printerShowCutLine" class="rounded text-neon-blue bg-neon-dark border-neon-border">
+                <input type="checkbox" id="printerShowCutLine" onchange="updatePrinterSettingsPreviewHint()" class="rounded text-neon-blue bg-neon-dark border-neon-border">
                 <span>Garis Potong Gunting</span>
               </label>
               <label class="flex items-center space-x-2 bg-slate-900/90 border border-slate-800 px-3 py-2 rounded-xl text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="printerAutoPrintDialog" class="rounded text-neon-blue bg-neon-dark border-neon-border">
+                <input type="checkbox" id="printerAutoPrintDialog" onchange="updatePrinterSettingsPreviewHint()" class="rounded text-neon-blue bg-neon-dark border-neon-border">
                 <span>Langsung Buka Dialog Print</span>
               </label>
               <label class="flex items-center space-x-2 bg-slate-900/90 border border-slate-700 px-3 py-2 rounded-xl text-xs text-slate-300 font-semibold cursor-pointer">
@@ -6654,7 +6921,6 @@
                     <div id="previewHeaderSubtitle" class="font-semibold uppercase tracking-wider neu-muted truncate mt-0.5" style="font-size: 7.5px !important;">Smartphone Service Center</div>
                   </div>
                   <div class="neu-inset flex items-center gap-0.5 p-1 rounded-full shrink-0">
-                    <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-brands fa-whatsapp text-[10px]"></i></span>
                     <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-sun text-[10px]"></i></span>
                     <span class="w-6 h-6 rounded-full flex items-center justify-center neu-text-soft"><i class="fa-solid fa-user-shield text-[10px]"></i></span>
                   </div>
@@ -7644,7 +7910,7 @@
           <div class="bg-neon-dark/80 border border-slate-800 rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
             <span>Bersih: <strong id="quickNetProfitPreview" class="text-emerald-400">-</strong></span>
             <span><span class="js-tech-short-label">T40%</span>: <strong id="quickTechSharePreview" class="text-amber-400">-</strong></span>
-            <span><span class="js-shop-short-label">S60%</span>: <strong id="quickShopSharePreview" class="text-cyan-400">-</strong></span>
+            <span><span class="js-shop-short-label">S60%</span>: <strong id="quickShopSharePreview" class="text-slate-200">-</strong></span>
           </div>
         </div>
       </div>
@@ -7732,7 +7998,7 @@
   <div id="notaPreviewModal" onclick="if(event.target === this) closeNotaPreviewModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-md my-auto space-y-2.5">
       <div class="flex items-center justify-between gap-2 px-1">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071526]/95 border border-cyan-500/45 text-cyan-100 text-xs font-bold shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#071526]/95 border border-slate-500 text-cyan-100 text-xs font-bold shadow-sm">
           <i class="fa-solid fa-eye text-neon-blue text-[11px]"></i>
           <span>Preview Cek Nota</span>
         </div>
@@ -9378,13 +9644,19 @@
       try {
         localStorage.setItem("rovcell_app_settings", JSON.stringify(appSettings));
       } catch (e) {}
-      if (typeof updateProfitShareLabels === "function") updateProfitShareLabels();
-      if (typeof updateFinancialStats === "function") updateFinancialStats();
-      if (typeof renderAdminTable === "function") renderAdminTable();
+      // Defer heavy list/finance re-renders so the Save button responds instantly
+      setTimeout(() => {
+        try {
+          if (typeof updateProfitShareLabels === "function") updateProfitShareLabels();
+          if (typeof updateFinancialStats === "function") updateFinancialStats();
+          if (typeof renderAdminTable === "function") renderAdminTable();
+        } catch (e) {}
+      }, 0);
+      // Kick off Firestore sync in the background with a short timeout so UI never freezes
       return syncSettingsToCloud();
     }
 
-    // Sinkronisasi Pengaturan Toko ke Firestore
+    // Sinkronisasi Pengaturan Toko ke Firestore (cepat & tidak pernah hang)
     async function syncSettingsToCloud() {
       if (!window.db || !window.doc || !window.setDoc) {
         console.warn("Firebase belum siap, pengaturan hanya tersimpan lokal.");
@@ -9401,11 +9673,18 @@
           websiteTheme: activeWebsiteThemeId,
           updatedAt: Date.now()
         };
-        await window.setDoc(
+        const writePromise = window.setDoc(
           window.doc(window.db, "settings", "appConfig"),
           payload,
           { merge: true }
         );
+        const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve("timeout"), 1800));
+        const outcome = await Promise.race([writePromise, timeoutPromise]);
+        if (outcome === "timeout") {
+          // Keep syncing silently in background without blocking the user
+          writePromise.catch((err) => console.warn("Background sync pengaturan gagal:", err));
+          return { ok: true, pending: true };
+        }
         return { ok: true };
       } catch (e) {
         console.warn("Gagal sinkron pengaturan ke cloud:", e);
@@ -9426,11 +9705,11 @@
         return { ok: false, reason: "firebase-not-ready" };
       }
       try {
-        await window.setDoc(
+        await window.fastCloudWrite(window.setDoc(
           window.doc(window.db, "settings", "adminCredentials"),
           { username: currentAdminUsername, password: currentAdminPassword, updatedAt: Date.now() },
           { merge: true }
-        );
+        ), "sync");
         return { ok: true };
       } catch (e) {
         console.warn("Gagal sinkron kredensial admin ke cloud:", e);
@@ -9579,11 +9858,11 @@
     async function syncTechnicianToCloud(techItem) {
       if (!window.db || !window.doc || !window.setDoc || !techItem || !techItem.id) return;
       try {
-        await window.setDoc(
+        await window.fastCloudWrite(window.setDoc(
           window.doc(window.db, "technicians", techItem.id),
           { ...techItem, updatedAt: Date.now() },
           { merge: true }
-        );
+        ), "sync");
       } catch (e) {
         console.warn("Gagal sinkron teknisi ke cloud:", e);
       }
@@ -9592,7 +9871,7 @@
     async function deleteTechnicianFromCloud(techId) {
       if (!window.db || !window.doc || !window.deleteDoc || !techId) return;
       try {
-        await window.deleteDoc(window.doc(window.db, "technicians", techId));
+        await window.fastCloudWrite(window.deleteDoc(window.doc(window.db, "technicians", techId)), "hapus teknisi");
       } catch (e) {
         console.warn("Gagal hapus teknisi di cloud:", e);
       }
@@ -9603,11 +9882,11 @@
       techniciansList = ensureRomyTechnicianPresent(techniciansList);
       for (const tech of techniciansList) {
         try {
-          await window.setDoc(
+          await window.fastCloudWrite(window.setDoc(
             window.doc(window.db, "technicians", tech.id),
             { ...tech, updatedAt: Date.now() },
             { merge: true }
-          );
+          ), "sync");
         } catch (e) {}
       }
     };
@@ -9981,7 +10260,7 @@
         labelEl.innerText = lbl;
         if (adminBtnEl) { adminBtnEl.title = lbl; adminBtnEl.setAttribute("aria-label", lbl); }
       } else {
-        iconEl.className = "fa-solid fa-user-shield text-sm text-cyan-400";
+        iconEl.className = "fa-solid fa-user-shield text-sm text-slate-200";
         labelEl.innerText = "Admin Dashboard";
         if (adminBtnEl) { adminBtnEl.title = "Admin Dashboard"; adminBtnEl.setAttribute("aria-label", "Admin Dashboard"); }
       }
@@ -10012,11 +10291,11 @@
     async function syncSingleServiceToCloud(item) {
       if (!window.db || !window.doc || !window.setDoc || !item || !item.nota) return;
       try {
-        await window.setDoc(
+        await window.fastCloudWrite(window.setDoc(
           window.doc(window.db, "services", item.nota),
           { ...item, updatedAt: Date.now() },
           { merge: true }
-        );
+        ), "sync");
       } catch (e) {
         console.warn("Gagal sinkron nota ke cloud:", e);
       }
@@ -10025,7 +10304,7 @@
     async function deleteServiceFromCloud(nota) {
       if (!window.db || !window.doc || !window.deleteDoc || !nota) return;
       try {
-        await window.deleteDoc(window.doc(window.db, "services", nota));
+        await window.fastCloudWrite(window.deleteDoc(window.doc(window.db, "services", nota)), "hapus service");
       } catch (e) {
         console.warn("Gagal hapus nota di cloud:", e);
       }
@@ -10035,11 +10314,11 @@
       if (!window.db || !window.doc || !window.setDoc) return;
       for (const item of serviceList) {
         try {
-          await window.setDoc(
+          await window.fastCloudWrite(window.setDoc(
             window.doc(window.db, "services", item.nota),
             { ...item, updatedAt: Date.now() },
             { merge: true }
-          );
+          ), "sync");
         } catch (e) {}
       }
     };
@@ -10077,13 +10356,13 @@
       const safeNota = String(nota || "").replace(/'/g, "\\'");
       if (active) {
         return `
-          <button type="button" id="customerNotifToggleBtn" onclick="toggleCustomerStatusNotification('${safeNota}')" title="Matikan notifikasi perubahan status untuk nota ini" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[11px] font-semibold transition cursor-pointer shadow-sm">
+          <button type="button" id="customerNotifToggleBtn" onclick="toggleCustomerStatusNotification('${safeNota}')" title="Matikan notifikasi perubahan status untuk nota ini" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-slate-100 text-[11px] font-semibold transition cursor-pointer shadow-sm">
             <i class="fa-solid fa-bell text-cyan-300 text-[10px]"></i>
             <span>Notif Aktif</span>
           </button>`;
       }
       return `
-        <button type="button" id="customerNotifToggleBtn" onclick="toggleCustomerStatusNotification('${safeNota}')" title="Aktifkan notifikasi saat status service berubah" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-cyan-950/70 border border-slate-600/60 hover:border-cyan-400/50 text-slate-200 hover:text-cyan-200 text-[11px] font-semibold transition cursor-pointer shadow-sm">
+        <button type="button" id="customerNotifToggleBtn" onclick="toggleCustomerStatusNotification('${safeNota}')" title="Aktifkan notifikasi saat status service berubah" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/85 hover:bg-cyan-950/70 border border-slate-600/60 hover:border-cyan-400/50 text-slate-200 hover:text-slate-100 text-[11px] font-semibold transition cursor-pointer shadow-sm">
           <i class="fa-regular fa-bell text-cyan-300 text-[10px]"></i>
           <span>Notif Status</span>
         </button>`;
@@ -10631,7 +10910,7 @@
           homeBtn.className = "flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_22px_rgba(0,243,255,0.45)] cursor-pointer";
           adminBtn.className = "shrink-0 py-2.5 px-3.5 text-xs font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-cyan-300 hover:text-white cursor-pointer";
         } else {
-          homeBtn.className = "flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 cursor-pointer";
+          homeBtn.className = "flex-1 py-2.5 px-4 text-xs sm:text-sm font-orbitron font-semibold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center gap-2 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-slate-100 cursor-pointer";
           adminBtn.className = "shrink-0 py-2.5 px-3.5 text-xs font-orbitron font-extrabold tracking-wide rounded-xl transition-all duration-200 flex items-center justify-center bg-gradient-to-r from-cyan-400 via-neon-blue to-sky-400 text-neon-dark shadow-[0_0_18px_rgba(0,243,255,0.35)] cursor-pointer";
         }
       }
@@ -10946,6 +11225,7 @@
       renderAdminTable();
       updateFinancialStats();
       switchAdminSubTab("list");
+      focusServiceNota(nota);
     }
 
     function editService(nota) {
@@ -11079,6 +11359,7 @@
       renderAdminTable();
       updateFinancialStats();
       refreshActiveSearchResultIfOpen();
+      focusServiceNota(nota);
       showCustomAlert(`Status ${nota} diubah menjadi "${newStatus}".`);
     }
 
@@ -11149,6 +11430,7 @@
       renderAdminTable();
       updateFinancialStats();
       refreshActiveSearchResultIfOpen();
+      focusServiceNota(nota);
       showCustomAlert(`Pembayaran ${nota}: ${item.isPaid ? "SUDAH LUNAS" : "BELUM LUNAS"}.`);
     }
 
@@ -11256,6 +11538,68 @@
       renderAdminTable();
     }
 
+    // Ikuti, gulir otomatis, dan sorot nota yang baru diubah / diubah status bayarnya
+    window.focusServiceNota = function focusServiceNota(nota) {
+      const targetNota = String(nota || "").trim();
+      if (!targetNota) return;
+
+      const findNotaRow = () => {
+        const tbody = document.getElementById("adminTableBody");
+        if (!tbody) return null;
+        const rows = tbody.querySelectorAll("tr[data-nota]");
+        for (const r of rows) {
+          if (r.getAttribute("data-nota") === targetNota) return r;
+        }
+        return null;
+      };
+
+      let row = findNotaRow();
+      if (!row && activeListBadgeFilter !== "all") {
+        setAdminListFilter("all");
+        row = findNotaRow();
+      }
+      if (!row) {
+        const searchEl = document.getElementById("adminSearch");
+        if (searchEl && searchEl.value.trim() !== "") {
+          searchEl.value = "";
+          const clearBtn = document.getElementById("clearAdminSearchBtn");
+          if (clearBtn) clearBtn.classList.add("hidden");
+          renderAdminTable();
+          row = findNotaRow();
+        }
+      }
+      if (!row) return;
+
+      const scrollAndHighlight = () => {
+        const currentRow = findNotaRow();
+        if (!currentRow) return;
+        currentRow.classList.remove("rov-reveal-pending");
+        currentRow.classList.add("rov-reveal-in");
+
+        const reduceMotion =
+          document.body.classList.contains("rov-reduced-motion") ||
+          (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        currentRow.scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "center"
+        });
+
+        const highlightTarget = currentRow.querySelector(":scope > td > div.rounded-2xl, :scope > td > div.rounded-xl") || currentRow;
+        highlightTarget.classList.remove("rov-nota-spotlight");
+        void highlightTarget.offsetWidth;
+        highlightTarget.classList.add("rov-nota-spotlight");
+        if (highlightTarget._rovSpotlightTimer) {
+          clearTimeout(highlightTarget._rovSpotlightTimer);
+        }
+        highlightTarget._rovSpotlightTimer = setTimeout(() => {
+          highlightTarget.classList.remove("rov-nota-spotlight");
+        }, 2300);
+      };
+
+      requestAnimationFrame(() => setTimeout(scrollAndHighlight, 60));
+    };
+
     function toggleCompletedUnclaimedProfitFilter() {
       if (activeListBadgeFilter === "completed_unclaimed") {
         setAdminListFilter("all");
@@ -11271,7 +11615,7 @@
         all: serviceList.length,
         checking: serviceList.filter((s) => isCheckingStatus(s.status)).length,
         unpaid: serviceList.filter((s) => !s.isPaid && !isCheckingStatus(s.status) && !isCancelledStatus(s.status)).length,
-        paid: serviceList.filter((s) => s.isPaid && !isCancelledStatus(s.status)).length,
+        process: serviceList.filter((s) => s.status === "Sedang Dikerjakan" || s.status === "Menunggu Sparepart").length,
         cancelled: serviceList.filter((s) => isCancelledStatus(s.status)).length,
         completed_unclaimed: serviceList.filter((s) => s.status === "Selesai" && !s.isPaid).length
       };
@@ -11282,7 +11626,7 @@
       const unclaimedBadge = document.getElementById("badgeCompletedUnclaimedCount");
       if (unclaimedBadge) unclaimedBadge.innerText = String(counts.completed_unclaimed);
 
-      const filterKeys = ["today", "all", "checking", "unpaid", "paid", "cancelled"];
+      const filterKeys = ["today", "all", "checking", "unpaid", "process", "cancelled"];
       filterKeys.forEach((key) => {
         const countEl = document.getElementById(`badgeFilterCount-${key}`);
         if (countEl) countEl.innerText = String(counts[key] || 0);
@@ -11298,7 +11642,7 @@
             all: "bg-[#0a1422] text-slate-200 border-slate-700/80 hover:border-neon-blue/60",
             checking: "bg-[#1c1a0f] text-yellow-300 border-yellow-500/40 hover:bg-yellow-500/20",
             unpaid: "bg-[#231018] text-rose-300 border-rose-500/40 hover:bg-rose-500/20",
-            paid: "bg-[#09211b] text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/20",
+            process: "bg-[#0d1c29] text-sky-300 border-sky-500/40 hover:bg-sky-500/20",
             cancelled: "bg-[#22101a] text-rose-300 border-rose-500/40 hover:bg-rose-500/20"
           };
           btn.className = `w-full px-2 sm:px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold border transition-all duration-150 flex items-center justify-between gap-1 cursor-pointer ${inactiveStyles[key]}`;
@@ -11348,7 +11692,7 @@
         if (activeListBadgeFilter === "today" && item.date !== todayIso) return false;
         if (activeListBadgeFilter === "checking" && !isCheckingStatus(item.status)) return false;
         if (activeListBadgeFilter === "unpaid" && (item.isPaid || isCheckingStatus(item.status) || isCancelledStatus(item.status))) return false;
-        if (activeListBadgeFilter === "paid" && (!item.isPaid || isCancelledStatus(item.status))) return false;
+        if (activeListBadgeFilter === "process" && item.status !== "Sedang Dikerjakan" && item.status !== "Menunggu Sparepart") return false;
         if (activeListBadgeFilter === "cancelled" && !isCancelledStatus(item.status)) return false;
         if (activeListBadgeFilter === "completed_unclaimed" && (item.status !== "Selesai" || item.isPaid)) return false;
 
@@ -11409,10 +11753,10 @@
           const canQuickStatus = quickStatusAccess.allowed;
 
           return `
-            <tr class="${rowBg} border-b border-slate-800/80 hover:bg-cyan-500/5 transition">
+            <tr data-nota="${escapeHtml(item.nota)}" class="${rowBg} border-b border-slate-800/80 hover:bg-cyan-500/5 transition">
               ${cols.nota ? `<td class="py-2 px-2 align-top font-orbitron font-bold text-neon-blue text-[10.5px]"><button type="button" onclick="openNotaPreviewModal('${escapeHtml(item.nota)}')" title="Lihat Preview Cek Nota" class="text-left hover:underline hover:text-cyan-300 transition cursor-pointer inline-flex items-center gap-1"><span>${escapeHtml(item.nota)}</span><i class="fa-solid fa-up-right-from-square text-[8px] opacity-70"></i></button><button type="button" onclick="openDeviceLockViewModal('${escapeHtml(item.nota)}')" title="Lihat Sandi / Pola HP" class="mt-0.5 inline-flex items-center gap-1 text-[9px] text-slate-400 hover:text-slate-100 font-mono transition cursor-pointer">${(item.lockType && item.lockType !== "none" && item.lockValue) ? '<i class="fa-solid fa-lock text-[8px] status-ok"></i>' : ''}<span>PIN: ${pin}</span></button></td>` : ""}
               ${cols.customer ? `<td class="py-2 px-2 align-top"><div class="font-bold text-white truncate">${escapeHtml(item.nama)}</div><div class="text-[9.5px] text-slate-400">${escapeHtml(item.phone)}</div></td>` : ""}
-              ${cols.device ? `<td class="py-2 px-2 align-top text-cyan-200 font-semibold">${escapeHtml(item.merk)}</td>` : ""}
+              ${cols.device ? `<td class="py-2 px-2 align-top text-slate-100 font-semibold">${escapeHtml(item.merk)}</td>` : ""}
               ${cols.issue ? `<td class="py-2 px-2 align-top text-slate-300">${escapeHtml(item.kerusakan)}</td>` : ""}
               ${cols.status ? `
                 <td class="py-2 px-2 align-top">
@@ -11477,7 +11821,7 @@
         const canQuickStatus = quickStatusAccess.allowed;
 
         return `
-          <tr class="block mb-2">
+          <tr data-nota="${escapeHtml(item.nota)}" class="block mb-2">
             <td class="block p-0">
               <div class="neu-card rounded-2xl border-l-[3px] p-3 space-y-2" style="border-left-color: var(--neu-accent-hover);">
                 <!-- Baris 1: Nota, PIN, Status Lunas, Riwayat Cek & Teknisi -->
@@ -11499,7 +11843,7 @@
                       <i class="fa-solid fa-eye text-[8.5px]"></i>
                       <span>${checkCount}</span>
                     </button>
-                    <span class="px-2 py-0.5 rounded-full bg-[#050c17] border border-cyan-500/40 text-cyan-200 text-[9.5px] font-semibold inline-flex items-center gap-1">
+                    <span class="px-2 py-0.5 rounded-full bg-[#050c17] border border-cyan-500/40 text-slate-100 text-[9.5px] font-semibold inline-flex items-center gap-1">
                       <i class="fa-solid fa-user-gear text-neon-blue text-[8.5px]"></i>
                       <span>${escapeHtml(item.teknisi || "Romy")}</span>
                     </span>
@@ -11510,7 +11854,7 @@
                 ${cols.dates ? `
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[9.5px] text-slate-300">
                     <span class="inline-flex items-center gap-1">
-                      <i class="fa-regular fa-calendar text-cyan-400 text-[9px]"></i>
+                      <i class="fa-regular fa-calendar text-slate-200 text-[9px]"></i>
                       <span>Masuk: <strong class="text-white font-bold">${formatDateDDMMYYYY(item.date)}</strong></span>
                     </span>
                     <span class="text-slate-600">|</span>
@@ -11524,7 +11868,7 @@
                 <!-- Baris 3: Nama Pelanggan & No HP -->
                 ${cols.customer ? `
                   <div class="flex items-center gap-1 text-[10px] flex-wrap">
-                    <i class="fa-regular fa-user text-cyan-400 text-[9.5px]"></i>
+                    <i class="fa-regular fa-user text-slate-200 text-[9.5px]"></i>
                     <strong class="text-white font-bold">${escapeHtml(item.nama || "-")}</strong>
                     <span class="text-slate-300 inline-flex items-center gap-0.5 font-normal">
                       <span>(</span><i class="fa-brands fa-whatsapp text-emerald-400 text-[9.5px]"></i><span>${escapeHtml(item.phone || "-")})</span>
@@ -11551,7 +11895,7 @@
                 <!-- Baris 6: Kotak Keterangan + Tombol Edit -->
                 <div class="rounded-lg bg-[#050c17]/90 border border-slate-800/90 px-2 py-1.5 flex items-center justify-between gap-2">
                   <div class="flex items-start gap-1.5 min-w-0 text-[9.5px] text-slate-300 italic">
-                    <i class="fa-solid fa-clipboard-list text-cyan-400 text-[10px] mt-0.5 shrink-0"></i>
+                    <i class="fa-solid fa-clipboard-list text-slate-200 text-[10px] mt-0.5 shrink-0"></i>
                     <span class="break-words">Ket: ${escapeHtml(item.keterangan || "-")}</span>
                   </div>
                   <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-0.5 rounded-md bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 text-[9.5px] font-bold shrink-0 cursor-pointer transition">
@@ -11573,7 +11917,7 @@
                         <span><span class="text-slate-400">Toko ${getShopSharePercent()}%:</span> <strong class="text-cyan-300 font-bold">${isChecking || isCancelled ? "-" : formatRupiah(shopShare)}</strong></span>
                       </div>
                     </div>
-                    <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-1 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/45 text-cyan-300 text-[9.5px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition">
+                    <button type="button" onclick="openQuickNoteModal('${escapeHtml(item.nota)}')" class="px-2 py-1 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 border border-slate-500 text-cyan-300 text-[9.5px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition">
                       <i class="fa-solid fa-pen text-[8.5px]"></i>
                       <span>Biaya</span>
                     </button>
@@ -11605,7 +11949,7 @@
                   <div class="flex items-center gap-2 pt-0.5">
                     <span class="text-[9.5px] text-slate-400 font-medium shrink-0">Aksi:</span>
                     <div class="flex items-center gap-1 flex-1 min-w-0">
-                      <button type="button" onclick="openThermalPreviewModal('${escapeHtml(item.nota)}', 'full')" class="flex-1 min-w-0 py-1 px-1 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-200 font-bold text-[9.5px] flex items-center justify-center gap-1 transition cursor-pointer truncate">
+                      <button type="button" onclick="openThermalPreviewModal('${escapeHtml(item.nota)}', 'full')" class="flex-1 min-w-0 py-1 px-1 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-slate-100 font-bold text-[9.5px] flex items-center justify-center gap-1 transition cursor-pointer truncate">
                         <i class="fa-solid fa-print text-[8.5px] shrink-0"></i><span class="truncate">Nota</span>
                       </button>
                       ${(currentUserRole !== "technician" || String(item.date || "").slice(0, 10) === todayIso) ? `
@@ -12049,7 +12393,7 @@
     function getCheckHistoryStatusBadgeClass(statusText) {
       const map = {
         "Menunggu Pengecekan": "border-yellow-500/45 bg-yellow-500/15 text-yellow-300",
-        "Sedang Dikerjakan": "border-cyan-500/45 bg-cyan-500/15 text-cyan-300",
+        "Sedang Dikerjakan": "border-slate-500 bg-cyan-500/15 text-cyan-300",
         "Menunggu Sparepart": "border-amber-500/45 bg-amber-500/15 text-amber-300",
         "Selesai": "border-emerald-500/45 bg-emerald-500/15 text-emerald-300",
         "Diambil": "border-sky-500/45 bg-sky-500/15 text-sky-300",
@@ -12110,7 +12454,7 @@
       if (lastSeenEl) {
         if (history[0]) {
           lastSeenEl.innerHTML = history[0].timePart
-            ? `<span>${escapeHtml(history[0].datePart)}</span><span class="block text-[10.5px] text-cyan-200">${escapeHtml(history[0].timePart)}</span>`
+            ? `<span>${escapeHtml(history[0].datePart)}</span><span class="block text-[10.5px] text-slate-100">${escapeHtml(history[0].timePart)}</span>`
             : escapeHtml(history[0].fullLabel);
         } else {
           lastSeenEl.innerText = "-";
@@ -12140,7 +12484,7 @@
           `;
         } else {
           listEl.innerHTML = history.map((entry, i) => `
-            <div class="px-3 py-2.5 rounded-xl bg-[#050c17] border ${i === 0 ? "border-cyan-500/45" : "border-slate-800/90"} space-y-1.5 text-xs">
+            <div class="px-3 py-2.5 rounded-xl bg-[#050c17] border ${i === 0 ? "border-slate-500" : "border-slate-800/90"} space-y-1.5 text-xs">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
                   <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px] font-bold">#${history.length - i}</span>
@@ -13330,7 +13674,7 @@
 
       container.classList.remove("hidden");
       listEl.innerHTML = items.map((r) => `
-        <button type="button" onclick="quickFillAndSearch('${escapeHtml(r.nota)}', '${escapeHtml(r.pin)}')" class="px-2.5 py-1 rounded-lg bg-neon-dark hover:bg-cyan-500/20 border border-cyan-500/35 text-cyan-200 text-[11px] font-semibold transition flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="quickFillAndSearch('${escapeHtml(r.nota)}', '${escapeHtml(r.pin)}')" class="px-2.5 py-1 rounded-lg bg-neon-dark hover:bg-cyan-500/20 border border-cyan-500/35 text-slate-100 text-[11px] font-semibold transition flex items-center gap-1.5 cursor-pointer">
           <span class="font-orbitron font-bold text-neon-blue">${escapeHtml(r.nota)}</span>
           ${r.merk ? `<span class="text-slate-400 text-[10px]">(${escapeHtml(r.merk)})</span>` : ""}
         </button>
@@ -13611,7 +13955,7 @@
           ? "bg-purple-950/75 border-purple-400/45 text-purple-200"
           : item.status === "Selesai"
             ? "bg-emerald-950/75 border-emerald-400/45 text-emerald-300"
-            : "bg-cyan-950/75 border-cyan-400/45 text-cyan-200";
+            : "bg-cyan-950/75 border-cyan-400/45 text-slate-100";
 
       const paymentBadgeHtml = isChecking
         ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold"><i class="fa-solid fa-clock text-[10px]"></i>Menunggu Cek</span>`
@@ -13859,6 +14203,10 @@ ${cardHtml}
     }
 
     function closeThermalPreviewModal() {
+      if (window._rovSavedPrintBackup) {
+        appSettings.print = window._rovSavedPrintBackup;
+        window._rovSavedPrintBackup = null;
+      }
       document.getElementById("thermalPreviewModal")?.classList.add("hidden");
     }
 
@@ -13968,12 +14316,16 @@ ${cardHtml}
         const garansiStr = (!item.garansi || item.garansi === "Tidak ada") ? "Tidak Ada Garansi" : item.garansi;
 
         const is58mm = cfg.paperWidth === "58mm";
-        const width = is58mm ? 384 : 576;
-        const padX = 1;
+        const isA5 = cfg.paperWidth === "A5";
+        const isA4 = cfg.paperWidth === "A4";
+        const width = is58mm ? 384 : (isA4 ? 794 : (isA5 ? 640 : 576));
+        const mPreset = String(cfg.marginPreset || "normal").toLowerCase();
+        const padX = mPreset === "full" ? 2 : (mPreset === "compact" || mPreset === "minimal" || mPreset === "tipis" ? 10 : (mPreset === "wide" || mPreset === "lebar" ? 30 : 18));
         const innerW = width - padX * 2;
-        const fontFamily = cfg.fontFamily.includes("Courier") ? "'Courier New', Courier, monospace" : "Arial, Helvetica, sans-serif";
-        const fontFactor = Math.min(1.26, Math.max(1.0, cfg.baseFontPx / 36));
-        const scale = (is58mm ? 0.94 : 1.15) * fontFactor;
+        const fontFamily = cfg.fontFamily || "Arial, Helvetica, sans-serif";
+        const fontFactor = Math.min(1.35, Math.max(0.76, (Number(cfg.baseFontPx) || 28) / 28));
+        const lineSpaceFactor = cfg.lineSpacing === "compact" ? 0.88 : (cfg.lineSpacing === "relaxed" || cfg.lineSpacing === "loose" ? 1.18 : 1.0);
+        const scale = (is58mm ? 0.92 : (isA4 ? 1.32 : (isA5 ? 1.2 : 1.12))) * fontFactor;
 
         const mCanvas = document.createElement("canvas");
         mCanvas.width = width;
@@ -13998,9 +14350,9 @@ ${cardHtml}
         const biayaValFont = `900 ${Math.round(20 * scale)}px ${fontFamily}`;
         const footerFont = `700 ${Math.round(15 * scale)}px ${fontFamily}`;
 
-        const lineHSub = Math.round(20 * scale);
-        const lineHVal = Math.round(23 * scale);
-        const lineHFooter = Math.round(20 * scale);
+        const lineHSub = Math.round(20 * scale * lineSpaceFactor);
+        const lineHVal = Math.round(23 * scale * lineSpaceFactor);
+        const lineHFooter = Math.round(20 * scale * lineSpaceFactor);
 
         mCtx.font = subFont;
         const addrLines = wrapCanvasLines(mCtx, cfg.shopAddress, innerW - 8);
@@ -14630,8 +14982,8 @@ ${cardHtml}
       },
       {
         key: "card-neon",
-        name: "Kartu Neon",
-        desc: "Kotak lebar border cyan menyala",
+        name: "Kartu Garis",
+        desc: "Kotak tegas dengan bingkai tipis",
         previewHtml: `
           <div class="w-full h-9 rounded-lg bg-[#061426] border border-cyan-400/65 shadow-[0_0_10px_rgba(0,243,255,0.28)] flex flex-col items-center justify-center leading-none gap-0.5">
             <span class="text-[8px] font-bold text-cyan-300 tracking-wider">● BUKA</span>
@@ -14695,6 +15047,8 @@ ${cardHtml}
       const badgeEl = document.getElementById("storeHoursStatusBadge");
       const key = getNormalizedHoursStyle(styleKey !== undefined ? styleKey : getHomeSettings().hoursStyle);
       if (badgeEl) badgeEl.setAttribute("data-hours-style", key);
+      const previewBadgeEl = document.getElementById("previewHoursBadge");
+      if (previewBadgeEl) previewBadgeEl.setAttribute("data-hours-style", key);
       return key;
     }
 
@@ -14716,11 +15070,11 @@ ${cardHtml}
       grid.innerHTML = HOURS_STYLE_CATALOG.map((m) => {
         const selected = m.key === key;
         return `
-          <button type="button" onclick="selectHoursStyle('${m.key}')" data-hours-style-card="${m.key}" class="hours-style-card ${selected ? "is-selected" : ""} p-2 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-cyan-500/45 text-left flex flex-col gap-1.5 cursor-pointer">
+          <button type="button" onclick="selectHoursStyle('${m.key}')" data-hours-style-card="${m.key}" class="hours-style-card ${selected ? "is-selected" : ""} p-2 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-slate-500 text-left flex flex-col gap-1.5 cursor-pointer">
             <div class="w-full">${m.previewHtml}</div>
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[10.5px] font-bold ${selected ? "text-cyan-200" : "text-slate-100"} truncate">${m.name}</span>
-              ${selected ? '<i class="fa-solid fa-circle-check text-cyan-400 text-[10px] shrink-0"></i>' : '<i class="fa-regular fa-circle text-slate-600 text-[10px] shrink-0"></i>'}
+              <span class="text-[10.5px] font-bold ${selected ? "text-slate-100" : "text-slate-100"} truncate">${m.name}</span>
+              ${selected ? '<i class="fa-solid fa-circle-check text-slate-200 text-[10px] shrink-0"></i>' : '<i class="fa-regular fa-circle text-slate-600 text-[10px] shrink-0"></i>'}
             </div>
             <span class="text-[9px] text-slate-400 leading-tight">${m.desc}</span>
           </button>
@@ -14960,7 +15314,7 @@ ${cardHtml}
           <details open class="group rounded-xl bg-neon-dark/80 border border-slate-800/90 px-3 py-2.5 text-xs">
             <summary class="font-semibold text-slate-100 cursor-pointer flex items-center justify-between gap-2 list-none leading-snug">
               <span>${escapeHtml(item.q)}</span>
-              <i class="fa-solid fa-chevron-down text-[10px] text-cyan-400 transition-transform group-open:rotate-180 shrink-0"></i>
+              <i class="fa-solid fa-chevron-down text-[10px] text-slate-200 transition-transform group-open:rotate-180 shrink-0"></i>
             </summary>
             <p class="mt-2 text-[11px] text-slate-300/90 leading-relaxed border-t border-slate-800/70 pt-2">
               ${escapeHtml(item.a)}
@@ -15340,7 +15694,7 @@ ${cardHtml}
           const isAct = sec.id === active.id;
           return `<button type="button" onclick="selectPopupLayoutSection('${sec.id}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition border ${
             isAct
-              ? "bg-cyan-400/20 border-cyan-400 text-cyan-200"
+              ? "bg-cyan-400/20 border-cyan-400 text-slate-100"
               : "bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500"
           }">${sec.label}</button>`;
         }).join("");
@@ -15885,7 +16239,7 @@ ${cardHtml}
       const hidden = document.getElementById("quickStoreModeInput");
       if (hidden) hidden.value = mode;
       const styles = {
-        auto: "border-cyan-400/70 bg-cyan-500/20 text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.2)]",
+        auto: "border-cyan-400/70 bg-cyan-500/20 text-slate-100 shadow-[0_0_12px_rgba(34,211,238,0.2)]",
         open: "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-[0_0_12px_rgba(52,211,153,0.2)]",
         break: "border-amber-400/70 bg-amber-500/20 text-amber-200 shadow-[0_0_12px_rgba(251,191,36,0.2)]",
         holiday: "border-purple-400/70 bg-purple-500/20 text-purple-200 shadow-[0_0_12px_rgba(192,132,252,0.2)]",
@@ -16417,35 +16771,46 @@ ${cardHtml}
       );
     }
 
+    function readPrinterSettingsFromForm() {
+      const getVal = (id, fb) => { const el = document.getElementById(id); return (el && el.value !== "") ? el.value : fb; };
+      const getChk = (id) => !!document.getElementById(id)?.checked;
+      return {
+        ...appSettings.print,
+        paperWidth: getVal("printPaperWidth", "A4"),
+        fontSize: getVal("printFontSize", "28px"),
+        fontFamily: getVal("printerFontFamily", "Arial, Helvetica, sans-serif"),
+        marginPreset: getVal("printerMarginPreset", "normal"),
+        copiesCount: Math.max(1, parseInt(getVal("printerCopiesCount", "1"), 10) || 1),
+        contrastMode: getVal("printerContrastMode", "bold"),
+        lineSpacing: getVal("printerLineSpacing", "normal"),
+        showBorderBox: getChk("printerShowBorderBox"),
+        showCutLine: getChk("printerShowCutLine"),
+        autoPrintDialog: getChk("printerAutoPrintDialog"),
+        autoDownloadPng: getChk("printerAutoDownloadPng"),
+        autoOpenThermer: getChk("printerAutoOpenThermer")
+      };
+    }
+
     function updatePrinterSettingsPreviewHint() {
-      const paper = document.getElementById("printPaperWidth")?.value || "A4";
-      const font = document.getElementById("printFontSize")?.value || "36px";
-      const margin = document.getElementById("printerMarginPreset")?.value || "normal";
-      const autoPng = !!document.getElementById("printerAutoDownloadPng")?.checked;
-      const autoThermer = !!document.getElementById("printerAutoOpenThermer")?.checked;
-      const marginLabel = margin === "full" ? "Penuh (0mm)" : margin;
+      const cfg = readPrinterSettingsFromForm();
+      const marginLabel = cfg.marginPreset === "full" ? "Penuh (0mm)" : cfg.marginPreset;
+      const extras = [];
+      if (cfg.copiesCount > 1) extras.push(`${cfg.copiesCount}x Cetak`);
+      if (cfg.contrastMode === "bold") extras.push("Tebal/Kontras");
+      if (cfg.showBorderBox) extras.push("Bingkai");
+      if (cfg.showCutLine) extras.push("Garis Potong");
+      if (cfg.autoDownloadPng) extras.push("Auto PNG");
+      if (cfg.autoOpenThermer) extras.push("Auto Thermer");
+      const extraHtml = extras.length ? ` &bull; <strong>${escapeHtml(extras.join(" · "))}</strong>` : "";
       const hint = document.getElementById("printerConfigSummaryHint");
       if (hint) {
-        hint.innerHTML = `<i class="fa-solid fa-circle-info text-sky-400 shrink-0"></i><span>Konfigurasi aktif: Kertas <strong>${escapeHtml(paper)}</strong> &bull; Teks <strong>${escapeHtml(font)}</strong> &bull; Margin <strong>${escapeHtml(marginLabel)}</strong>${autoPng ? " &bull; <strong class='text-emerald-300'>Auto PNG</strong>" : ""}${autoThermer ? " &bull; <strong class='text-cyan-300'>Auto Thermer</strong>" : ""}</span>`;
+        hint.innerHTML = `<i class="fa-solid fa-circle-info shrink-0" style="color: var(--neu-text-soft);"></i><span>Aktif: Kertas <strong>${escapeHtml(cfg.paperWidth)}</strong> &bull; Teks <strong>${escapeHtml(cfg.fontSize)}</strong> &bull; Margin <strong>${escapeHtml(marginLabel)}</strong>${extraHtml}</span>`;
       }
     }
 
     async function savePrinterSettings() {
-      appSettings.print = {
-        ...appSettings.print,
-        paperWidth: document.getElementById("printPaperWidth")?.value || "A4",
-        fontSize: document.getElementById("printFontSize")?.value || "28px",
-        fontFamily: document.getElementById("printerFontFamily")?.value || "Arial, Helvetica, sans-serif",
-        marginPreset: document.getElementById("printerMarginPreset")?.value || "normal",
-        copiesCount: parseInt(document.getElementById("printerCopiesCount")?.value || "1", 10) || 1,
-        contrastMode: document.getElementById("printerContrastMode")?.value || "normal",
-        lineSpacing: document.getElementById("printerLineSpacing")?.value || "normal",
-        showBorderBox: !!document.getElementById("printerShowBorderBox")?.checked,
-        showCutLine: !!document.getElementById("printerShowCutLine")?.checked,
-        autoPrintDialog: !!document.getElementById("printerAutoPrintDialog")?.checked,
-        autoDownloadPng: !!document.getElementById("printerAutoDownloadPng")?.checked,
-        autoOpenThermer: !!document.getElementById("printerAutoOpenThermer")?.checked
-      };
+      appSettings.print = readPrinterSettingsFromForm();
+      updatePrinterSettingsPreviewHint();
       const syncResult = await saveAppSettingsToStorage();
       closeAdminProfileModal();
       notifySettingSyncResult(
@@ -16473,6 +16838,7 @@ ${cardHtml}
       };
       const syncResult = await saveAppSettingsToStorage();
       openAdminProfileModal("profile", "printer");
+      updatePrinterSettingsPreviewHint();
       notifySettingSyncResult(
         "Pengaturan printer dikembalikan ke default & tersimpan di Firebase.",
         "Pengaturan printer direset lokal, tetapi gagal tersimpan ke Firebase.",
@@ -16481,12 +16847,25 @@ ${cardHtml}
     }
 
     function previewPrintSettingsSample(mode) {
-      const sample = serviceList[0] || INITIAL_SAMPLE_SERVICES[0];
+      const sample = (Array.isArray(serviceList) && serviceList[0]) || (typeof INITIAL_SAMPLE_SERVICES !== "undefined" && INITIAL_SAMPLE_SERVICES[0]) || null;
+      if (!sample || !sample.nota) {
+        showCustomAlert("Belum ada data nota contoh untuk pratinjau.");
+        return;
+      }
       openThermalPreviewModal(sample.nota, mode);
     }
 
     function previewPrinterSettingsSample(mode) {
-      const sample = serviceList[0] || INITIAL_SAMPLE_SERVICES[0];
+      const sample = (Array.isArray(serviceList) && serviceList[0]) || (typeof INITIAL_SAMPLE_SERVICES !== "undefined" && INITIAL_SAMPLE_SERVICES[0]) || null;
+      if (!sample || !sample.nota) {
+        showCustomAlert("Belum ada data nota contoh untuk pratinjau.");
+        return;
+      }
+      // Keep live unsaved form values active while preview modal is open so Download PNG & Print match 1:1
+      if (!window._rovSavedPrintBackup) {
+        window._rovSavedPrintBackup = { ...appSettings.print };
+      }
+      appSettings.print = readPrinterSettingsFromForm();
       openThermalPreviewModal(sample.nota, mode);
     }
 
@@ -16717,7 +17096,7 @@ ${cardHtml}
         return { ok: false, reason: "offline" };
       }
       try {
-        await window.setDoc(window.doc(window.db, "payrolls", record.id), record, { merge: true });
+        await window.fastCloudWrite(window.setDoc(window.doc(window.db, "payrolls", record.id), record, { merge: true }), "simpan gaji");
         return { ok: true };
       } catch (e) {
         console.warn("Gagal sync data gajian ke Firebase:", e);
@@ -16730,7 +17109,7 @@ ${cardHtml}
         return { ok: false, reason: "offline" };
       }
       try {
-        await window.deleteDoc(window.doc(window.db, "payrolls", recordId));
+        await window.fastCloudWrite(window.deleteDoc(window.doc(window.db, "payrolls", recordId)), "hapus gaji");
         return { ok: true };
       } catch (e) {
         console.warn("Gagal hapus data gajian di Firebase:", e);
@@ -17037,7 +17416,7 @@ ${cardHtml}
                 <span class="text-[10px] text-slate-400 font-mono">${escapeHtml(r.id)}</span>
               </div>
               <div class="text-[10px] text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                <span><i class="fa-regular fa-calendar mr-1 text-cyan-400"></i>${formatDateDDMMYYYY(r.date)}</span>
+                <span><i class="fa-regular fa-calendar mr-1 text-slate-200"></i>${formatDateDDMMYYYY(r.date)}</span>
                 ${r.period ? `<span>&bull; Periode: <strong class="text-slate-200">${escapeHtml(r.period)}</strong></span>` : ""}
                 ${r.paymentMethod ? `<span>&bull; ${escapeHtml(r.paymentMethod)}</span>` : ""}
               </div>
@@ -17486,12 +17865,12 @@ Periode: *${getActivePeriodDisplayText()}*
     }
 
     const ADMIN_CARD_ITEM_CATALOG = [
-      { key: "accountSettings", name: "Pengaturan Akun & Aplikasi", icon: "fa-solid fa-gear", color: "text-cyan-400", defaultLabel: "Pengaturan Akun & Aplikasi" },
+      { key: "accountSettings", name: "Pengaturan Akun & Aplikasi", icon: "fa-solid fa-gear", color: "text-slate-200", defaultLabel: "Pengaturan Akun & Aplikasi" },
       { key: "homeSettings", name: "Pengaturan Halaman Utama", icon: "fa-solid fa-house-laptop", color: "text-sky-400", defaultLabel: "Pengaturan Halaman Utama" },
       { key: "layoutEditor", name: "Edit Tata Letak Langsung", icon: "fa-solid fa-up-down-left-right", color: "text-emerald-400", defaultLabel: "Edit Tata Letak Langsung" },
       { key: "storeHours", name: "Status Buka / Tutup Toko", icon: "fa-solid fa-clock", color: "text-amber-400", defaultLabel: "Status Buka / Tutup" },
       { key: "faqModal", name: "FAQ & Garansi", icon: "fa-solid fa-circle-question", color: "text-cyan-300", defaultLabel: "FAQ & Garansi" },
-      { key: "home", name: "Beranda (Cek Status)", icon: "fa-solid fa-house", color: "text-cyan-400", defaultLabel: "Beranda" },
+      { key: "home", name: "Beranda (Cek Status)", icon: "fa-solid fa-house", color: "text-slate-200", defaultLabel: "Beranda" },
       { key: "list", name: "Daftar Service", icon: "fa-solid fa-rectangle-list", color: "text-sky-300", defaultLabel: "Daftar Service" },
       { key: "input", name: "Tambah Service", icon: "fa-solid fa-plus-circle", color: "text-emerald-400", defaultLabel: "Tambah Service" },
       { key: "finance", name: "Keuangan & Teknisi", icon: "fa-solid fa-wallet", color: "text-amber-300", defaultLabel: "Keuangan" },
@@ -17615,7 +17994,7 @@ Periode: *${getActivePeriodDisplayText()}*
         ).join("");
         return `
           <div class="p-2.5 rounded-xl bg-slate-900/75 border ${isCenter ? "border-cyan-400/45" : "border-slate-800"} grid grid-cols-1 sm:grid-cols-[auto_1fr_130px] gap-2 items-center">
-            <span class="px-2 py-0.5 rounded-md ${isCenter ? "bg-cyan-500/20 text-cyan-200 border border-cyan-400/40" : "bg-slate-800 text-slate-300"} text-[10px] font-bold font-mono text-center whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-md ${isCenter ? "bg-cyan-500/20 text-slate-100 border border-cyan-400/40" : "bg-slate-800 text-slate-300"} text-[10px] font-bold font-mono text-center whitespace-nowrap">
               ${isCenter ? "Slot 3 (+)" : `Slot ${idx + 1}`}
             </span>
             <select id="dockSlotAction-${idx}" onchange="onDockSlotSettingChange(${idx})" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white text-[11px] focus:outline-none focus:border-neon-blue cursor-pointer">
@@ -18758,6 +19137,107 @@ Periode: *${getActivePeriodDisplayText()}*
       setVal("homeFaqCardSubLabelInput", "Ketentuan");
       if (typeof saveHomeSettings === "function") saveHomeSettings();
     };
+  </script>
+
+  <script>
+    (function () {
+      var observer = null;
+      var prefersReduce = false;
+      try {
+        prefersReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      } catch (e) {}
+
+      function isReduced() {
+        return prefersReduce || (document.body && document.body.classList.contains("rov-reduced-motion"));
+      }
+
+      function revealRow(el, delayMs) {
+        if (!el || el.classList.contains("rov-reveal-in")) return;
+        if (delayMs > 0) {
+          el.style.transitionDelay = delayMs + "ms";
+        }
+        el.classList.remove("rov-reveal-pending");
+        el.classList.add("rov-reveal-in");
+        if (observer) observer.unobserve(el);
+        setTimeout(function () {
+          el.style.transitionDelay = "";
+        }, 650 + (delayMs || 0));
+      }
+
+      function ensureObserver() {
+        if (observer || typeof IntersectionObserver !== "function") return observer;
+        observer = new IntersectionObserver(function (entries) {
+          var visibleIdx = 0;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var d = Math.min(visibleIdx * 40, 220);
+              visibleIdx++;
+              revealRow(entry.target, d);
+            }
+          });
+        }, {
+          root: null,
+          rootMargin: "0px 0px -24px 0px",
+          threshold: 0.05
+        });
+        return observer;
+      }
+
+      function bindRows() {
+        var tbody = document.getElementById("adminTableBody");
+        if (!tbody) return;
+        var rows = tbody.querySelectorAll(":scope > tr");
+        if (!rows.length) return;
+
+        if (isReduced() || typeof IntersectionObserver !== "function") {
+          rows.forEach(function (r) {
+            r.classList.remove("rov-reveal-pending");
+            r.classList.add("rov-reveal-in");
+          });
+          return;
+        }
+
+        var obs = ensureObserver();
+        var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        var initIdx = 0;
+
+        rows.forEach(function (row) {
+          if (row.dataset.rovRevealBound === "1") return;
+          row.dataset.rovRevealBound = "1";
+          var rect = row.getBoundingClientRect();
+          row.classList.add("rov-reveal-pending");
+          if (rect.top < vh + 20 && rect.bottom > -20) {
+            var d = Math.min(initIdx * 45, 225);
+            initIdx++;
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                revealRow(row, d);
+              });
+            });
+          } else if (obs) {
+            obs.observe(row);
+          } else {
+            revealRow(row, 0);
+          }
+        });
+      }
+
+      function initScrollReveal() {
+        var tbody = document.getElementById("adminTableBody");
+        if (!tbody) return;
+        bindRows();
+        var mo = new MutationObserver(function () {
+          bindRows();
+        });
+        mo.observe(tbody, { childList: true });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initScrollReveal);
+      } else {
+        initScrollReveal();
+      }
+    })();
   </script>
 </body>
 </html>

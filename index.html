@@ -28,7 +28,7 @@
   <title>Rovcell Smartphone | Cek Status Service HP Blitar</title>
   <meta name="description" content="Lacak status perbaikan HP secara real-time, cek estimasi biaya, dan informasi garansi di Rovcell Smartphone Service Center Kota Blitar.">
   <link rel="canonical" href="https://rovcell.com/">
-  <meta name="theme-color" content="#08090c">
+  <meta name="theme-color" content="#111317">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Rovcell Smartphone">
@@ -101,8 +101,8 @@
       --neu-text: #1e293b;
       --neu-text-soft: #475569;
       --neu-muted: #64748b;
-      --neu-accent: #334155;
-      --neu-accent-hover: #1e293b;
+      --neu-accent: #55657a;
+      --neu-accent-hover: #415063;
       --neu-track: #d4dce6;
       --neu-divider: rgba(148, 163, 184, 0.35);
       --ok: #047857;
@@ -112,20 +112,20 @@
     }
 
     html[data-color-mode="dark"] {
-      --neu-bg: #08090c;
-      --neu-light: #161920;
-      --neu-dark: #000000;
-      --neu-text: #f1f5f9;
-      --neu-text-soft: #cbd5e1;
-      --neu-muted: #7c8798;
-      --neu-accent: #334155;
-      --neu-accent-hover: #475569;
-      --neu-track: #040507;
-      --neu-divider: rgba(255, 255, 255, 0.08);
-      --ok: #34d399;
-      --err: #fb7185;
-      --warn: #fbbf24;
-      --info: #c084fc;
+      --neu-bg: #171a20;
+      --neu-light: #22262f;
+      --neu-dark: #0c0e12;
+      --neu-text: #eceff4;
+      --neu-text-soft: #c8d0dc;
+      --neu-muted: #8590a2;
+      --neu-accent: #5e6f87;
+      --neu-accent-hover: #7386a1;
+      --neu-track: #12151a;
+      --neu-divider: rgba(226, 232, 240, 0.08);
+      --ok: #6fbf9f;
+      --err: #e08290;
+      --warn: #dfba77;
+      --info: #a899d6;
     }
 
     html, body {
@@ -347,6 +347,156 @@
       background: #08090c !important;
       border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
+
+    /* =====================================================================
+       SOFT & ELEGANT PALETTE (Velvet Obsidian #111317 + Champagne Slate)
+       ===================================================================== */
+    html[data-color-mode="dark"],
+    html[data-color-mode="dark"] body {
+      background-color: #111317 !important;
+      background-image: none !important;
+      color: #eceff4 !important;
+    }
+    html[data-color-mode="dark"] .neu-card,
+    html[data-color-mode="dark"] .neu-header {
+      background: #171a20 !important;
+      border: 1px solid rgba(226, 232, 240, 0.07) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+    }
+    html[data-color-mode="dark"] .neu-inset {
+      background: #12151a !important;
+      border: 1px solid rgba(226, 232, 240, 0.06) !important;
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.42), inset -1px -1px 4px rgba(255, 255, 255, 0.02) !important;
+    }
+    html[data-color-mode="dark"] .sync-bar-neu,
+    html[data-color-mode="dark"] #firebaseSyncLineIndicator {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 0%, #8294ad 30%, #dbe2ec 50%, #8294ad 70%, rgba(148, 163, 184, 0.14) 100%) !important;
+    }
+    html[data-color-mode="dark"] .neu-btn-primary,
+    html[data-color-mode="dark"] #adminProfileModal button.active,
+    html[data-color-mode="dark"] #adminProfileModal .prof-nav-btn.active,
+    html[data-color-mode="dark"] #adminProfileModal .peer:checked ~ div,
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-cyan-400"],
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-cyan-500"],
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-emerald-500"],
+    html[data-color-mode="dark"] #adminProfileModal button[class*="bg-neon-blue"] {
+      background: linear-gradient(135deg, #56677e 0%, #6d8099 100%) !important;
+      color: #f8fafc !important;
+      border-color: rgba(226, 232, 240, 0.16) !important;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    html[data-color-mode="dark"] .neu-btn-primary:hover {
+      background: linear-gradient(135deg, #63758f 0%, #7d91ad 100%) !important;
+    }
+    html[data-color-mode="dark"] #tiktokAdminDock {
+      background: #14171d !important;
+      border-top: 1px solid rgba(226, 232, 240, 0.08) !important;
+    }
+    html[data-color-mode="dark"] #tiktokAdminDock .tt-item.active,
+    html[data-color-mode="dark"] #tiktokAdminDock button.active {
+      color: #dce4ee !important;
+    }
+    html[data-color-mode="dark"] #serviceForm input:focus,
+    html[data-color-mode="dark"] #serviceForm textarea:focus,
+    html[data-color-mode="dark"] #serviceForm select:focus,
+    html[data-color-mode="dark"] #adminProfileModal input:focus,
+    html[data-color-mode="dark"] #adminProfileModal textarea:focus,
+    html[data-color-mode="dark"] #adminProfileModal select:focus,
+    html[data-color-mode="dark"] .neu-inset:focus-within {
+      border-color: rgba(176, 192, 214, 0.42) !important;
+      box-shadow: 0 0 0 2px rgba(130, 148, 173, 0.16) !important;
+    }
+
+    /* UNIFIED 6 STORE HOURS STYLES — identical in index.html & admin.html */
+    #storeHoursStatusBadge[data-hours-style="glass-pill"],
+    #mobileStoreHoursBadge[data-hours-style="glass-pill"],
+    #previewHoursBadge[data-hours-style="glass-pill"] {
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(226, 232, 240, 0.14) !important;
+      box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.35), inset -1px -1px 4px rgba(255, 255, 255, 0.04) !important;
+      padding: 0.35rem 0.9rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="neon-card"],
+    #mobileStoreHoursBadge[data-hours-style="neon-card"],
+    #previewHoursBadge[data-hours-style="neon-card"] {
+      border-radius: 0.7rem !important;
+      background: rgba(130, 148, 173, 0.10) !important;
+      border: 1.5px solid currentColor !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32) !important;
+      padding: 0.35rem 0.9rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="minimal-line"],
+    #mobileStoreHoursBadge[data-hours-style="minimal-line"],
+    #previewHoursBadge[data-hours-style="minimal-line"] {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-bottom: 2px solid currentColor !important;
+      border-radius: 0 !important;
+      padding: 0.25rem 0.55rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="status-banner"],
+    #mobileStoreHoursBadge[data-hours-style="status-banner"],
+    #previewHoursBadge[data-hours-style="status-banner"] {
+      border-radius: 0.65rem !important;
+      background: linear-gradient(90deg, rgba(111, 191, 159, 0.14) 0%, rgba(23, 26, 32, 0.65) 100%) !important;
+      border: 1px solid rgba(226, 232, 240, 0.10) !important;
+      border-left: 4px solid currentColor !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+      padding: 0.35rem 0.9rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="digital-led"],
+    #mobileStoreHoursBadge[data-hours-style="digital-led"],
+    #previewHoursBadge[data-hours-style="digital-led"] {
+      border-radius: 0.45rem !important;
+      background: #0d0f14 !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      letter-spacing: 0.1em !important;
+      border: 1px solid rgba(226, 232, 240, 0.18) !important;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7) !important;
+      padding: 0.35rem 0.85rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="split-badge"],
+    #mobileStoreHoursBadge[data-hours-style="split-badge"],
+    #previewHoursBadge[data-hours-style="split-badge"] {
+      border-radius: 9999px !important;
+      background: #1a1e26 !important;
+      border: 1px solid rgba(176, 192, 214, 0.28) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+      padding: 0.32rem 0.95rem !important;
+      gap: 0.65rem !important;
+    }
+    html[data-color-mode="light"] #storeHoursStatusBadge[data-hours-style="digital-led"],
+    html[data-color-mode="light"] #mobileStoreHoursBadge[data-hours-style="digital-led"],
+    html[data-color-mode="light"] #previewHoursBadge[data-hours-style="digital-led"] {
+      background: #e2e8f0 !important;
+      border-color: rgba(71, 85, 105, 0.28) !important;
+    }
+    html[data-color-mode="light"] #storeHoursStatusBadge[data-hours-style="split-badge"],
+    html[data-color-mode="light"] #mobileStoreHoursBadge[data-hours-style="split-badge"],
+    html[data-color-mode="light"] #previewHoursBadge[data-hours-style="split-badge"] {
+      background: #eef2f7 !important;
+      border-color: rgba(71, 85, 105, 0.28) !important;
+    }
+
+    /* Transparent Scroll-to-Top button (both dark & light mode) */
+    #scrollToTopServiceBtn {
+      background: transparent !important;
+      background-image: none !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+      border: 1px solid rgba(226, 232, 240, 0.28) !important;
+      box-shadow: none !important;
+      color: var(--neu-text) !important;
+    }
+    html[data-color-mode="light"] #scrollToTopServiceBtn {
+      border-color: rgba(30, 41, 59, 0.28) !important;
+      color: #1e293b !important;
+    }
+    #scrollToTopServiceBtn:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -381,12 +531,7 @@
 
         <!-- Right: Unified Recessed Action Tray -->
         <div class="justify-self-end flex items-center gap-1 p-1 rounded-full neu-inset shrink-0">
-          <a id="headerWaLink" href="https://wa.me/6288908890176" target="_blank" rel="noopener noreferrer" title="WhatsApp 0889-0889-0176" aria-label="WhatsApp 0889-0889-0176" class="neu-dock-action h-8 px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11px] font-bold tabular-nums no-underline">
-            <i class="fa-brands fa-whatsapp text-emerald-500 text-xs"></i>
-            <span id="headerWaLabel" class="hidden lg:inline">0889-0889-0176</span>
-          </a>
-
-          <span class="w-px h-4 neu-divider border-l"></span>
+          <a id="headerWaLink" href="https://wa.me/6288908890176" target="_blank" rel="noopener noreferrer" class="hidden" aria-hidden="true"><span id="headerWaLabel">0889-0889-0176</span></a>
 
           <button type="button" id="themeModeToggleBtn" onclick="toggleColorMode()" title="Beralih ke Mode Terang" aria-label="Beralih ke Mode Terang" class="neu-dock-action w-8 h-8 rounded-full flex items-center justify-center cursor-pointer">
             <i id="themeModeToggleIcon" class="fa-solid fa-sun text-amber-300 text-xs"></i>
