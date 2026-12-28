@@ -257,15 +257,17 @@
     }
 
     .sync-bar-neu {
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent, var(--neu-accent), #94a3b8, transparent);
-      background-size: 200% 100%;
-      animation: syncSlide 2.4s linear infinite;
-      opacity: 0.75;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(100, 116, 139, 0.25) 0%, #94a3b8 25%, #e2e8f0 50%, #94a3b8 75%, rgba(100, 116, 139, 0.25) 100%);
+      animation: firebaseSlowBlink 3.6s ease-in-out infinite;
+      will-change: opacity;
     }
-    @keyframes syncSlide {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    html[data-color-mode="light"] .sync-bar-neu {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.25) 0%, #64748b 25%, #334155 50%, #64748b 75%, rgba(148, 163, 184, 0.25) 100%);
+    }
+    @keyframes firebaseSlowBlink {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 1; }
     }
 
     details > summary::-webkit-details-marker { display: none; }
@@ -283,6 +285,50 @@
       touch-action: auto;
     }
 
+  
+    /* Synced 6 Store Hours Styles (Soft Neumorphism) — desktop & mobile */
+    #storeHoursStatusBadge[data-hours-style="glass-pill"],
+    #mobileStoreHoursBadge[data-hours-style="glass-pill"] {
+      border-radius: 9999px !important;
+      box-shadow: inset 3px 3px 7px var(--neu-dark), inset -3px -3px 7px var(--neu-light) !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="neon-card"],
+    #mobileStoreHoursBadge[data-hours-style="neon-card"] {
+      border-radius: 0.75rem !important;
+      border: 1px solid currentColor !important;
+      box-shadow: 3px 3px 8px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="minimal-line"],
+    #mobileStoreHoursBadge[data-hours-style="minimal-line"] {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+      border-bottom: 1.5px solid currentColor !important;
+      border-radius: 0 !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="status-banner"],
+    #mobileStoreHoursBadge[data-hours-style="status-banner"] {
+      border-radius: 0.75rem !important;
+      border: 1px solid var(--neu-divider) !important;
+      border-left: 3.5px solid currentColor !important;
+      box-shadow: 3px 3px 8px var(--neu-dark), -2px -2px 6px var(--neu-light) !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="digital-led"],
+    #mobileStoreHoursBadge[data-hours-style="digital-led"] {
+      border-radius: 0.5rem !important;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+      letter-spacing: 0.08em !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: inset 4px 4px 9px var(--neu-dark), inset -3px -3px 7px var(--neu-light) !important;
+    }
+    #storeHoursStatusBadge[data-hours-style="split-badge"],
+    #mobileStoreHoursBadge[data-hours-style="split-badge"] {
+      border-radius: 9999px !important;
+      border: 1px solid var(--neu-divider) !important;
+      box-shadow: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -293,9 +339,6 @@
       <div class="px-3.5 sm:px-4 h-14 sm:h-[60px] grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-2.5 sm:gap-3">
         <!-- Left: Minimalist Sculpted Brand -->
         <div class="flex items-center gap-2.5 min-w-0 justify-self-start cursor-pointer group" onclick="returnToSearchForm(); window.scrollTo({top:0,behavior:'smooth'});">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full neu-brand-emblem flex items-center justify-center shrink-0 text-white transition-transform duration-150 group-hover:scale-105">
-            <i class="fa-solid fa-mobile-screen-button text-xs sm:text-[13px]"></i>
-          </div>
           <div class="min-w-0 leading-none">
             <h1 id="headerBrandTitle" class="font-display font-extrabold text-[15px] sm:text-base tracking-wide neu-text truncate">ROVCELL</h1>
             <p id="headerBrandSubtitle" class="text-[8.5px] sm:text-[9px] font-semibold uppercase tracking-[0.14em] neu-muted truncate mt-0.5">Smartphone Service Center</p>
@@ -342,6 +385,21 @@
 
       <!-- Firebase Sync Line tucked inside the capsule base -->
       <div id="firebaseSyncLineIndicator" title="Terhubung ke Firebase" aria-label="Terhubung ke Firebase" class="hidden w-full sync-bar-neu"></div>
+    </div>
+
+    <!-- Mobile Live Operating Hours Pill (mirrors desktop center pill) -->
+    <div id="mobileStoreHoursWrapper" class="flex md:hidden justify-center mt-2.5 px-1">
+      <span id="mobileStoreHoursBadge" class="neu-inset status-ok inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold transition-all">
+        <span class="inline-flex items-center gap-1.5 uppercase tracking-wider">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span id="mobileStoreHoursPing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60"></span>
+            <span id="mobileStoreHoursDot" class="relative inline-flex w-2 h-2 rounded-full bg-current"></span>
+          </span>
+          <span id="mobileStoreHoursStatusLabel">BUKA</span>
+        </span>
+        <span class="w-px h-3 bg-current opacity-25"></span>
+        <span id="mobileStoreHoursTimeLabel" class="font-semibold tabular-nums neu-text-soft">Sen-Min &bull; 10.00-20.00</span>
+      </span>
     </div>
   </header>
 
@@ -408,12 +466,12 @@
           <div class="pt-1 flex justify-center">
             <button type="button" onclick="searchService()" class="neu-btn-primary h-12 px-9 rounded-full font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 cursor-pointer">
               <i class="fa-solid fa-magnifying-glass text-xs"></i>
-              <span>Cari Status</span>
+              <span id="homeSearchBtnTextEl">Cari Status</span>
             </button>
           </div>
 
-          <div class="text-center text-[11.5px] neu-muted">
-            Kehilangan No. Nota atau PIN?
+          <div id="homeForgotNotaRow" class="text-center text-[11.5px] neu-muted">
+            <span id="homeForgotPromptTextEl">Kehilangan No. Nota atau PIN?</span>
             <button type="button" onclick="openLupaNotaModal()" class="neu-text font-semibold underline underline-offset-2 hover:opacity-75 cursor-pointer ml-0.5">
               Lupa Nota
             </button>
@@ -438,22 +496,22 @@
                   <td role="button" tabindex="0" onpointerdown="playHighlightPianoNote(0, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playHighlightPianoNote(0, this);}" class="neu-raised-sm neu-step-card rounded-2xl p-3 text-center cursor-pointer select-none">
                     <div class="pointer-events-none flex flex-col items-center gap-1">
                       <i class="fa-solid fa-microchip text-xs neu-text-soft"></i>
-                      <div class="text-[10.5px] font-bold neu-text truncate w-full">Teknisi Profesional</div>
-                      <div class="text-[9.5px] neu-muted truncate w-full">Berpengalaman</div>
+                      <div id="homeHighlight1Title" class="text-[10.5px] font-bold neu-text truncate w-full">Teknisi Profesional</div>
+                      <div id="homeHighlight1Sub" class="text-[9.5px] neu-muted truncate w-full">Berpengalaman</div>
                     </div>
                   </td>
                   <td role="button" tabindex="0" onpointerdown="playHighlightPianoNote(1, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playHighlightPianoNote(1, this);}" class="neu-raised-sm neu-step-card rounded-2xl p-3 text-center cursor-pointer select-none">
                     <div class="pointer-events-none flex flex-col items-center gap-1">
                       <i class="fa-solid fa-bolt text-xs neu-text-soft"></i>
-                      <div class="text-[10.5px] font-bold neu-text truncate w-full">Proses Cepat</div>
-                      <div class="text-[9.5px] neu-muted truncate w-full">&amp; Aman</div>
+                      <div id="homeHighlight2Title" class="text-[10.5px] font-bold neu-text truncate w-full">Proses Cepat</div>
+                      <div id="homeHighlight2Sub" class="text-[9.5px] neu-muted truncate w-full">&amp; Aman</div>
                     </div>
                   </td>
                   <td role="button" tabindex="0" onpointerdown="playHighlightPianoNote(2, this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playHighlightPianoNote(2, this);}" class="neu-raised-sm neu-step-card rounded-2xl p-3 text-center cursor-pointer select-none">
                     <div class="pointer-events-none flex flex-col items-center gap-1">
                       <i class="fa-solid fa-mobile-screen-button text-xs neu-text-soft"></i>
-                      <div class="text-[10.5px] font-bold neu-text truncate w-full">Solusi</div>
-                      <div class="text-[9.5px] neu-muted truncate w-full">Smartphone Anda</div>
+                      <div id="homeHighlight3Title" class="text-[10.5px] font-bold neu-text truncate w-full">Solusi</div>
+                      <div id="homeHighlight3Sub" class="text-[9.5px] neu-muted truncate w-full">Smartphone Anda</div>
                     </div>
                   </td>
                 </tr>
@@ -476,7 +534,7 @@
                 <i class="fa-solid fa-shield-halved text-sm neu-muted shrink-0"></i>
                 <div class="min-w-0 text-left">
                   <div id="homeFaqTitle" class="text-[11px] font-bold truncate leading-tight">FAQ &amp; Garansi</div>
-                  <div class="text-[9.5px] neu-muted truncate">Ketentuan</div>
+                  <div id="homeFaqSubtitle" class="text-[9.5px] neu-muted truncate">Ketentuan</div>
                 </div>
               </button>
             </div>
@@ -492,25 +550,28 @@
   </main>
 
   <!-- Soft Neumorphic Footer -->
-  <footer class="border-t neu-divider py-5 px-4 sm:px-6 text-xs neu-muted">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-      <div class="space-y-0.5">
-        <div class="font-semibold neu-text-soft"><span id="siteFooterText">&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</span></div>
-        <div class="text-[11px]">
+  <footer class="mt-auto border-t neu-divider pt-5 px-4 sm:px-6 pb-[calc(1rem+env(safe-area-inset-bottom))] text-xs neu-muted">
+    <div class="max-w-5xl mx-auto flex flex-col gap-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div id="homeFooterAddressRow" class="text-[11px]">
           <i class="fa-solid fa-location-dot mr-1"></i>
           <span id="headerBrandAddress">Jl. Maluku No. 7 Karangtengah Sananwetan Kota Blitar</span>
         </div>
+
+        <div id="headerSocialLinksRow" class="flex items-center gap-2 flex-wrap justify-center">
+          <a id="headerFbLink" href="https://www.facebook.com/share/1FNzNQF7K6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook Rovcell Smartphone" class="neu-btn px-3 py-1.5 rounded-full text-[11px] font-semibold neu-text inline-flex items-center gap-1.5 no-underline">
+            <i class="fa-brands fa-facebook text-blue-600"></i>
+            <span id="headerFbLabel" class="max-w-[125px] truncate">Rovcell Smartphone</span>
+          </a>
+          <a id="headerMapsLink" href="https://maps.app.goo.gl/dFzdgYrAwKLma2DG7?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Google Maps Rovcell Smartphone" class="neu-btn px-3 py-1.5 rounded-full text-[11px] font-semibold neu-text inline-flex items-center gap-1.5 no-underline">
+            <i class="fa-solid fa-map-location-dot text-rose-500"></i>
+            <span>Google Maps</span>
+          </a>
+        </div>
       </div>
 
-      <div id="headerSocialLinksRow" class="flex items-center gap-2 flex-wrap justify-center">
-        <a id="headerFbLink" href="https://www.facebook.com/share/1FNzNQF7K6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook Rovcell Smartphone" class="neu-btn px-3 py-1.5 rounded-full text-[11px] font-semibold neu-text inline-flex items-center gap-1.5 no-underline">
-          <i class="fa-brands fa-facebook text-blue-600"></i>
-          <span id="headerFbLabel" class="max-w-[125px] truncate">Rovcell Smartphone</span>
-        </a>
-        <a id="headerMapsLink" href="https://maps.app.goo.gl/dFzdgYrAwKLma2DG7?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Google Maps Rovcell Smartphone" class="neu-btn px-3 py-1.5 rounded-full text-[11px] font-semibold neu-text inline-flex items-center gap-1.5 no-underline">
-          <i class="fa-solid fa-map-location-dot text-rose-500"></i>
-          <span>Google Maps</span>
-        </a>
+      <div class="border-t neu-divider pt-3 text-center font-semibold neu-text-soft">
+        <span id="siteFooterText">&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</span>
       </div>
     </div>
   </footer>
@@ -3426,6 +3487,8 @@
       const badgeEl = document.getElementById("storeHoursStatusBadge");
       const key = getNormalizedHoursStyle(styleKey !== undefined ? styleKey : getHomeSettings().hoursStyle);
       if (badgeEl) badgeEl.setAttribute("data-hours-style", key);
+      const mobileBadgeEl = document.getElementById("mobileStoreHoursBadge");
+      if (mobileBadgeEl) mobileBadgeEl.setAttribute("data-hours-style", key);
       return key;
     }
 
@@ -3870,22 +3933,59 @@
       var _origApplyHome = window.applyHomeSettings;
       function applyNewIndexSettings(h) {
         if (!h || typeof h !== "object") return;
-        var badge = document.getElementById("homeHeroBadge");
-        var badgeText = document.getElementById("homeHeroBadgeText");
-        var titleEl = document.getElementById("homeHeroTitleEl");
-        var subEl = document.getElementById("homeHeroSubtitleEl");
-        var cardTitleEl = document.getElementById("homeSearchCardTitleEl");
-        var syncLine = document.getElementById("firebaseSyncLineIndicator");
+        var setTxt = function (id, val) {
+          if (!val) return;
+          var el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        var setShow = function (id, show) {
+          var el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", show === false);
+        };
 
-        if (badge) badge.classList.toggle("hidden", h.showHeroBadge === false);
-        if (badgeText && h.heroBadgeText) badgeText.textContent = h.heroBadgeText;
-        if (titleEl && h.heroTitle) titleEl.textContent = h.heroTitle;
-        if (subEl && h.heroSubtitle) subEl.textContent = h.heroSubtitle;
-        if (cardTitleEl && h.searchCardTitle) cardTitleEl.textContent = h.searchCardTitle;
+        setShow("homeHeroBadge", h.showHeroBadge);
+        setShow("homeSearchHeader", h.showHeroSection);
+        setShow("homeServiceHighlights", h.showHighlights);
+        setShow("homeQuickActionsRow", h.showQuickActions);
+        setShow("homeForgotNotaRow", h.showForgotNota);
+        setShow("themeModeToggleBtn", h.showThemeToggle);
+        setShow("homeFooterAddressRow", h.showFooterAddress);
+        setShow("headerSocialLinksRow", h.showFooterSocial);
+
+        var recentEl = document.getElementById("recentSearchesContainer");
+        if (recentEl && h.showRecentSearches === false) {
+          recentEl.classList.add("hidden");
+        }
+
+        var syncLine = document.getElementById("firebaseSyncLineIndicator");
         if (syncLine && h.showFirebaseSyncLine === false) {
           syncLine.classList.add("hidden");
         }
+
+        setTxt("homeHeroBadgeText", h.heroBadgeText);
+        setTxt("homeHeroTitleEl", h.heroTitle);
+        setTxt("homeHeroSubtitleEl", h.heroSubtitle);
+        setTxt("homeSearchCardTitleEl", h.searchCardTitle);
+        setTxt("homeSearchBtnTextEl", h.searchBtnText);
+        setTxt("homeForgotPromptTextEl", h.forgotPromptText);
+
+        var notaInp = document.getElementById("searchNotaInput");
+        if (notaInp && h.notaPlaceholder) notaInp.placeholder = h.notaPlaceholder;
+        var pinInp = document.getElementById("searchPhonePin");
+        if (pinInp && h.pinPlaceholder) pinInp.placeholder = h.pinPlaceholder;
+
+        setTxt("homeHighlight1Title", h.highlight1Title);
+        setTxt("homeHighlight1Sub", h.highlight1Sub);
+        setTxt("homeHighlight2Title", h.highlight2Title);
+        setTxt("homeHighlight2Sub", h.highlight2Sub);
+        setTxt("homeHighlight3Title", h.highlight3Title);
+        setTxt("homeHighlight3Sub", h.highlight3Sub);
+
+        setTxt("homeWaConsultSubtitle", h.waCardSubLabel);
+        setTxt("homeFaqSubtitle", h.faqCardSubLabel);
+
         window._rovShowServiceHistory = (h.showServiceHistory !== false);
+        window._rovShowRecentSearches = (h.showRecentSearches !== false);
 
         // Apply admin-configured default color mode if user hasn't manually toggled
         try {
@@ -3941,6 +4041,73 @@
       };
       document.addEventListener("DOMContentLoaded", function () {
         try { applySystemToIndex(); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function syncMobileStoreHours() {
+        var h = (typeof getHomeSettings === "function") ? getHomeSettings() : (window.appSettings && window.appSettings.home);
+        var mw = document.getElementById("mobileStoreHoursWrapper");
+        if (!mw) return;
+        var show = !h || h.showStoreHours !== false;
+        mw.classList.toggle("hidden", !show);
+        if (!show) return;
+
+        var dStatus = document.getElementById("storeHoursStatusLabel");
+        var dTime = document.getElementById("storeHoursTimeLabel");
+        var dBadge = document.getElementById("storeHoursStatusBadge");
+        var dPing = document.getElementById("storeHoursPing");
+        var mStatus = document.getElementById("mobileStoreHoursStatusLabel");
+        var mTime = document.getElementById("mobileStoreHoursTimeLabel");
+        var mBadge = document.getElementById("mobileStoreHoursBadge");
+        var mPing = document.getElementById("mobileStoreHoursPing");
+
+        if (dStatus && mStatus) mStatus.textContent = dStatus.textContent;
+        if (dTime && mTime) mTime.textContent = dTime.textContent;
+        if (dBadge && mBadge) {
+          var st = dBadge.getAttribute("data-hours-style");
+          if (st) mBadge.setAttribute("data-hours-style", st);
+          mBadge.classList.remove("status-ok", "status-err", "status-warn", "status-info");
+          if (dBadge.classList.contains("status-info")) mBadge.classList.add("status-info");
+          else if (dBadge.classList.contains("status-warn")) mBadge.classList.add("status-warn");
+          else if (dBadge.classList.contains("status-err")) mBadge.classList.add("status-err");
+          else mBadge.classList.add("status-ok");
+        }
+        if (dPing && mPing) {
+          mPing.className = dPing.className;
+        }
+        // Subtle font-size sync from Admin slider (clamped for capsule fit)
+        if (h && h.statusFontSize) {
+          var fs = Math.min(14, Math.max(10, Math.round(Number(h.statusFontSize) * 0.55)));
+          if (Number.isFinite(fs)) {
+            if (dStatus) dStatus.style.fontSize = fs + "px";
+            if (mStatus) mStatus.style.fontSize = fs + "px";
+          }
+        }
+      }
+
+      var _origUpdate = window.updateStoreHoursBadge;
+      if (typeof _origUpdate === "function") {
+        window.updateStoreHoursBadge = function () {
+          var r = _origUpdate.apply(this, arguments);
+          try { syncMobileStoreHours(); } catch (e) {}
+          return r;
+        };
+      }
+      var _origApplyForHours = window.applyHomeSettings;
+      if (typeof _origApplyForHours === "function") {
+        window.applyHomeSettings = function () {
+          var r = _origApplyForHours.apply(this, arguments);
+          try { if (typeof updateStoreHoursBadge === "function") updateStoreHoursBadge(); syncMobileStoreHours(); } catch (e) {}
+          return r;
+        };
+      }
+      document.addEventListener("DOMContentLoaded", function () {
+        try { if (typeof updateStoreHoursBadge === "function") updateStoreHoursBadge(); syncMobileStoreHours(); } catch (e) {}
+        setTimeout(function () { try { syncMobileStoreHours(); } catch (e) {} }, 400);
+        setTimeout(function () { try { syncMobileStoreHours(); } catch (e) {} }, 1500);
       });
     })();
   </script>

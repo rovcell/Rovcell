@@ -2835,15 +2835,17 @@
 
     /* Harmonized Firebase Sync Line inside capsule base */
     .sync-bar-neu {
-      height: 2.5px;
-      background: linear-gradient(90deg, transparent, var(--neu-accent), #94a3b8, transparent);
-      background-size: 200% 100%;
-      animation: syncSlide 2.4s linear infinite;
-      opacity: 0.78;
+      height: 3px;
+      background: linear-gradient(90deg, rgba(100, 116, 139, 0.25) 0%, #94a3b8 25%, #e2e8f0 50%, #94a3b8 75%, rgba(100, 116, 139, 0.25) 100%);
+      animation: firebaseSlowBlink 3.6s ease-in-out infinite;
+      will-change: opacity;
     }
-    @keyframes syncSlide {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    html[data-color-mode="light"] .sync-bar-neu {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.25) 0%, #64748b 25%, #334155 50%, #64748b 75%, rgba(148, 163, 184, 0.25) 100%);
+    }
+    @keyframes firebaseSlowBlink {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 1; }
     }
 
     /* Harmonize legacy neon/cyber cards & containers to Soft Neumorphism */
@@ -2951,11 +2953,21 @@
       font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif !important;
     }
 
-    /* Footer matching Soft Neumorphism */
-    footer {
+    /* Footer matching Soft Neumorphism — pinned to very bottom */
+    footer,
+    body.has-tiktok-dock > footer,
+    body.home-fullpage-lock > footer,
+    body.home-fullpage-lock.has-tiktok-dock > footer,
+    body.admin-input-fullpage > footer {
+      margin-top: auto !important;
+      padding-top: 0.65rem !important;
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom)) !important;
       background: transparent !important;
       border-top: 1px solid var(--neu-divider) !important;
       color: var(--neu-muted) !important;
+    }
+    body.has-tiktok-dock > main {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
     }
 
     /* Mobile-friendly spacing for floating capsule header */
@@ -3152,7 +3164,9 @@
     }
 
     body.admin-input-fullpage > footer {
-      padding-bottom: calc(6rem + env(safe-area-inset-bottom)) !important;
+      margin-top: auto !important;
+      padding-top: 0.65rem !important;
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom)) !important;
     }
 
   
@@ -3389,7 +3403,7 @@
     }
 
   
-    /* Always-visible GPU-accelerated Firebase sync line (smooth sliding beam) */
+    /* Always-visible Firebase sync line (slow blink / pulse) */
     #firebaseSyncLineIndicator {
       position: fixed !important;
       top: 0 !important;
@@ -3399,26 +3413,17 @@
       z-index: 95 !important;
       height: 3px !important;
       overflow: hidden !important;
-      background: rgba(148, 163, 184, 0.18) !important;
-      animation: none !important;
+      background: linear-gradient(90deg, rgba(100, 116, 139, 0.25) 0%, #94a3b8 25%, #e2e8f0 50%, #94a3b8 75%, rgba(100, 116, 139, 0.25) 100%) !important;
+      will-change: opacity !important;
+      animation: firebaseSlowBlink 3.6s ease-in-out infinite !important;
+    }
+    html[data-color-mode="light"] #firebaseSyncLineIndicator {
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.25) 0%, #64748b 25%, #334155 50%, #64748b 75%, rgba(148, 163, 184, 0.25) 100%) !important;
     }
     #firebaseSyncLineIndicator::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 42%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent 0%, #64748b 25%, #e2e8f0 50%, #64748b 75%, transparent 100%);
-      will-change: transform;
-      animation: firebaseBeamSlide 2s ease-in-out infinite !important;
-    }
-    html[data-color-mode="light"] #firebaseSyncLineIndicator::after {
-      background: linear-gradient(90deg, transparent 0%, #94a3b8 25%, #334155 50%, #94a3b8 75%, transparent 100%);
-    }
-    @keyframes firebaseBeamSlide {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(350%); }
+      content: none !important;
+      display: none !important;
+      animation: none !important;
     }
     body.has-tiktok-dock #firebaseSyncLineIndicator {
       position: fixed !important;
@@ -6038,75 +6043,212 @@
           <!-- 0. Pengaturan Header Toko -->
           <div id="homeSubTab-header" class="bg-neon-dark/75 p-3.5 sm:p-4 rounded-xl border border-slate-800/90 space-y-3">
           <!-- Panel Utama: Pengaturan Tampilan Index Baru (Soft Neumorphism) -->
-          <div id="newIndexSettingsCard" class="neu-card rounded-2xl p-3.5 sm:p-4 space-y-3 mb-3">
-            <div class="flex items-center justify-between gap-2 pb-2 border-b neu-divider">
+          <div id="newIndexSettingsCard" class="neu-card rounded-2xl p-3.5 sm:p-4 space-y-3.5 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b neu-divider">
               <div>
                 <div class="text-xs font-display font-bold neu-text uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-sliders status-ok"></i>
-                  <span>Tampilan Index Baru</span>
+                  <i class="fa-solid fa-sliders"></i>
+                  <span>Tampilan Index Lengkap</span>
                 </div>
-                <p class="text-[10.5px] neu-muted mt-0.5">Atur warna default, teks hero, kartu pencarian, dan fitur halaman utama baru.</p>
+                <p class="text-[10.5px] neu-muted mt-0.5">Atur seluruh teks, visibilitas seksi, tema default, kartu keunggulan, dan footer halaman utama.</p>
               </div>
-              <button type="button" onclick="saveHomeSettings()" class="neu-btn-primary h-8 px-3 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer">
-                <i class="fa-solid fa-floppy-disk text-[10px]"></i><span>Simpan</span>
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="resetNewIndexSettings()" class="neu-btn h-8 px-2.5 rounded-full text-[10.5px] font-semibold inline-flex items-center gap-1 cursor-pointer">
+                  <i class="fa-solid fa-rotate-left text-[9.5px]"></i><span>Reset</span>
+                </button>
+                <button type="button" onclick="saveHomeSettings()" class="neu-btn-primary h-8 px-3 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-floppy-disk text-[10px]"></i><span>Simpan</span>
+                </button>
+              </div>
             </div>
 
-            <!-- Theme Default & Feature Toggles -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold neu-text">Tema Default</div>
-                  <div class="text-[9.5px] neu-muted">Mode saat pertama dibuka</div>
+            <!-- 1. Tema Default & Visibilitas Elemen -->
+            <div class="space-y-2">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider neu-muted pl-0.5">Tema &amp; Visibilitas Elemen</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 sm:col-span-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Tema Default</div>
+                    <div class="text-[9.5px] neu-muted">Mode saat halaman pertama dibuka</div>
+                  </div>
+                  <select id="homeDefaultColorModeSelect" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold cursor-pointer">
+                    <option value="dark">Gelap (Slate)</option>
+                    <option value="light">Terang (Perak)</option>
+                  </select>
                 </div>
-                <select id="homeDefaultColorModeSelect" class="rounded-lg px-2.5 py-1.5 text-[11px] font-bold cursor-pointer">
-                  <option value="dark">Gelap (Slate)</option>
-                  <option value="light">Terang (Perak)</option>
-                </select>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Bagian Hero</div>
+                    <div class="text-[9.5px] neu-muted">Judul &amp; subjudul atas</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowHeroSectionToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Badge Sistem</div>
+                    <div class="text-[9.5px] neu-muted">Kapsul di atas judul hero</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowHeroBadgeToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">3 Kartu Keunggulan</div>
+                    <div class="text-[9.5px] neu-muted">Teknisi, Proses, Solusi</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="idxShowHighlightsToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Tombol WA &amp; FAQ</div>
+                    <div class="text-[9.5px] neu-muted">Baris aksi cepat bawah</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="idxShowQuickActionsToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Tautan Lupa Nota</div>
+                    <div class="text-[9.5px] neu-muted">Di bawah tombol cari</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowForgotNotaToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Riwayat Terakhir</div>
+                    <div class="text-[9.5px] neu-muted">Chip pencarian tersimpan</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="idxShowRecentSearchesToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Riwayat Service</div>
+                    <div class="text-[9.5px] neu-muted">Tampil di hasil cek nota</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowServiceHistoryToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Garis Sync Firebase</div>
+                    <div class="text-[9.5px] neu-muted">Garis kedip lambat di atas</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowFirebaseSyncLineToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Tombol Ganti Tema</div>
+                    <div class="text-[9.5px] neu-muted">Ikon gelap/terang di header</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowThemeToggleBtn" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Alamat di Footer</div>
+                    <div class="text-[9.5px] neu-muted">Tampilkan lokasi toko</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowFooterAddressToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
+
+                <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer sm:col-span-2">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold neu-text">Tombol Sosmed di Footer</div>
+                    <div class="text-[9.5px] neu-muted">Tampilkan Facebook &amp; Google Maps</div>
+                  </div>
+                  <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowFooterSocialToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
+                </label>
               </div>
-
-              <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold neu-text">Badge Sistem</div>
-                  <div class="text-[9.5px] neu-muted">Kapsul di atas judul hero</div>
-                </div>
-                <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowHeroBadgeToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
-              </label>
-
-              <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold neu-text">Riwayat Service</div>
-                  <div class="text-[9.5px] neu-muted">Tampil di hasil cek nota</div>
-                </div>
-                <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowServiceHistoryToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
-              </label>
-
-              <label class="neu-inset rounded-xl p-2.5 flex items-center justify-between gap-2 cursor-pointer">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-bold neu-text">Garis Sync Firebase</div>
-                  <div class="text-[9.5px] neu-muted">Garis animasi di bawah header</div>
-                </div>
-                <div class="relative inline-flex items-center shrink-0"><input type="checkbox" id="homeShowFirebaseSyncLineToggle" checked class="sr-only peer"><div class="w-10 h-5 bg-slate-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-neon-blue"></div></div>
-              </label>
             </div>
 
-            <!-- Hero & Tracking Card Copy -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <div class="space-y-1">
-                <label for="homeHeroBadgeTextInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Teks Badge Atas</label>
-                <input type="text" id="homeHeroBadgeTextInput" placeholder="Sistem Pelacakan Servis" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+            <!-- 2. Teks Hero & Kartu Cek Status -->
+            <div class="space-y-2 pt-2 border-t neu-divider">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider neu-muted pl-0.5">Teks Hero &amp; Kartu Cek Status</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label for="homeHeroBadgeTextInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Teks Badge Atas</label>
+                  <input type="text" id="homeHeroBadgeTextInput" placeholder="Sistem Pelacakan Servis" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeSearchCardTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Kartu Cek</label>
+                  <input type="text" id="homeSearchCardTitleInput" placeholder="Cek Status Perbaikan" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="sm:col-span-2 space-y-1">
+                  <label for="homeHeroTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Utama (Hero)</label>
+                  <input type="text" id="homeHeroTitleInput" placeholder="Lacak Status Perbaikan Smartphone Anda" class="w-full rounded-xl px-3 py-2 text-xs font-bold">
+                </div>
+                <div class="sm:col-span-2 space-y-1">
+                  <label for="homeHeroSubtitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Subjudul (Hero)</label>
+                  <textarea id="homeHeroSubtitleInput" rows="2" placeholder="Masukkan Nomor Nota &amp; PIN untuk memantau proses perbaikan perangkat Anda secara real-time." class="w-full rounded-xl px-3 py-2 text-xs leading-relaxed resize-y"></textarea>
+                </div>
+                <div class="space-y-1">
+                  <label for="idxSearchBtnTextInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Teks Tombol Cari</label>
+                  <input type="text" id="idxSearchBtnTextInput" placeholder="Cari Status" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeForgotPromptTextInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Teks Bantuan Lupa Nota</label>
+                  <input type="text" id="homeForgotPromptTextInput" placeholder="Kehilangan No. Nota atau PIN?" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeNotaPlaceholderInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Contoh No. Nota</label>
+                  <input type="text" id="homeNotaPlaceholderInput" placeholder="0001" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homePinPlaceholderInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Contoh PIN</label>
+                  <input type="text" id="homePinPlaceholderInput" maxlength="6" placeholder="876" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
               </div>
-              <div class="space-y-1">
-                <label for="homeSearchCardTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Kartu Cek</label>
-                <input type="text" id="homeSearchCardTitleInput" placeholder="Cek Status Perbaikan" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+            </div>
+
+            <!-- 3. 3 Kartu Keunggulan (Piano Notes) -->
+            <div class="space-y-2 pt-2 border-t neu-divider">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider neu-muted pl-0.5">3 Kartu Keunggulan</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label for="homeHighlight1TitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Kartu 1 — Judul</label>
+                  <input type="text" id="homeHighlight1TitleInput" placeholder="Teknisi Profesional" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeHighlight1SubInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Kartu 1 — Subjudul</label>
+                  <input type="text" id="homeHighlight1SubInput" placeholder="Berpengalaman" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeHighlight2TitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Kartu 2 — Judul</label>
+                  <input type="text" id="homeHighlight2TitleInput" placeholder="Proses Cepat" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeHighlight2SubInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Kartu 2 — Subjudul</label>
+                  <input type="text" id="homeHighlight2SubInput" placeholder="&amp; Aman" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeHighlight3TitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Kartu 3 — Judul</label>
+                  <input type="text" id="homeHighlight3TitleInput" placeholder="Solusi" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeHighlight3SubInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Kartu 3 — Subjudul</label>
+                  <input type="text" id="homeHighlight3SubInput" placeholder="Smartphone Anda" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
               </div>
-              <div class="sm:col-span-2 space-y-1">
-                <label for="homeHeroTitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Judul Utama (Hero)</label>
-                <input type="text" id="homeHeroTitleInput" placeholder="Lacak Status Perbaikan Smartphone Anda" class="w-full rounded-xl px-3 py-2 text-xs font-bold">
-              </div>
-              <div class="sm:col-span-2 space-y-1">
-                <label for="homeHeroSubtitleInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Subjudul (Hero)</label>
-                <textarea id="homeHeroSubtitleInput" rows="2" placeholder="Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time." class="w-full rounded-xl px-3 py-2 text-xs leading-relaxed resize-y"></textarea>
+            </div>
+
+            <!-- 4. Sublabel Tombol Cepat -->
+            <div class="space-y-2 pt-2 border-t neu-divider">
+              <div class="text-[10.5px] font-bold uppercase tracking-wider neu-muted pl-0.5">Sublabel Tombol Cepat</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label for="homeWaCardSubLabelInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Sublabel Tanya WA</label>
+                  <input type="text" id="homeWaCardSubLabelInput" placeholder="Konsultasi" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
+                <div class="space-y-1">
+                  <label for="homeFaqCardSubLabelInput" class="block text-[10.5px] font-semibold neu-text-soft pl-1">Sublabel FAQ &amp; Garansi</label>
+                  <input type="text" id="homeFaqCardSubLabelInput" placeholder="Ketentuan" class="w-full rounded-xl px-3 py-2 text-xs font-medium">
+                </div>
               </div>
             </div>
           </div>
@@ -7146,7 +7288,7 @@
   </div>
 
     <!-- Footer -->
-  <footer class="border-t border-neon-border bg-neon-dark/80 py-4 px-4 text-center text-xs text-slate-500 font-orbitron relative z-10">
+  <footer class="mt-auto border-t border-neon-border bg-neon-dark/80 py-3 px-4 text-center text-xs text-slate-500 font-orbitron relative z-10">
     <div>&copy; 2020 ROVCELL SMARTPHONE SERVICE CENTER</div>
   </footer>
 
@@ -15126,6 +15268,26 @@ ${cardHtml}
       setVal("homeSearchCardTitleInput", h.searchCardTitle || "Cek Status Perbaikan");
       setCheck("homeShowServiceHistoryToggle", h.showServiceHistory !== false);
       setCheck("homeShowFirebaseSyncLineToggle", h.showFirebaseSyncLine !== false);
+      setCheck("homeShowHeroSectionToggle", h.showHeroSection !== false);
+      setCheck("idxShowHighlightsToggle", h.showHighlights !== false);
+      setCheck("idxShowQuickActionsToggle", h.showQuickActions !== false);
+      setCheck("homeShowForgotNotaToggle", h.showForgotNota !== false);
+      setCheck("idxShowRecentSearchesToggle", h.showRecentSearches !== false);
+      setCheck("homeShowThemeToggleBtn", h.showThemeToggle !== false);
+      setCheck("homeShowFooterAddressToggle", h.showFooterAddress !== false);
+      setCheck("homeShowFooterSocialToggle", h.showFooterSocial !== false);
+      setVal("idxSearchBtnTextInput", h.searchBtnText || "Cari Status");
+      setVal("homeForgotPromptTextInput", h.forgotPromptText || "Kehilangan No. Nota atau PIN?");
+      setVal("homeNotaPlaceholderInput", h.notaPlaceholder || "0001");
+      setVal("homePinPlaceholderInput", h.pinPlaceholder || "876");
+      setVal("homeHighlight1TitleInput", h.highlight1Title || "Teknisi Profesional");
+      setVal("homeHighlight1SubInput", h.highlight1Sub || "Berpengalaman");
+      setVal("homeHighlight2TitleInput", h.highlight2Title || "Proses Cepat");
+      setVal("homeHighlight2SubInput", h.highlight2Sub || "& Aman");
+      setVal("homeHighlight3TitleInput", h.highlight3Title || "Solusi");
+      setVal("homeHighlight3SubInput", h.highlight3Sub || "Smartphone Anda");
+      setVal("homeWaCardSubLabelInput", h.waCardSubLabel || "Konsultasi");
+      setVal("homeFaqCardSubLabelInput", h.faqCardSubLabel || "Ketentuan");
       setVal("homeHeaderSubtitleInput", h.headerSubtitle || DEFAULT_HOME_SETTINGS.headerSubtitle);
       setVal("homeHeaderAddressInput", h.headerAddress || DEFAULT_HOME_SETTINGS.headerAddress);
       if (typeof populateHomeLayoutSliders === "function") populateHomeLayoutSliders(h);
@@ -15278,6 +15440,26 @@ ${cardHtml}
         searchCardTitle: getVal("homeSearchCardTitleInput") || "Cek Status Perbaikan",
         showServiceHistory: getCheck("homeShowServiceHistoryToggle", true),
         showFirebaseSyncLine: getCheck("homeShowFirebaseSyncLineToggle", true),
+        showHeroSection: getCheck("homeShowHeroSectionToggle", true),
+        showHighlights: getCheck("idxShowHighlightsToggle", true),
+        showQuickActions: getCheck("idxShowQuickActionsToggle", true),
+        showForgotNota: getCheck("homeShowForgotNotaToggle", true),
+        showRecentSearches: getCheck("idxShowRecentSearchesToggle", true),
+        showThemeToggle: getCheck("homeShowThemeToggleBtn", true),
+        showFooterAddress: getCheck("homeShowFooterAddressToggle", true),
+        showFooterSocial: getCheck("homeShowFooterSocialToggle", true),
+        searchBtnText: getVal("idxSearchBtnTextInput") || "Cari Status",
+        forgotPromptText: getVal("homeForgotPromptTextInput") || "Kehilangan No. Nota atau PIN?",
+        notaPlaceholder: getVal("homeNotaPlaceholderInput") || "0001",
+        pinPlaceholder: getVal("homePinPlaceholderInput") || "876",
+        highlight1Title: getVal("homeHighlight1TitleInput") || "Teknisi Profesional",
+        highlight1Sub: getVal("homeHighlight1SubInput") || "Berpengalaman",
+        highlight2Title: getVal("homeHighlight2TitleInput") || "Proses Cepat",
+        highlight2Sub: getVal("homeHighlight2SubInput") || "& Aman",
+        highlight3Title: getVal("homeHighlight3TitleInput") || "Solusi",
+        highlight3Sub: getVal("homeHighlight3SubInput") || "Smartphone Anda",
+        waCardSubLabel: getVal("homeWaCardSubLabelInput") || "Konsultasi",
+        faqCardSubLabel: getVal("homeFaqCardSubLabelInput") || "Ketentuan",
         showStoreHours: getCheck("homeShowStoreHoursToggle", true),
         hoursStyle: (typeof readHoursStyleFromForm === "function" ? readHoursStyleFromForm() : "glass-pill"),
         searchNotaLabel: getVal("homeSearchNotaLabelInput") || DEFAULT_HOME_SETTINGS.searchNotaLabel,
@@ -18174,6 +18356,42 @@ Periode: *${getActivePeriodDisplayText()}*
         if (m) m.classList.add("hidden");
       };
     })();
+  </script>
+
+  <script>
+    window.resetNewIndexSettings = function () {
+      var setVal = function (id, val) { var el = document.getElementById(id); if (el) el.value = val; };
+      var setCheck = function (id, val) { var el = document.getElementById(id); if (el) el.checked = !!val; };
+      setVal("homeDefaultColorModeSelect", "dark");
+      setCheck("homeShowHeroSectionToggle", true);
+      setCheck("homeShowHeroBadgeToggle", true);
+      setCheck("idxShowHighlightsToggle", true);
+      setCheck("idxShowQuickActionsToggle", true);
+      setCheck("homeShowForgotNotaToggle", true);
+      setCheck("idxShowRecentSearchesToggle", true);
+      setCheck("homeShowServiceHistoryToggle", true);
+      setCheck("homeShowFirebaseSyncLineToggle", true);
+      setCheck("homeShowThemeToggleBtn", true);
+      setCheck("homeShowFooterAddressToggle", true);
+      setCheck("homeShowFooterSocialToggle", true);
+      setVal("homeHeroBadgeTextInput", "Sistem Pelacakan Servis");
+      setVal("homeSearchCardTitleInput", "Cek Status Perbaikan");
+      setVal("homeHeroTitleInput", "Lacak Status Perbaikan Smartphone Anda");
+      setVal("homeHeroSubtitleInput", "Masukkan Nomor Nota & PIN untuk memantau proses perbaikan perangkat Anda secara real-time.");
+      setVal("idxSearchBtnTextInput", "Cari Status");
+      setVal("homeForgotPromptTextInput", "Kehilangan No. Nota atau PIN?");
+      setVal("homeNotaPlaceholderInput", "0001");
+      setVal("homePinPlaceholderInput", "876");
+      setVal("homeHighlight1TitleInput", "Teknisi Profesional");
+      setVal("homeHighlight1SubInput", "Berpengalaman");
+      setVal("homeHighlight2TitleInput", "Proses Cepat");
+      setVal("homeHighlight2SubInput", "& Aman");
+      setVal("homeHighlight3TitleInput", "Solusi");
+      setVal("homeHighlight3SubInput", "Smartphone Anda");
+      setVal("homeWaCardSubLabelInput", "Konsultasi");
+      setVal("homeFaqCardSubLabelInput", "Ketentuan");
+      if (typeof saveHomeSettings === "function") saveHomeSettings();
+    };
   </script>
 </body>
 </html>
