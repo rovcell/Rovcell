@@ -11335,12 +11335,25 @@
         return;
       }
 
-      serviceList.splice(idx, 1);
-      saveServicesToStorage();
-      deleteServiceFromCloud(nota);
-      renderAdminTable();
-      updateFinancialStats();
-      showCustomAlert(`Nota ${nota} berhasil dihapus.`);
+      const executeDelete = () => {
+        const curIdx = serviceList.findIndex((s) => s.nota === nota);
+        if (curIdx === -1) return;
+        serviceList.splice(curIdx, 1);
+        saveServicesToStorage();
+        deleteServiceFromCloud(nota);
+        renderAdminTable();
+        updateFinancialStats();
+        showCustomAlert(`Nota ${nota} berhasil dihapus.`);
+      };
+
+      const labelInfo = `${item.nota} — ${item.nama || "-"} (${item.merk || "-"}, ${item.status || "-"})`;
+      if (typeof window.openRovConfirmModal === "function") {
+        window.openRovConfirmModal(
+          "Hapus Nota Service?",
+          `Nota ${labelInfo} akan dihapus permanen dari penyimpanan lokal dan Firebase.`,
+          executeDelete
+        );
+      }
     }
 
     function quickUpdateServiceStatus(nota, newStatus) {
