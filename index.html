@@ -3434,7 +3434,7 @@
 
       if (matches.length === 0) return "";
 
-      const rowsHtml = matches.map((m) => {
+      const buildHistoryRow = (m) => {
         const isCurrent = String(m.nota || "").toUpperCase() === String(currentItem.nota || "").toUpperCase();
         const pin = getCustomerPin(m.phone);
         const statusCls = isCancelledStatus(m.status)
@@ -3468,7 +3468,13 @@
             }
           </div>
         `;
-      }).join("");
+      };
+
+      const PREVIEW_LIMIT = 2;
+      const visibleRowsHtml = matches.slice(0, PREVIEW_LIMIT).map(buildHistoryRow).join("");
+      const hiddenMatches = matches.slice(PREVIEW_LIMIT);
+      const hiddenRowsHtml = hiddenMatches.map(buildHistoryRow).join("");
+      const extraCount = hiddenMatches.length;
 
       return `
         <section class="neu-card rounded-3xl p-5 sm:p-6 space-y-3.5">
@@ -3480,11 +3486,35 @@
             <span class="px-2.5 py-1 rounded-full neu-pill-sm text-[10.5px] font-bold neu-muted tabular-nums">${matches.length} Nota</span>
           </div>
           <div class="space-y-2.5">
-            ${rowsHtml}
+            ${visibleRowsHtml}
           </div>
+          ${extraCount > 0 ? `
+            <div id="customerHistoryExtra" class="hidden space-y-2.5">
+              ${hiddenRowsHtml}
+            </div>
+            <button type="button" id="toggleCustomerHistoryBtn" onclick="toggleCustomerHistoryList(${extraCount})" class="neu-btn border-0 w-full py-2.5 px-4 rounded-xl text-xs font-bold neu-text-soft flex items-center justify-center gap-2 cursor-pointer transition">
+              <span id="toggleCustomerHistoryLabel">Tampilkan Semua (+${extraCount} Nota)</span>
+              <i id="toggleCustomerHistoryIcon" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+            </button>
+          ` : ""}
         </section>
       `;
     }
+
+    window.toggleCustomerHistoryList = function toggleCustomerHistoryList(extraCount) {
+      const extraEl = document.getElementById("customerHistoryExtra");
+      const labelEl = document.getElementById("toggleCustomerHistoryLabel");
+      const iconEl = document.getElementById("toggleCustomerHistoryIcon");
+      if (!extraEl) return;
+      const isHidden = extraEl.classList.contains("hidden");
+      extraEl.classList.toggle("hidden", !isHidden);
+      if (labelEl) {
+        labelEl.textContent = isHidden ? "Sembunyikan Riwayat" : `Tampilkan Semua (+${extraCount} Nota)`;
+      }
+      if (iconEl) {
+        iconEl.style.transform = isHidden ? "rotate(180deg)" : "";
+      }
+    };
 
     function renderCustomerSearchResult(item) {
       const container = document.getElementById("searchResultContainer");
