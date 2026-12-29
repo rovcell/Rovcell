@@ -544,6 +544,21 @@
       transform: translateY(var(--rov-res-highlights-y, 0px));
     }
   </style>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rovcell Smartphone">
+
+  <!-- PWA Service Worker Registration (Aman untuk Crawler / Non-HTTPS Sandbox) -->
+  <script>
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .catch(() => {});
+      });
+    }
+  </script>
 </head>
 <body class="min-h-screen flex flex-col">
 
