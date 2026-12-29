@@ -7735,6 +7735,16 @@
             <p class="text-[11px] text-slate-400 leading-relaxed">
               Masukkan nomor nota yang terhapus (contoh: <code class="text-slate-200">134</code> atau <code class="text-slate-200">ROV-0134</code>) untuk membuka form input service baru dengan nomor nota khusus tersebut.
             </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="space-y-1">
+                <label for="customRestoreDateInInput" class="block text-[10px] font-semibold text-slate-300">Tanggal Masuk (Opsional)</label>
+                <input type="date" id="customRestoreDateInInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs focus:outline-none focus:border-slate-500">
+              </div>
+              <div class="space-y-1">
+                <label for="customRestoreDateOutInput" class="block text-[10px] font-semibold text-slate-300">Tanggal Keluar (Opsional)</label>
+                <input type="date" id="customRestoreDateOutInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 text-xs focus:outline-none focus:border-slate-500">
+              </div>
+            </div>
             <div class="flex flex-col sm:flex-row gap-2">
               <input type="text" id="customRestoreNotaInput" placeholder="Contoh: ROV-0134" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 font-mono text-xs uppercase focus:outline-none focus:border-slate-500">
               <button type="button" onclick="openCustomNotaServiceInput()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-600/70 border border-slate-600 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
@@ -11236,8 +11246,8 @@
           isPaid,
           status,
           garansi,
-          date: todayIso,
-          keluarDate: nowClaimed ? todayIso : null,
+          date: (window._pendingCustomRestoreDates && window._pendingCustomRestoreDates.dateIn) ? window._pendingCustomRestoreDates.dateIn : todayIso,
+          keluarDate: (window._pendingCustomRestoreDates && window._pendingCustomRestoreDates.dateOut) ? window._pendingCustomRestoreDates.dateOut : (nowClaimed ? todayIso : null),
           checkCount: 0,
           checkHistory: []
         };
@@ -11325,6 +11335,7 @@
         notaInputEl.setAttribute("readonly", "readonly");
         notaInputEl.classList.remove("ring-2", "ring-slate-400");
       }
+      window._pendingCustomRestoreDates = null;
 
       const formTitle = document.getElementById("formTitle");
       if (formTitle) {
@@ -17005,9 +17016,19 @@ ${cardHtml}
         return;
       }
 
+      const dateInEl = document.getElementById("customRestoreDateInInput");
+      const dateOutEl = document.getElementById("customRestoreDateOutInput");
+      const customDateIn = (dateInEl?.value || "").trim();
+      const customDateOut = (dateOutEl?.value || "").trim();
+
       if (rawEl) rawEl.value = "";
+      if (dateInEl) dateInEl.value = "";
+      if (dateOutEl) dateOutEl.value = "";
       closeAdminProfileModal();
       resetServiceForm();
+      window._pendingCustomRestoreDates = (customDateIn || customDateOut)
+        ? { dateIn: customDateIn, dateOut: customDateOut }
+        : null;
       if (typeof switchTab === "function") switchTab("admin");
       if (typeof switchAdminSubTab === "function") switchAdminSubTab("input");
 
@@ -17024,7 +17045,10 @@ ${cardHtml}
         const namaEl = document.getElementById("inputNama");
         if (namaEl) namaEl.focus();
       }, 120);
-      showCustomAlert(`Mode input ulang aktif untuk nota ${normalized}. Lengkapi data lalu klik Simpan.`);
+      const dateSummary = (customDateIn || customDateOut)
+        ? ` (Masuk: ${customDateIn || "hari ini"}, Keluar: ${customDateOut || "otomatis"})`
+        : "";
+      showCustomAlert(`Mode input ulang aktif untuk nota ${normalized}${dateSummary}. Lengkapi data lalu klik Simpan.`);
     };
 
     async function executeDatabaseRestore() {
