@@ -7727,6 +7727,22 @@
               </button>
             </div>
           </div>
+
+          <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-700 space-y-2.5">
+            <h4 class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-file-circle-plus text-slate-300"></i> 3. Input Ulang Nota (Custom Nomor)
+            </h4>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Masukkan nomor nota yang terhapus (contoh: <code class="text-slate-200">134</code> atau <code class="text-slate-200">ROV-0134</code>) untuk membuka form input service baru dengan nomor nota khusus tersebut.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="customRestoreNotaInput" placeholder="Contoh: ROV-0134" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 font-mono text-xs uppercase focus:outline-none focus:border-slate-500">
+              <button type="button" onclick="openCustomNotaServiceInput()" class="px-4 py-2 bg-slate-700/60 hover:bg-slate-600/70 border border-slate-600 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shrink-0">
+                <i class="fa-solid fa-hashtag"></i>
+                <span>Input Nota Custom</span>
+              </button>
+            </div>
+          </div>
         </div>
         </div>
       </div>
@@ -11303,6 +11319,12 @@
 
       const form = document.getElementById("serviceForm");
       if (form) form.reset();
+
+      const notaInputEl = document.getElementById("inputNota");
+      if (notaInputEl) {
+        notaInputEl.setAttribute("readonly", "readonly");
+        notaInputEl.classList.remove("ring-2", "ring-slate-400");
+      }
 
       const formTitle = document.getElementById("formTitle");
       if (formTitle) {
@@ -16962,6 +16984,48 @@ ${cardHtml}
       };
       reader.readAsText(file);
     }
+
+    window.openCustomNotaServiceInput = function openCustomNotaServiceInput() {
+      const rawEl = document.getElementById("customRestoreNotaInput");
+      const rawVal = (rawEl?.value || "").trim().toUpperCase();
+      if (!rawVal) {
+        showCustomAlert("Masukkan nomor nota custom terlebih dahulu (contoh: ROV-0134).");
+        if (rawEl) rawEl.focus();
+        return;
+      }
+
+      const digits = rawVal.replace(/[^0-9]/g, "");
+      let normalized = rawVal;
+      if (digits && (/^\d+$/.test(rawVal) || /^ROV[-_ ]?\d+$/.test(rawVal))) {
+        normalized = "ROV-" + digits.padStart(4, "0");
+      }
+
+      if (serviceList.some((s) => String(s.nota || "").toUpperCase() === normalized)) {
+        showCustomAlert(`Nomor nota ${normalized} sudah ada di daftar service! Gunakan tombol Edit jika ingin mengubahnya.`);
+        return;
+      }
+
+      if (rawEl) rawEl.value = "";
+      closeAdminProfileModal();
+      resetServiceForm();
+      if (typeof switchTab === "function") switchTab("admin");
+      if (typeof switchAdminSubTab === "function") switchAdminSubTab("input");
+
+      const notaEl = document.getElementById("inputNota");
+      if (notaEl) {
+        notaEl.removeAttribute("readonly");
+        notaEl.value = normalized;
+        notaEl.classList.add("ring-2", "ring-slate-400");
+      }
+      const cancelBtn = document.getElementById("cancelEditBtn");
+      if (cancelBtn) cancelBtn.classList.remove("hidden");
+
+      setTimeout(() => {
+        const namaEl = document.getElementById("inputNama");
+        if (namaEl) namaEl.focus();
+      }, 120);
+      showCustomAlert(`Mode input ulang aktif untuk nota ${normalized}. Lengkapi data lalu klik Simpan.`);
+    };
 
     async function executeDatabaseRestore() {
       const rawText = document.getElementById("restoreBackupJsonText")?.value.trim() || "";
