@@ -497,6 +497,52 @@
     #scrollToTopServiceBtn:hover {
       background: rgba(255, 255, 255, 0.08) !important;
     }
+  
+    /* Penyesuaian Posisi & Ukuran Kustom dari Pengaturan Admin (sinkron dengan admin.html) */
+    :root {
+      --rov-home-offset-y: 0px;
+      --rov-home-scale: 1;
+      --rov-home-auto-scale: 1;
+      --rov-home-card-y: 0px;
+      --rov-home-highlights-y: 0px;
+      --rov-home-wa-y: 0px;
+      --rov-res-topbar-y: 0px;
+      --rov-res-card-y: 0px;
+      --rov-res-card-scale: 1;
+      --rov-res-card-width: 448px;
+      --rov-res-highlights-y: 0px;
+    }
+
+    body:not(.home-result-active) #tab-home {
+      transform: translateY(var(--rov-home-offset-y, 0px)) scale(calc(var(--rov-home-scale, 1) * var(--rov-home-auto-scale, 1)));
+      transform-origin: center top;
+      will-change: transform;
+    }
+    body:not(.home-result-active) #homeSearchCard {
+      transform: translateY(var(--rov-home-card-y, 0px));
+    }
+    body:not(.home-result-active) #homeServiceHighlights {
+      transform: translateY(var(--rov-home-highlights-y, 0px));
+    }
+    body:not(.home-result-active) #homeQuickActionsRow {
+      transform: translateY(var(--rov-home-wa-y, 0px));
+    }
+    body.home-result-active #searchResultContainer > div {
+      max-width: var(--rov-res-card-width, 448px) !important;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    body.home-result-active #searchResultContainer .rov-res-topbar {
+      transform: translateY(var(--rov-res-topbar-y, 0px));
+    }
+    body.home-result-active #searchResultContainer > div > .rov-res-outer,
+    body.home-result-active #searchResultContainer > div > .neu-card {
+      transform: translateY(var(--rov-res-card-y, 0px)) scale(var(--rov-res-card-scale, 1));
+      transform-origin: center top;
+    }
+    body.home-result-active #homeServiceHighlights {
+      transform: translateY(var(--rov-res-highlights-y, 0px));
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">

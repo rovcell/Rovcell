@@ -631,7 +631,8 @@
       transform: translateY(var(--rov-res-topbar-y));
     }
 
-    body.home-fullpage-lock.home-result-active #searchResultContainer > div > .rov-res-outer {
+    body.home-fullpage-lock.home-result-active #searchResultContainer > div > .rov-res-outer,
+    body.home-fullpage-lock.home-result-active #searchResultContainer > div > .neu-card {
       transform: translateY(var(--rov-res-card-y)) scale(var(--rov-res-card-scale));
       transform-origin: center center;
     }
@@ -642,7 +643,7 @@
 
     /* Mode Pop-Up Edit Langsung Per Bagian di Halaman Utama & Hasil Cek Nota */
     body.home-popup-editing .rov-live-edit-selected {
-      outline: 2px dashed #22d3ee !important;
+      outline: 2px dashed var(--neu-accent-hover) !important;
       outline-offset: 4px;
       border-radius: 1rem;
       box-shadow: 0 0 24px rgba(34, 211, 238, 0.28) !important;
@@ -7278,35 +7279,35 @@
                     <label for="layoutHomeOffsetYInput" class="text-slate-300">Posisi Seluruh Isi</label>
                     <span id="layoutHomeOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutHomeOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                  <input type="range" id="layoutHomeOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeScaleInput" class="text-slate-300">Ukuran / Skala Isi</label>
                     <span id="layoutHomeScaleLabel" class="font-mono text-slate-300">100%</span>
                   </div>
-                  <input type="range" id="layoutHomeScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                  <input type="range" id="layoutHomeScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeCardOffsetYInput" class="text-slate-300">Posisi Form Cari Nota</label>
                     <span id="layoutHomeCardOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutHomeCardOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                  <input type="range" id="layoutHomeCardOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeHighlightsOffsetYInput" class="text-slate-300">Posisi Keunggulan</label>
                     <span id="layoutHomeHighlightsOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutHomeHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                  <input type="range" id="layoutHomeHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1 sm:col-span-2">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutHomeWaOffsetYInput" class="text-slate-300">Posisi Tombol WA &amp; FAQ</label>
                     <span id="layoutHomeWaOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutHomeWaOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-cyan-400 cursor-pointer">
+                  <input type="range" id="layoutHomeWaOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
               </div>
             </div>
@@ -7321,35 +7322,35 @@
                     <label for="layoutResTopbarOffsetYInput" class="text-slate-300">Posisi Cek Nota &amp; Live</label>
                     <span id="layoutResTopbarOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutResTopbarOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                  <input type="range" id="layoutResTopbarOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResCardOffsetYInput" class="text-slate-300">Posisi Kartu Nota</label>
                     <span id="layoutResCardOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutResCardOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                  <input type="range" id="layoutResCardOffsetYInput" min="-120" max="120" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResCardScaleInput" class="text-slate-300">Ukuran Kartu Nota</label>
                     <span id="layoutResCardScaleLabel" class="font-mono text-slate-300">100%</span>
                   </div>
-                  <input type="range" id="layoutResCardScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                  <input type="range" id="layoutResCardScaleInput" min="75" max="120" step="1" value="100" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResCardWidthInput" class="text-slate-300">Lebar Maks. Kartu Nota</label>
                     <span id="layoutResCardWidthLabel" class="font-mono text-slate-300">448px</span>
                   </div>
-                  <input type="range" id="layoutResCardWidthInput" min="320" max="560" step="4" value="448" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                  <input type="range" id="layoutResCardWidthInput" min="320" max="560" step="4" value="448" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
                 <div class="space-y-1 sm:col-span-2">
                   <div class="flex justify-between text-[10.5px]">
                     <label for="layoutResHighlightsOffsetYInput" class="text-slate-300">Posisi Keunggulan (Saat Hasil Nota Tampil)</label>
                     <span id="layoutResHighlightsOffsetYLabel" class="font-mono text-slate-300">0px</span>
                   </div>
-                  <input type="range" id="layoutResHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-emerald-400 cursor-pointer">
+                  <input type="range" id="layoutResHighlightsOffsetYInput" min="-80" max="80" step="2" value="0" oninput="previewHomeLayoutSettings()" class="w-full accent-slate-400 cursor-pointer">
                 </div>
               </div>
             </div>
