@@ -9556,7 +9556,6 @@
     async function saveWebsiteThemeSetting() {
       applyWebsiteTheme(selectedDraftThemeId, true);
       const syncResult = await syncSettingsToCloud();
-      closeAdminProfileModal();
       const themeObj = WEBSITE_THEMES.find((t) => t.id === selectedDraftThemeId);
       const themeName = themeObj ? themeObj.name : selectedDraftThemeId;
       if (syncResult && syncResult.ok) {
@@ -11099,10 +11098,24 @@
         }
       });
 
+      if (window._deferredSubTabRenderTimer) {
+        clearTimeout(window._deferredSubTabRenderTimer);
+        window._deferredSubTabRenderTimer = null;
+      }
       if (subTab === "list") {
-        renderAdminTable();
+        const tbodyEl = document.getElementById("adminTableBody");
+        const hasRenderedRows = tbodyEl && tbodyEl.children.length > 0;
+        if (!hasRenderedRows) {
+          renderAdminTable();
+        } else {
+          window._deferredSubTabRenderTimer = setTimeout(() => {
+            if (activeAdminSubTab === "list") renderAdminTable();
+          }, 0);
+        }
       } else if (subTab === "finance") {
-        updateFinancialStats();
+        window._deferredSubTabRenderTimer = setTimeout(() => {
+          if (activeAdminSubTab === "finance") updateFinancialStats();
+        }, 0);
       } else if (subTab === "input" && !editingServiceNota) {
         const notaEl = document.getElementById("inputNota");
         if (notaEl) notaEl.value = generateNextNota();
@@ -16634,7 +16647,6 @@ ${cardHtml}
 
       const syncResult = await syncAdminCredentialsToCloud();
       updateAdminHeaderButtonUI();
-      closeAdminProfileModal();
       notifySettingSyncResult(
         "Profil & akun Admin berhasil diperbarui dan tersimpan di Firebase!",
         "Profil Admin disimpan lokal, tetapi gagal tersimpan ke Firebase.",
@@ -16659,7 +16671,6 @@ ${cardHtml}
     async function saveWaTemplateSetting() {
       appSettings.waTemplate = document.getElementById("waTemplateInput")?.value || DEFAULT_WA_TEMPLATE;
       const syncResult = await saveAppSettingsToStorage();
-      closeAdminProfileModal();
       notifySettingSyncResult(
         "Template WhatsApp berhasil disimpan ke Firebase!",
         "Template WhatsApp disimpan lokal, tetapi gagal tersimpan ke Firebase.",
@@ -16711,7 +16722,6 @@ ${cardHtml}
         showGrid: !!document.getElementById("shareImgShowGrid")?.checked
       };
       const syncResult = await saveAppSettingsToStorage();
-      closeAdminProfileModal();
       notifySettingSyncResult(
         "Pengaturan kartu bagikan berhasil disimpan ke Firebase!",
         "Pengaturan kartu bagikan disimpan lokal, tetapi gagal tersimpan ke Firebase.",
@@ -16752,7 +16762,6 @@ ${cardHtml}
         receiptShowTrackingUrl: !!document.getElementById("receiptShowTrackingUrl")?.checked
       };
       const syncResult = await saveAppSettingsToStorage();
-      closeAdminProfileModal();
       notifySettingSyncResult(
         "Pengaturan cetak nota berhasil disimpan ke Firebase!",
         "Pengaturan cetak nota disimpan lokal, tetapi gagal tersimpan ke Firebase.",
@@ -16812,7 +16821,6 @@ ${cardHtml}
       appSettings.print = readPrinterSettingsFromForm();
       updatePrinterSettingsPreviewHint();
       const syncResult = await saveAppSettingsToStorage();
-      closeAdminProfileModal();
       notifySettingSyncResult(
         "Pengaturan printer berhasil disimpan ke Firebase!",
         "Pengaturan printer disimpan lokal, tetapi gagal tersimpan ke Firebase.",
@@ -16878,7 +16886,6 @@ ${cardHtml}
       appSettings.table = { viewMode, columns };
       const syncResult = await saveAppSettingsToStorage();
       renderAdminTable();
-      closeAdminProfileModal();
       notifySettingSyncResult(
         "Pengaturan tampilan daftar service berhasil disimpan ke Firebase!",
         "Pengaturan tabel disimpan lokal, tetapi gagal tersimpan ke Firebase.",
@@ -17017,7 +17024,6 @@ ${cardHtml}
 
         renderAdminTable();
         updateFinancialStats();
-        closeAdminProfileModal();
         notifySettingSyncResult(
           `Restore berhasil! Total ${serviceList.length} data service & pengaturan tersinkron ke Firebase.`,
           `Restore lokal selesai (${serviceList.length} service), tetapi pengaturan gagal tersimpan ke Firebase.`,
@@ -18176,14 +18182,22 @@ Periode: *${getActivePeriodDisplayText()}*
       renderTiktokAdminDockButtons(defaults);
     }
 
+    let _lastDockRenderSig = "";
     function renderTiktokAdminDockButtons(customSlots) {
       const dock = document.getElementById("tiktokAdminDock");
       if (!dock) return;
-      applyTiktokAdminDockStyle(getHomeSettings().dockStyle);
+      const dockStyle = getHomeSettings().dockStyle;
       const grid = dock.querySelector(".grid");
       if (!grid) return;
       const slots = getNormalizedDockSlots(customSlots ? { dockSlots: customSlots } : getHomeSettings());
       const isTech = typeof currentUserRole !== "undefined" && currentUserRole === "technician";
+      const sig = `${dockStyle}|${isTech ? "t" : "a"}|${JSON.stringify(slots)}`;
+      if (!customSlots && sig === _lastDockRenderSig && grid.children.length > 0) {
+        syncTiktokAdminDockActiveStates();
+        return;
+      }
+      _lastDockRenderSig = sig;
+      applyTiktokAdminDockStyle(dockStyle);
 
       grid.innerHTML = slots.map((slot, idx) => {
         const meta = DOCK_ACTION_CATALOG.find((a) => a.key === slot.action) || DOCK_ACTION_CATALOG[0];
@@ -19201,25 +19215,33 @@ Periode: *${getActivePeriodDisplayText()}*
         var vh = window.innerHeight || document.documentElement.clientHeight || 800;
         var initIdx = 0;
 
-        rows.forEach(function (row) {
-          if (row.dataset.rovRevealBound === "1") return;
+        var unbound = [];
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i].dataset.rovRevealBound !== "1") unbound.push(rows[i]);
+        }
+        if (!unbound.length) return;
+
+        // Read pass (capped to first 12 rows to avoid forced reflow storm on large lists)
+        var inViewFlags = new Array(unbound.length);
+        var measureLimit = Math.min(unbound.length, 12);
+        for (var j = 0; j < measureLimit; j++) {
+          var rect = unbound[j].getBoundingClientRect();
+          inViewFlags[j] = rect.top < vh + 20 && rect.bottom > -20;
+        }
+
+        // Write pass
+        for (var k = 0; k < unbound.length; k++) {
+          var row = unbound[k];
           row.dataset.rovRevealBound = "1";
-          var rect = row.getBoundingClientRect();
-          row.classList.add("rov-reveal-pending");
-          if (rect.top < vh + 20 && rect.bottom > -20) {
-            var d = Math.min(initIdx * 45, 225);
-            initIdx++;
-            requestAnimationFrame(function () {
-              requestAnimationFrame(function () {
-                revealRow(row, d);
-              });
-            });
+          if (inViewFlags[k]) {
+            row.classList.add("rov-reveal-in");
           } else if (obs) {
+            row.classList.add("rov-reveal-pending");
             obs.observe(row);
           } else {
-            revealRow(row, 0);
+            row.classList.add("rov-reveal-in");
           }
-        });
+        }
       }
 
       function initScrollReveal() {
