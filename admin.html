@@ -3528,6 +3528,19 @@
       box-shadow: none !important;
     }
 
+    /* Ensure Daftar Service Pelanggan always scrolls smoothly on mobile (never locked) */
+    #adminSubTab-list,
+    #adminListWrapper {
+      touch-action: pan-y pinch-zoom !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto;
+    }
+    @media (max-width: 767px) {
+      #adminListWrapper {
+        overflow-x: visible !important;
+      }
+    }
+
     /* Soften filter badges on Service list & Laporan so active chip never looks neon */
     #filterBadge-today,
     #filterBadge-all,
@@ -8472,24 +8485,7 @@
     // Mencegah zoom cubit (pinch-to-zoom) & double-tap zoom di Safari iOS
     const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
-    document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
-    document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
-    document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
-    document.addEventListener("touchmove", (e) => {
-      if (e.touches && e.touches.length > 1) {
-        e.preventDefault();
-      }
-    }, { passive: false });
-
-    let lastTouchEndTime = 0;
-    document.addEventListener("touchend", (e) => {
-      const now = Date.now();
-      const targetTag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
-      if (now - lastTouchEndTime <= 300 && !["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(targetTag)) {
-        e.preventDefault();
-      }
-      lastTouchEndTime = now;
-    }, { passive: false });
+    // Non-passive touchmove/gesture blockers removed so vertical scrolling & pinch-to-zoom stay 100% smooth on iOS/Android.
 
     document.addEventListener("wheel", (e) => {
       if (e.ctrlKey) {
@@ -10311,23 +10307,51 @@
       } catch (e) {}
     }
 
+    window._pendingLocalServiceEdits = window._pendingLocalServiceEdits || {};
+    window._pendingLocalServiceDeletes = window._pendingLocalServiceDeletes || {};
+
     async function syncSingleServiceToCloud(item) {
-      if (!window.db || !window.doc || !window.setDoc || !item || !item.nota) return;
+      if (!item || !item.nota) return;
+      const now = Date.now();
+      item.updatedAt = now;
+      const payload = { ...item, updatedAt: now };
+      window._pendingLocalServiceEdits[item.nota] = { item: payload, updatedAt: now, ts: now };
+      delete window._pendingLocalServiceDeletes[item.nota];
+      saveServicesToStorage();
+
+      if (!window.db || !window.doc || !window.setDoc) return;
+      const writeOnce = () => window.fastCloudWrite(
+        window.setDoc(window.doc(window.db, "services", item.nota), payload, { merge: true }),
+        "sync",
+        6000
+      );
       try {
-        await window.fastCloudWrite(window.setDoc(
-          window.doc(window.db, "services", item.nota),
-          { ...item, updatedAt: Date.now() },
-          { merge: true }
-        ), "sync");
+        let res = await writeOnce();
+        if (res && res.ok === false) {
+          res = await writeOnce();
+        }
+        if (res && res.ok && window._pendingLocalServiceEdits[item.nota]?.updatedAt === now) {
+          delete window._pendingLocalServiceEdits[item.nota];
+        }
       } catch (e) {
         console.warn("Gagal sinkron nota ke cloud:", e);
       }
     }
 
     async function deleteServiceFromCloud(nota) {
-      if (!window.db || !window.doc || !window.deleteDoc || !nota) return;
+      if (!nota) return;
+      window._pendingLocalServiceDeletes[nota] = Date.now();
+      delete window._pendingLocalServiceEdits[nota];
+      if (!window.db || !window.doc || !window.deleteDoc) return;
       try {
-        await window.fastCloudWrite(window.deleteDoc(window.doc(window.db, "services", nota)), "hapus service");
+        const res = await window.fastCloudWrite(
+          window.deleteDoc(window.doc(window.db, "services", nota)),
+          "hapus service",
+          6000
+        );
+        if (res && res.ok) {
+          delete window._pendingLocalServiceDeletes[nota];
+        }
       } catch (e) {
         console.warn("Gagal hapus nota di cloud:", e);
       }
@@ -10584,18 +10608,63 @@
       });
     }
 
+    let _remoteSyncRenderTimer = null;
     window.applyRemoteServicesSync = function (remoteList) {
       if (!Array.isArray(remoteList) || remoteList.length === 0) return;
-      checkCustomerStatusChangesAndNotify(remoteList);
-      serviceList = remoteList;
-      saveServicesToStorage();
-      if (isAdminLoggedIn) {
-        renderAdminTable();
-        updateFinancialStats();
-        if (!editingServiceNota) {
-          const notaField = document.getElementById("inputNota");
-          if (notaField) notaField.value = generateNextNota();
+      const now = Date.now();
+      const pendingEdits = window._pendingLocalServiceEdits || {};
+      const pendingDeletes = window._pendingLocalServiceDeletes || {};
+
+      // Clean expired guards (30s for edits, 15s for deletes)
+      Object.keys(pendingDeletes).forEach((k) => {
+        if (now - pendingDeletes[k] > 15000) delete pendingDeletes[k];
+      });
+      Object.keys(pendingEdits).forEach((k) => {
+        if (now - pendingEdits[k].ts > 30000) delete pendingEdits[k];
+      });
+
+      const merged = [];
+      const seenNotas = new Set();
+      for (let i = 0; i < remoteList.length; i++) {
+        const rem = remoteList[i];
+        if (!rem || !rem.nota) continue;
+        if (pendingDeletes[rem.nota]) continue;
+        seenNotas.add(rem.nota);
+        const loc = pendingEdits[rem.nota];
+        if (loc && loc.updatedAt > (Number(rem.updatedAt) || 0)) {
+          merged.push({ ...loc.item });
+        } else {
+          if (loc) delete pendingEdits[rem.nota];
+          merged.push(rem);
         }
+      }
+      // Keep brand-new local saves that haven't arrived in remote snapshot yet
+      Object.keys(pendingEdits).forEach((nota) => {
+        if (!seenNotas.has(nota) && !pendingDeletes[nota]) {
+          merged.unshift({ ...pendingEdits[nota].item });
+        }
+      });
+
+      checkCustomerStatusChangesAndNotify(merged);
+      serviceList = merged;
+      saveServicesToStorage();
+
+      if (isAdminLoggedIn) {
+        if (_remoteSyncRenderTimer) clearTimeout(_remoteSyncRenderTimer);
+        _remoteSyncRenderTimer = setTimeout(() => {
+          const curSub = (typeof activeAdminSubTab !== "undefined" && activeAdminSubTab) ? activeAdminSubTab : "input";
+          if (curSub === "list") {
+            renderAdminTable();
+          } else if (curSub === "finance") {
+            updateFinancialStats();
+          }
+          if (!editingServiceNota) {
+            const notaField = document.getElementById("inputNota");
+            if (notaField && notaField.hasAttribute("readonly")) {
+              notaField.value = generateNextNota();
+            }
+          }
+        }, 120);
       }
       refreshActiveSearchResultIfOpen();
     };
@@ -11125,6 +11194,10 @@
       if (window._deferredSubTabRenderTimer) {
         clearTimeout(window._deferredSubTabRenderTimer);
         window._deferredSubTabRenderTimer = null;
+      }
+      if (subTab === "list" || subTab === "finance") {
+        document.documentElement.classList.remove("admin-input-fullpage", "home-fullpage-lock");
+        document.body.classList.remove("admin-input-fullpage", "home-fullpage-lock");
       }
       if (subTab === "list") {
         const tbodyEl = document.getElementById("adminTableBody");
